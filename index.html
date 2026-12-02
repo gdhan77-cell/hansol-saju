@@ -4,8 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#141936">
-<title>한솔 명리상담소 · AI 사주리포트 · 무료 타로</title>
-<meta name="description" content="무료 타로 체험과 AI 사주리포트. 여덟 글자로 쓰는 「내 인생 사용설명서」 — 10장 서사형 MECE 분석 A4 30쪽 내외, 원국표(지장간·12운성·신살)와 인포그래픽 7종, 장별 용어 풀이, 일주별 낭송 추천시. 명리 상담 마스터 무극 선인이 직접 검수합니다. 30,000원 · 영업일 2일 내 발송.">
+<title>한솔 명리 · 고전이 근거를 대고, 시가 마음을 읽는 사주</title>
+<meta name="description" content="명리 고전 원문과 일주별 낭송시로 풀어 드리는, 평론가의 사주 리포트. 프리미엄 리포트 11장 약 47쪽 · 기본 리포트 19,900원 · 마스터 상담 150,000원. 내 일주 낭송시와 분석서 견본을 무료로 먼저 보세요. 명리 마스터 무극 선인이 설계하고 감수합니다.">
+<meta property="og:title" content="한솔 명리 · 고전이 근거를 대고, 시가 마음을 읽는 사주">
+<meta property="og:description" content="명리 고전 원문과 일주별 낭송시로 풀어 드리는, 평론가의 사주 리포트. 내 일주 낭송시 무료로 받기.">
+<meta property="og:type" content="website">
 <style>
 :root{
   --navy:#141936; --navy-2:#1e2348; --navy-3:#0e1129; --navy-4:#272d5a;
@@ -310,6 +313,7 @@ footer a{color:var(--ink-2)}
 .spec-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line-2);border-radius:var(--r-s);
   padding:11px 13px;background:rgba(255,255,255,.02);font-size:13.5px;color:var(--ink-2);line-height:1.55}
 .spec-item .k{font-family:var(--serif);color:var(--gold);font-size:11.5px;letter-spacing:.04em;min-width:58px;padding-top:2px;white-space:nowrap}
+.ch:last-child{grid-column:1/-1;border-color:rgba(230,184,92,.4);background:linear-gradient(120deg, rgba(230,184,92,.09), rgba(20,25,54,.45))}
 .ch.poem{grid-column:1/-1;border-color:rgba(230,184,92,.42);background:linear-gradient(120deg, rgba(230,184,92,.10), rgba(20,25,54,.45))}
 .ch.poem .n{color:var(--gold)}
 
@@ -323,6 +327,7 @@ footer a{color:var(--ink-2)}
   .brand .seal{width:26px;height:26px;font-size:13px}
   .brand > span > span{display:none}
   .nav-tarot{padding:6px 10px;font-size:12px}
+  .top-tel{display:none}
   .icon-btn{width:38px;height:38px}
 }
 .tarot-sec{padding-top:44px}
@@ -418,10 +423,193 @@ footer a{color:var(--ink-2)}
 }
 .read-cta .note{flex:1 0 100%;margin-top:2px}
 .t-disclaimer{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.65;border-top:1px dashed rgba(255,255,255,.08);padding-top:12px}
-@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} html{scroll-behavior:auto} }
+/* ── 2026-12-02 전면 개편: 출시 기념가·무료 맛보기 3종·11장 · 두 패널 ── */
+.promo{background:linear-gradient(90deg,#4d3416,#7d5626 52%,#4d3416);border-bottom:1px solid rgba(230,184,92,.42);color:#f8e8c6;font-size:13.5px}
+.promo .wrap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:40px;flex-wrap:wrap;text-align:center}
+.promo .p-tag{background:var(--gold);color:#141936;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700;letter-spacing:.04em}
+.promo a{color:#f8e8c6;border-bottom:1px solid rgba(248,232,198,.5);white-space:nowrap}
+.nav-link{font-size:14px;color:var(--ink-2);padding:6px 2px;white-space:nowrap}
+.nav-link:hover{color:var(--gold);text-decoration:none}
+@media(max-width:900px){.nav-link{display:none}}
+.hero-trust{margin-top:22px;padding-top:16px;border-top:1px solid var(--line-2);font-size:13.5px;line-height:1.7;color:var(--ink-2);max-width:40em}
+.hero-trust b{color:var(--gold)}
+.hero-note{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* 세계관 */
+.world{position:relative;overflow:hidden}
+.world .pad{padding:30px 26px}
+.world .mark{font-size:12px;letter-spacing:.22em;color:var(--gold-2);margin-bottom:14px}
+.world p{font-family:var(--serif);font-size:clamp(17px,2.4vw,20px);line-height:1.95;color:var(--ink)}
+.world p + p{margin-top:14px;font-family:var(--sans);font-size:15.5px;line-height:1.85;color:var(--ink-2)}
+.world .star{position:absolute;right:-40px;top:-40px;width:220px;height:220px;opacity:.35;pointer-events:none}
+
+/* 공감 */
+.empathy{display:grid;gap:10px;margin-top:6px}
+.empathy li{list-style:none;display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--ink-2);line-height:1.8}
+.empathy li::before{content:"—";color:var(--gold-2);flex:0 0 auto}
+.empathy-close{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2);font-family:var(--serif);font-size:17.5px;line-height:1.8;color:var(--ink)}
+
+/* 차별점 3 */
+.diff-grid{display:grid;gap:14px;margin-top:6px}
+@media(min-width:900px){.diff-grid{grid-template-columns:repeat(3,1fr)}}
+.diff{position:relative;border:1px solid var(--line-2);border-radius:var(--r);padding:24px 22px 22px;
+  background:linear-gradient(165deg, rgba(30,35,72,.78), rgba(20,25,54,.8))}
+.diff .d-n{font-family:var(--serif);font-size:12.5px;letter-spacing:.16em;color:var(--gold-2);margin-bottom:12px}
+.diff h3{font-family:var(--serif);font-size:19px;line-height:1.5;margin-bottom:10px}
+.diff .sum{font-size:15px;color:var(--ink);line-height:1.7;margin-bottom:10px}
+.diff p.body{font-size:14px;color:var(--muted);line-height:1.78}
+.diff.lead{border-color:rgba(230,184,92,.38);background:linear-gradient(160deg, rgba(230,184,92,.1), rgba(20,25,54,.62))}
+
+/* 무료 맛보기 3종 */
+.free-grid{display:grid;gap:14px;margin-top:6px}
+@media(min-width:880px){.free-grid{grid-template-columns:repeat(3,1fr)}}
+.free-card{display:flex;flex-direction:column;border:1px solid var(--line-2);border-radius:var(--r);padding:22px;background:rgba(255,255,255,.028);text-align:left}
+.free-card .f-top{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.free-card .f-n{font-family:var(--serif);color:var(--gold);font-size:13px;letter-spacing:.1em}
+.free-card h3{font-family:var(--serif);font-size:18.5px;line-height:1.45;margin-bottom:8px}
+.free-card p{font-size:14px;color:var(--muted);line-height:1.72;flex:1}
+.free-card .btn{margin-top:16px}
+.free-card.hot{border-color:rgba(230,184,92,.4);background:linear-gradient(160deg, rgba(230,184,92,.09), rgba(20,25,54,.55))}
+
+/* 일주 무료 결과 */
+.ilju-shell{margin-top:18px}
+.ilju-form{display:grid;gap:14px}
+@media(min-width:760px){.ilju-form .row3{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+.ilju-form .inline-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:6px}
+.ilju-result{margin-top:18px;border:1px solid rgba(230,184,92,.38);border-radius:var(--r);overflow:hidden;
+  background:linear-gradient(160deg, rgba(230,184,92,.08), rgba(20,25,54,.72))}
+.ilju-result[hidden]{display:none}
+.ir-head{display:grid;gap:20px;padding:22px}
+@media(min-width:780px){.ir-head{grid-template-columns:.78fr 1.22fr;align-items:start}}
+.ir-art img{width:100%;display:block;border-radius:14px;border:1px solid var(--line-2)}
+.ir-art .cap{font-size:12px;color:var(--muted);margin-top:8px;text-align:center;line-height:1.5}
+.ir-hanja{font-family:var(--serif);font-size:34px;line-height:1.2;color:var(--gold);letter-spacing:.06em}
+.ir-hangul{font-size:14px;color:var(--muted);letter-spacing:.18em;margin-top:4px}
+.ir-title{font-family:var(--serif);font-size:21px;line-height:1.55;color:var(--ink);margin:12px 0 6px}
+.ir-desc{font-size:14.5px;color:var(--ink-2);line-height:1.8}
+.ir-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.ir-chip{font-size:12.5px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--gold-soft)}
+.ir-three{display:grid;gap:10px;padding:0 22px 4px}
+.ir-three li{list-style:none;display:flex;gap:12px;font-size:15px;line-height:1.75;color:var(--ink-2)}
+.ir-three .n{font-family:var(--serif);color:var(--gold);font-size:13px;min-width:30px;padding-top:3px}
+.ir-poems{margin:14px 22px 0;border-top:1px solid var(--line-2);padding-top:16px}
+.ir-poems .t{font-size:12px;letter-spacing:.14em;color:var(--gold-2);margin-bottom:10px}
+.ir-poems ol{list-style:none;display:grid;gap:7px}
+.ir-poems li{font-size:14.5px;color:var(--ink-2);display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.ir-poems .pd{font-size:11px;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:1px 7px}
+.ir-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 22px 22px}
+.ir-cta .note{flex:1 0 100%;font-size:12.5px;color:var(--muted);margin-top:2px}
+.ir-busy{padding:18px 22px;color:var(--muted);font-size:14px}
+
+/* 두 패널 유입 */
+.two-panels{display:grid;gap:14px;margin-top:22px}
+@media(min-width:820px){.two-panels{grid-template-columns:1fr 1fr}}
+.panel-card{position:relative;border:1px solid var(--line-2);border-radius:var(--r);padding:24px;background:linear-gradient(160deg, rgba(30,35,72,.7), rgba(20,25,54,.75))}
+.panel-card.gold{border-color:rgba(230,184,92,.42);background:linear-gradient(160deg, rgba(230,184,92,.11), rgba(20,25,54,.65))}
+.panel-card .k{font-size:11.5px;letter-spacing:.16em;color:var(--gold-2);margin-bottom:9px}
+.panel-card h3{font-family:var(--serif);font-size:20.5px;line-height:1.45;margin-bottom:9px}
+.panel-card p{font-size:14.5px;color:var(--ink-2);line-height:1.75}
+.panel-card .price-line{margin-top:12px;font-size:15px;color:var(--gold);font-weight:700}
+.panel-card .price-line small{color:var(--muted);font-weight:400;font-size:12.5px;margin-left:6px}
+.panel-card .btn{margin-top:16px}
+
+/* 견본 인용 카드 */
+.quote-cards{display:grid;gap:12px;margin-top:20px}
+@media(min-width:760px){.quote-cards{grid-template-columns:1fr 1fr}}
+.quote-card{border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;background:linear-gradient(155deg, rgba(230,184,92,.1), rgba(20,25,54,.5))}
+.quote-card p{font-family:var(--serif);font-size:17.5px;line-height:1.9;color:var(--ink)}
+.quote-card .q-t{font-size:11.5px;letter-spacing:.14em;color:var(--gold-2);margin-top:14px}
+.quote-foot{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.7}
+
+/* 상품 */
+.plans{display:grid;gap:14px;margin-top:8px}
+@media(min-width:860px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{position:relative;display:flex;flex-direction:column;border:1px solid var(--line-2);border-radius:var(--r);padding:24px 22px;background:rgba(255,255,255,.03);text-align:left;width:100%;transition:.15s}
+.plan:hover{border-color:rgba(230,184,92,.45)}
+.plan[aria-pressed="true"]{border-color:var(--gold);background:linear-gradient(165deg, rgba(230,184,92,.14), rgba(20,25,54,.62));box-shadow:0 0 0 1px var(--gold) inset}
+.plan .ribbon{position:absolute;top:-11px;left:22px;background:var(--gold);color:#141936;font-size:11.5px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:3px 11px}
+.plan h3{font-family:var(--serif);font-size:20px;line-height:1.4}
+.plan .for{font-size:13px;color:var(--muted);margin-top:6px;min-height:2.9em}
+.plan .p-price{margin-top:14px;font-family:var(--serif);font-size:27px;color:var(--gold);line-height:1.2}
+.plan .p-price small{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin-left:3px}
+.plan .p-list-price{font-size:13px;color:var(--muted);margin-top:4px}
+.plan .p-list-price s{color:rgba(167,171,194,.8)}
+.plan ul{list-style:none;display:grid;gap:7px;margin-top:16px;flex:1}
+.plan li{font-size:14px;color:var(--ink-2);padding-left:16px;position:relative;line-height:1.6}
+.plan li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold-2);opacity:.75}
+.plan .pick{margin-top:16px;font-size:13.5px;color:var(--gold);display:inline-flex;gap:8px;align-items:center}
+.price-note{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.7}
+
+/* 이용 절차 */
+.proc{display:grid;gap:12px;margin-top:6px;counter-reset:proc}
+@media(min-width:820px){.proc{grid-template-columns:repeat(3,1fr)}}
+.proc li{list-style:none;border:1px solid var(--line-2);border-radius:var(--r-s);padding:20px;background:rgba(255,255,255,.025)}
+.proc .n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-family:var(--serif);font-size:14px;margin-bottom:12px}
+.proc b{display:block;font-size:16px;margin-bottom:6px}
+.proc p{font-size:13.5px;color:var(--muted);line-height:1.7}
+
+/* 혼례판 */
+.wedding{position:relative;overflow:hidden;border:1px solid rgba(230,184,92,.3);border-radius:var(--r);
+  background:linear-gradient(150deg, rgba(122,42,54,.34), rgba(35,25,45,.85) 55%, rgba(20,25,54,.9));padding:30px 26px}
+.wedding .k{font-size:11.5px;letter-spacing:.2em;color:#f0c0a8;margin-bottom:12px}
+.wedding h2{font-size:clamp(22px,3.6vw,28px)}
+.wedding p.body{font-size:15.5px;color:var(--ink-2);line-height:1.85;margin-top:14px;max-width:44em}
+.wedding ul{list-style:none;display:grid;gap:7px;margin-top:14px}
+.wedding li{font-size:14px;color:var(--ink-2);padding-left:16px;position:relative}
+.wedding li::before{content:"·";position:absolute;left:2px;color:#f0c0a8}
+.wedding .small{margin-top:18px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.14);font-size:12.5px;color:var(--muted);line-height:1.8}
+.wedding .btn{margin-top:18px}
+
+/* 저자 */
+.author{display:grid;gap:20px}
+@media(min-width:780px){.author{grid-template-columns:200px 1fr;align-items:start}}
+.author .sealbig{width:112px;height:112px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;
+  font-family:var(--serif);font-size:34px;color:var(--gold);background:var(--gold-soft)}
+.author .role{font-size:12.5px;letter-spacing:.1em;color:var(--gold-2);margin-top:12px;line-height:1.7}
+.author h3{font-family:var(--serif);font-size:22px;margin-bottom:10px}
+.author p{font-size:15px;color:var(--ink-2);line-height:1.85}
+.author p + p{margin-top:12px}
+
+/* FAQ */
+details.faq{border:1px solid var(--line-2);border-radius:var(--r-s);padding:16px 18px;background:rgba(255,255,255,.025);margin-bottom:10px}
+details.faq summary{cursor:pointer;font-size:15.5px;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";color:var(--gold);font-size:19px;line-height:1;flex:0 0 auto}
+details.faq[open] summary::after{content:"−"}
+details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1.85}
+.legal{margin-top:22px;border:1px solid var(--line-2);border-radius:var(--r-s);padding:18px;background:rgba(255,255,255,.02)}
+.legal li{list-style:none;font-size:12.5px;color:var(--muted);line-height:1.85;padding-left:12px;position:relative}
+.legal li::before{content:"·";position:absolute;left:2px}
+.legal .biz{margin-top:12px;padding-top:12px;border-top:1px solid var(--line-2);font-size:12.5px;color:var(--muted);line-height:1.85}
+
+/* 견본 모달 */
+.modal{position:fixed;inset:0;z-index:95;display:none}
+.modal.open{display:block}
+.modal .veil{position:absolute;inset:0;background:rgba(5,7,20,.78);backdrop-filter:blur(3px)}
+.modal .box{position:relative;margin:3vh auto;width:min(980px,94vw);max-height:94vh;overflow-y:auto;background:#171c3e;
+  border:1px solid var(--line);border-radius:16px;padding:20px}
+.modal .box h3{font-family:var(--serif);font-size:20px;margin-bottom:6px;padding-right:44px}
+.modal .box .hint{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.modal .close{position:absolute;right:14px;top:12px;width:40px;height:40px;font-size:20px;color:var(--muted)}
+.modal .pages{display:grid;gap:12px}
+@media(min-width:720px){.modal .pages{grid-template-columns:1fr 1fr}}
+.modal .pages figure{margin:0;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:#0f1229}
+.modal .pages img{width:100%;display:block}
+.modal .pages figcaption{font-size:11.5px;color:var(--muted);padding:7px 10px}
+.modal .m-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.modal .m-cta .note{flex:1 0 100%;font-size:12px;color:var(--muted)}
+@media(prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} html{scroll-behavior:auto} }
 </style>
 </head>
 <body>
+
+<div class="promo" id="promoBar">
+  <div class="wrap">
+    <span class="p-tag">출시 기념</span>
+    <span>정미년 입춘 출시 기념가 — 2월 4일까지</span>
+    <a href="#product">상품과 가격 보기 →</a>
+  </div>
+</div>
 
 <div class="banner" id="demoBanner">
   <div class="wrap">
@@ -437,6 +625,10 @@ footer a{color:var(--ink-2)}
       <span><b>한솔 명리상담소</b><span>HANSOL MYEONGRI</span></span>
     </a>
     <div class="spacer"></div>
+    <a class="nav-link" href="#free">무료 맛보기</a>
+    <a class="nav-link" href="#report">리포트 11장</a>
+    <a class="nav-link" href="#product">상품·가격</a>
+    <a class="nav-link" href="#faq">자주 묻는 질문</a>
     <a class="nav-tarot" href="#tarot">☾ 무료 타로</a>
     <a class="top-tel" href="tel:01087109935">☎ <span>010-8710-9935</span></a>
     <button class="icon-btn" type="button" id="openSettings" aria-label="설정 열기">⚙</button>
@@ -451,21 +643,21 @@ footer a{color:var(--ink-2)}
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">AI 사주분석 · 내 인생 사용설명서</p>
-        <h1>나는 왜, 늘 <em>같은 자리</em>에서<br>넘어질까요?</h1>
-        <p class="lede">여덟 글자(사주)에는 그 자리의 이름이 적혀 있습니다.
-          <b>AI가 만세력으로 계산하고, 전문 상담가가 마지막 문장을 책임집니다.</b></p>
+        <p class="eyebrow">한솔 명리 · AI 사주리포트 「내 인생 사용설명서」</p>
+        <h1>고전이 근거를 대고,<br><em>시가 마음을 읽는</em> 사주</h1>
+        <p class="lede">명리 고전 원문과 일주별 낭송시로 풀어 드리는, 평론가의 사주 리포트.</p>
         <ul class="hero-meta">
-          <li><i class="dot"></i>만세력 정밀 계산</li>
-          <li><i class="dot"></i>10장 서사형 MECE 분석 · A4 30쪽 내외</li>
-          <li><i class="dot"></i>명리 상담 마스터 무극 선인 직접 검수</li>
-          <li><i class="dot"></i>영업일 2일 내 발송</li>
+          <li><i class="dot"></i>프리미엄 11장 · 약 47쪽</li>
+          <li><i class="dot"></i>고전 원문과 출처를 함께</li>
+          <li><i class="dot"></i>일주별 낭송시 · 낭송 음성</li>
+          <li><i class="dot"></i>진태양시 보정 과정 공개</li>
         </ul>
         <div class="hero-cta">
-          <a class="btn btn-gold" href="#apply">내 사주 신청하기 · 30,000원</a>
-          <a class="btn btn-ghost" href="#tarot">☾ 무료 타로 먼저 보기</a>
+          <a class="btn btn-gold" href="#free">내 일주 낭송시 무료로 받기</a>
+          <button class="btn btn-ghost" type="button" data-sample="1">리포트 견본 먼저 보기</button>
         </div>
-        <p class="hero-link"><a href="#report">리포트 구성 미리보기 →</a></p>
+        <p class="hero-link"><a href="#product">상품과 가격 보기 →</a> · <a href="#report">리포트 11장 구성 →</a></p>
+        <p class="hero-trust"><b>명리 마스터 무극 선인</b>이 설계하고 감수합니다 · 진태양시 보정 과정까지 모두 공개합니다</p>
       </div>
       <div class="dial-wrap">
         <svg class="dial" id="dial" viewBox="0 0 300 300" role="img" aria-label="천간과 지지를 새긴 원형 사주 다이얼">
@@ -489,11 +681,163 @@ footer a{color:var(--ink-2)}
     </div>
   </section>
 
+  <!-- 별의 지도 -->
+  <section id="world" style="padding-top:10px">
+    <div class="wrap">
+      <div class="card world">
+        <div class="pad">
+          <p class="mark">별의 지도 · 브랜드 이야기</p>
+          <p>“별을 보고 길을 찾던 시대는 행복했습니다.”</p>
+          <p>철학자 루카치는 별빛을 지도 삼아 길을 갈 수 있던 시대를 그렇게 불렀습니다.
+            지금 우리에게는 그런 별이 잘 보이지 않습니다. 그러나 태어난 날의 하늘은 여덟 글자로 남아 있습니다.
+            바람이 언제 불어오는지 알면 돛을 언제 접을지 미리 준비할 수 있습니다. <b>한솔 명리는 그 하늘을 읽는 지도입니다.</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 공감 -->
+  <section id="empathy">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">공감</p>
+        <h2>사주, 몇 번이나 보셨나요?</h2>
+      </div>
+      <ul class="empathy">
+        <li>신년마다 철학관을 찾았지만, 집에 오는 길에 들은 말이 벌써 흐려졌습니다.</li>
+        <li>“올해는 조심하세요”라는 말은 들었는데, 왜 그런지는 듣지 못했습니다.</li>
+        <li>무료 앱의 풀이는 누구에게나 맞는 말처럼 들렸습니다.</li>
+      </ul>
+      <p class="empathy-close">한솔 명리는 말이 아니라 문서로, 결론만이 아니라 근거와 함께 드립니다.</p>
+    </div>
+  </section>
+
+  <!-- 차별점 3 -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">한솔 명리가 다른 세 가지</p>
+        <h2>근거와 시, 그리고 계산</h2>
+        <p>같은 여덟 글자라도 무엇을 근거로 삼고 누가 문장을 책임지는지에서 결과가 갈립니다.</p>
+      </div>
+      <div class="diff-grid">
+        <article class="diff lead">
+          <p class="d-n">01 · 근거가 보이는 풀이</p>
+          <h3>왜 그렇게 읽었는지,<br>고전 원문과 함께</h3>
+          <p class="sum">한 줄 요약: 왜 그렇게 읽었는지, 고전 원문과 함께 보여 드립니다.</p>
+          <p class="body">명리 고전의 원문과 출처, 우리말 풀이를 한자리에 묶었습니다. 장마다 어려운 용어는 ‘뜻·근거·사례’ 세 줄로 다시 풀어, 처음 사주를 보는 분도 끝까지 따라오실 수 있습니다.</p>
+        </article>
+        <article class="diff">
+          <p class="d-n">02 · 시로 건네는 한 편의 위로</p>
+          <h3>일주마다,<br>당신의 결에 맞는 시 한 편</h3>
+          <p class="sum">한 줄 요약: 60갑자 일주마다, 당신의 결에 맞는 시 한 편과 낭송법을 드립니다.</p>
+          <p class="body">시낭송 교육자가 일주의 상징에 맞춰 고른 시와, 그 시를 내 목소리로 읽는 법을 함께 담았습니다. 프리미엄 리포트에는 낭송 음성이 들어 있습니다.</p>
+        </article>
+        <article class="diff">
+          <p class="d-n">03 · 한 글자도 허투루 세우지 않는 계산</p>
+          <h3>서머타임·경도·균시차까지,<br>진태양시 보정</h3>
+          <p class="sum">한 줄 요약: 서머타임·경도·균시차까지 보정한 진태양시, 그 과정을 숨기지 않습니다.</p>
+          <p class="body">태어난 곳의 하늘에서 해가 실제로 어디 있었는지 계산해 시주를 세웁니다. 보정 전후를 나란히 보여 드리고, 시주가 바뀌는 경계에 가까우면 출생 기록을 다시 확인해 달라고 먼저 말씀드립니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 무료 맛보기 3종 -->
+  <section id="free">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">무료 맛보기 세 가지 · 가입 없이</p>
+        <h2>먼저, 당신의 여덟 글자 한 조각을 만나 보세요</h2>
+        <p>타로 한 장, 내 일주에 배정된 낭송시 한 편, 그리고 실제 리포트 견본. 셋 다 무료입니다. 마음에 드실 때 리포트로 이어서 읽으시면 됩니다.</p>
+      </div>
+
+      <div class="free-grid">
+        <article class="free-card">
+          <div class="f-top"><span class="f-n">① 무료 타로</span></div>
+          <h3>오늘의 타로</h3>
+          <p>고민의 분야를 고르고 카드를 뒤집어 보세요. 메이저 아르카나 22장으로 지금의 마음과 흐르는 흐름, 무극 선인의 조언을 읽어 드립니다.</p>
+          <a class="btn btn-ghost small" href="#tarot">카드 뽑아 보기 →</a>
+        </article>
+
+        <article class="free-card hot">
+          <div class="f-top"><span class="f-n">② 내 일주 낭송시</span></div>
+          <h3>내 일주 낭송시 무료로 받기</h3>
+          <p>생년월일만 넣으면 나의 일주와 그 일주에 배정된 낭송시, 그리고 핵심 세 줄을 바로 보여 드립니다.</p>
+          <button class="btn btn-gold small" type="button" data-free-focus="1">내 일주 보기 →</button>
+        </article>
+
+        <article class="free-card">
+          <div class="f-top"><span class="f-n">③ 리포트 견본</span></div>
+          <h3>분석서 샘플 보기</h3>
+          <p>실제 고객 사례가 아닌 가상 인물로 만든 견본입니다. 표지부터 다섯 쪽까지 바로 펼쳐 보시고, PDF로도 받아 보세요.</p>
+          <button class="btn btn-ghost small" type="button" data-sample="1">견본 리포트 펼쳐 보기 →</button>
+        </article>
+      </div>
+
+      <!-- ② 내 일주 · 무료 낭송시 -->
+      <div class="card pad ilju-shell" id="iljuBox">
+        <div class="sec-head" style="margin-bottom:16px">
+          <p class="sec-kicker">무료 · 생년월일만 있으면 됩니다</p>
+          <h2 style="font-size:clamp(21px,3.4vw,26px)">먼저, 당신의 일주 시 한 편을 받아 보세요</h2>
+          <p>생년월일만 넣으면 나의 일주와 그 일주에 배정된 낭송시, 그리고 핵심 세 줄을 보내 드립니다. 마음에 드실 때 리포트로 이어서 읽으시면 됩니다.</p>
+        </div>
+
+        <form class="ilju-form" id="iljuForm" novalidate>
+          <div class="row3">
+            <div class="field" style="margin-bottom:0">
+              <label class="lbl" for="ir_birth">생년월일 <small>필수</small></label>
+              <input type="date" id="ir_birth" min="1900-01-01" required>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label class="lbl">달력 <small>음력이면 꼭 음력을 고르세요</small></label>
+              <div class="inline" role="radiogroup" aria-label="달력 종류">
+                <div class="chipbox"><input type="radio" id="ir_solar" name="ir_cal" value="solar" checked><label for="ir_solar">양력</label></div>
+                <div class="chipbox"><input type="radio" id="ir_lunar" name="ir_cal" value="lunar"><label for="ir_lunar">음력</label></div>
+              </div>
+              <label class="check" for="ir_leap" style="display:none;margin:10px 0 0" id="irLeapWrap">
+                <input type="checkbox" id="ir_leap"><span>윤달입니다</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="row3">
+            <div class="field" style="margin-bottom:0">
+              <label class="lbl" for="ir_email">이메일 <small>필수 · 결과를 보내 드릴 곳</small></label>
+              <input type="email" id="ir_email" placeholder="name@example.com" inputmode="email" autocomplete="email">
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label class="lbl" for="ir_phone">연락처 <small>선택</small></label>
+              <input type="tel" id="ir_phone" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel">
+            </div>
+          </div>
+
+          <p class="inline-note">결과는 이 화면에 바로 나오고, 같은 내용을 적어 주신 이메일로도 보내 드립니다.
+            밤 11시 이후에 태어나셨다면 학파에 따라 일주가 달라질 수 있어, 유료 리포트에서는 시각을 함께 확인합니다.</p>
+
+          <label class="check" for="ir_consent" style="margin-bottom:0">
+            <input type="checkbox" id="ir_consent">
+            <span><b>개인정보 수집·이용 동의</b> <span class="req">필수</span><br>
+              생년월일·이메일을 무료 낭송시 발송과 리포트 소식에만 사용합니다. 언제든 철회하실 수 있습니다.</span>
+          </label>
+          <p class="err" id="irErr"></p>
+
+          <div class="actions" style="margin-top:6px">
+            <span style="font-size:12.5px;color:var(--muted)">유료 결제 없이 바로 보실 수 있습니다</span>
+            <button class="btn btn-gold" type="submit" id="irSubmit">내 일주 낭송시 받기</button>
+          </div>
+        </form>
+
+        <div class="ilju-result" id="iljuResult" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 무료 타로 -->
   <section class="tarot-sec" id="tarot">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-kicker">무료 체험 · 가입 없이 바로</p>
+        <p class="sec-kicker">무료 맛보기 ① · 가입 없이 바로</p>
         <h2>오늘의 타로 — 카드에 물어보기</h2>
         <p>고민의 분야를 고르고 카드를 뒤집어 보세요. 메이저 아르카나 22장으로 지금의 마음과 흐르는 흐름, 무극 선인의 조언을 읽어 드립니다.</p>
       </div>
@@ -524,81 +868,30 @@ footer a{color:var(--ink-2)}
     </div>
   </section>
 
-  <!-- 철학 -->
-  <section id="about">
+  <!-- 두 패널 유입 -->
+  <section id="next">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-kicker">왜 사람이 마지막에 서는가</p>
-        <h2>계산은 AI가, 책임은 사람이 집니다.</h2>
+        <p class="sec-kicker">맛보기 다음에</p>
+        <h2>더 깊이 알고 싶다면, 두 길이 있습니다</h2>
+        <p>내 일주 한 글자로는 보이지 않는 것 — 여덟 글자의 구조와 앞으로의 흐름 — 을 두 가지 방식으로 도와 드립니다.</p>
       </div>
-      <div class="philo">
-        <div class="card pad">
-          <p class="mark">한 문장으로</p>
-          <p class="quote">“같은 자리에서 넘어지는 것이 운명이 아니라,
-            그 자리를 아직 설명받지 못한 것입니다.”</p>
-          <p style="margin-top:16px">사주는 미래를 맞히는 점이 아니라, <b>내가 반복하는 방식</b>을 읽는 지도입니다.
-            그래서 이 리포트는 “당신은 이런 사람입니다”라고 단정하지 않습니다.
-            “이 원국은 이렇게 쓰일 때 빛납니다”라고 적습니다.</p>
+      <div class="two-panels">
+        <div class="panel-card gold">
+          <p class="k">① AI 분석 리포트</p>
+          <h3>읽고 두고두고 펼쳐 보는<br>한 권의 사주</h3>
+          <p>고전 원문과 출처, 장마다의 용어 풀이, 일주별 낭송시와 앞으로 열두 달까지. 11장 약 47쪽으로 엮어 PDF와 웹으로 보내 드립니다.</p>
+          <p class="price-line">기본 19,900원 <small>정가 29,000원</small> · 프리미엄 49,000원 <small>정가 59,000원</small></p>
+          <a class="btn btn-gold small" href="#product">리포트 상품 보기 →</a>
         </div>
-        <div class="card pad robot">
-          <h3>다빈치 로봇은 수술을 대신하지 않습니다</h3>
-          <p>손끝을 정밀하게 돕고, 마지막 판단은 의사가 합니다.
-            이 리포트도 같습니다. AI는 여덟 글자를 계산하고 열 장의 구조로 초안을 만듭니다.
-            <b>문장을 고르고, 고치고, 책임지는 일은 사람이 합니다.</b></p>
-          <p style="margin-top:12px">그래서 AI가 만든 초안을 그대로 보내지 않습니다.
-            제가 직접 읽고 문장을 다듬은 뒤에 보내 드립니다. 하루이틀이 더 걸리는 이유입니다.</p>
+        <div class="panel-card">
+          <p class="k">② 마스터 상담</p>
+          <h3>리포트를 읽고,<br>직접 묻고 싶은 분께</h3>
+          <p>프리미엄 리포트에 명리 마스터 무극 선인의 1:1 전화 상담 30분을 더했습니다. 큰 결정을 앞두셨다면 이 길로 오세요.</p>
+          <p class="price-line">150,000원 <small>프리미엄 리포트 포함</small></p>
+          <a class="btn btn-ghost small" href="#master">마스터 상담 보기 →</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 특장점 -->
-  <section id="why">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-kicker">왜 한솔 명리인가요</p>
-        <h2>일반 AI 사주와 다른 다섯 가지</h2>
-        <p>같은 여덟 글자라도, 계산을 누가 먼저 하느냐와 마지막 문장을 누가 책임지느냐에서 결과가 갈립니다.</p>
-      </div>
-
-      <div class="why-grid">
-        <article class="why-card lead">
-          <span class="why-n">01</span>
-          <h3>계산은 엔진이, 서술은 그 위에서</h3>
-          <p class="cmp"><b>일반 AI 사주</b>만세력·지장간·신살·십성을 그때그때 그럴듯하게 추정해 문장을 만듭니다.</p>
-          <p class="cmp ours"><b>한솔 명리</b>결정론적 엔진 v1.0.0이 원국을 먼저 확정하고, 상생·상극·십성까지 24항목을 교차검증(한솔QA)한 값 위에서만 씁니다. 계산이 흔들리면 문장도 흔들리지 않습니다.</p>
-        </article>
-
-        <article class="why-card">
-          <span class="why-n">02</span>
-          <h3>자동 발송으로 끝나지 않습니다</h3>
-          <p class="cmp"><b>일반 AI 사주</b>결제하면 곧바로 자동 생성된 문장이 그대로 나옵니다.</p>
-          <p class="cmp ours"><b>한솔 명리</b>명리 상담 마스터 무극 선인이 직접 읽고, 이 사주에 맞지 않는 문장은 고쳐서 보냅니다. 하루이틀이 더 걸리는 이유입니다.</p>
-        </article>
-
-        <article class="why-card">
-          <span class="why-n">03</span>
-          <h3>한 편의 책처럼, 열 장</h3>
-          <p class="cmp"><b>일반 AI 사주</b>키워드 몇 줄, 서너 쪽에서 끝납니다.</p>
-          <p class="cmp ours"><b>한솔 명리</b>개조식 나열이 아닌 10장 서사형 MECE 분석 <b style="display:inline;font-size:14px;color:var(--gold-2)">A4 30쪽 내외</b>(실측 발송본 40쪽 안팎)에 원국표, 인포그래픽 7종, 12칸 요약표를 더합니다.</p>
-        </article>
-
-        <article class="why-card">
-          <span class="why-n">04</span>
-          <h3>명리를 몰라도 끝까지 읽힙니다</h3>
-          <p class="cmp"><b>일반 AI 사주</b>십성·격국·통근 같은 말을 풀이 없이 던집니다.</p>
-          <p class="cmp ours"><b>한솔 명리</b>장마다 끝에 <b style="display:inline;font-size:14px;color:var(--gold-2)">‘용어 풀이’</b>를 붙입니다 — 용어·뜻·이론적 근거·사례 네 항목으로 3~5개씩, 앞 장과 겹치지 않게.</p>
-        </article>
-
-        <article class="why-card">
-          <span class="why-n">05</span>
-          <h3>명리와 시가 만나는 자리</h3>
-          <p class="cmp"><b>일반 AI 사주</b>어디서나 본 문장과 뻔한 격언으로 채웁니다.</p>
-          <p class="cmp ours"><b>한솔 명리</b>60갑자 일주마다 다른 물상 그림으로 시작해, 마지막에 일주별 낭송 추천시 한 편을 함께 읽습니다. 명리와 인문이 어우러진 한솔 명리만의 품격입니다.</p>
-        </article>
-      </div>
-
-      <p class="why-foot">리포트가 어떻게 구성되는지는 <a href="#report">‘리포트 구성’</a>에서 한 장씩 보실 수 있습니다.</p>
     </div>
   </section>
 
@@ -606,19 +899,35 @@ footer a{color:var(--ink-2)}
   <section id="report">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-kicker">납품물 · A4 30쪽 내외</p>
-        <h2>「내 인생 사용설명서」 10장, 서른 쪽 내외</h2>
-        <p>한 장 한 장이 이어져 하나의 이야기가 됩니다. <b>10장 서사형 MECE 분석 · A4 30쪽 내외 분량</b>에 원국표(지장간·12운성·신살), 인포그래픽 7종, 장마다 끝에 붙는 <b>용어 풀이</b>, 일주별 낭송 추천시를 더하고 명리 상담 마스터 무극 선인이 직접 검수합니다.</p>
+        <p class="sec-kicker">납품물 · 프리미엄 기준 11장 약 47쪽</p>
+        <h2>한 권의 책처럼 읽히는 사주</h2>
+        <p>한 장 한 장이 이어져 하나의 이야기가 됩니다. 고전 원문과 출처, 장마다 끝에 붙는 <b>용어 풀이</b>, 일주별 낭송 추천시, 그리고 <b>앞으로 열두 달</b>까지. 명리 마스터 무극 선인이 직접 검수합니다.</p>
       </div>
 
       <div class="spec-strip">
-        <div class="spec-item"><span class="k">본문</span><span>10장 서사형 MECE 분석 · A4 30쪽 내외 분량 (개조식 목록이 아닌 이야기체)</span></div>
-        <div class="spec-item"><span class="k">원국표</span><span>네 기둥 · 지장간 · 12운성(봉법·거법) · 신살을 한 표에</span></div>
-        <div class="spec-item"><span class="k">인포그래픽</span><span>7종 — 표지 물상 그림 · 진태양시 보정 타임라인 · 오행 세력 레이더 · 오행 순환도 · 모집단 위치 · 열두 달 월운 · 생활 개운 비교표와 30일 실천</span></div>
-        <div class="spec-item"><span class="k">용어 풀이</span><span>장마다 끝에 3~5개 — 용어 · 뜻 · 이론적 근거 · 사례 (앞 장과 겹치지 않게)</span></div>
-        <div class="spec-item"><span class="k">마무리</span><span>일주별 낭송 추천시 + 12칸 요약표 + 명리 상담 마스터 무극 선인 직접 검수</span></div>
+        <div class="spec-item"><span class="k">본문</span><span>11장 서사형 분석 · 프리미엄 약 47쪽 (개조식 나열이 아닌 이야기체)</span></div>
+        <div class="spec-item"><span class="k">원국표</span><span>네 기둥 · 지장간 · 12운성 · 신살을 한 표에</span></div>
+        <div class="spec-item"><span class="k">근거</span><span>적천수·자평진전·연해자평·궁통보감 등 고전 원문과 출처를 함께</span></div>
+        <div class="spec-item"><span class="k">용어 풀이</span><span>장마다 끝에 3~5개 — 뜻 · 근거 · 사례</span></div>
+        <div class="spec-item"><span class="k">앞으로 열두 달</span><span>발행일이 속한 절월부터 열두 달 — 지난 달이 섞이지 않게</span></div>
+        <div class="spec-item"><span class="k">마무리</span><span>일주별 낭송 추천시와 낭송법 · 생활 개운 · 12칸 요약표</span></div>
       </div>
+
       <div class="chapters" id="chapterList"></div>
+
+      <div class="quote-cards">
+        <div class="quote-card">
+          <p>“정화(丁火)는 장작불처럼 크게 타오르지 않고,
+            등불처럼 한 자리에서 오래 밝히는 불입니다.”</p>
+          <p class="q-t">견본 리포트 · 2장 일간과 오행의 균형</p>
+        </div>
+        <div class="quote-card">
+          <p>“오늘 하실 일은 하나입니다. 고치고 있는 글 한 편을,
+            더 손보지 말고 곁에 있는 사람 앞에서 소리 내어 읽어 주십시오.”</p>
+          <p class="q-t">견본 리포트 · 장마다 끝나는 ‘오늘 하실 일’</p>
+        </div>
+      </div>
+      <p class="quote-foot">모든 장은 ‘오늘 하실 일’ 하나로 끝납니다. 읽고 덮는 사주가 아니라, 내일 해 볼 일이 남는 사주입니다.</p>
 
       <div class="summary-preview card">
         <span class="tag">예시</span>
@@ -631,6 +940,11 @@ footer a{color:var(--ink-2)}
           표의 값은 예시입니다. 실제 리포트는 신청하신 원국으로 새로 계산합니다.
         </div>
       </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+        <button class="btn btn-gold" type="button" data-sample="1">견본 리포트 펼쳐 보기</button>
+        <a class="btn btn-ghost" href="#product">상품과 가격 보기</a>
+      </div>
     </div>
   </section>
 
@@ -638,45 +952,148 @@ footer a{color:var(--ink-2)}
   <section id="product">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-kicker">상품 선택</p>
-        <h2>지금 신청하실 상품</h2>
-        <p>온라인 신청은 AI 사주리포트 한 가지입니다. 마스터상담은 전화로 예약합니다.</p>
+        <p class="sec-kicker">상품·가격 · 정미년 입춘 출시 기념가</p>
+        <h2>나에게 맞는 깊이를 고르세요</h2>
+        <p>세 가지입니다. 기본과 프리미엄은 온라인으로 신청하고, 마스터 상담도 신청서로 접수하시면 전화로 시간을 잡아 드립니다.</p>
       </div>
-      <div class="products">
-        <button class="product" type="button" id="prodReport" aria-pressed="true">
-          <div class="head">
-            <h3>AI 사주리포트 · 내 인생 사용설명서</h3>
-            <span class="price">30,000<small>원</small></span>
-          </div>
+
+      <div class="plans" role="group" aria-label="상품 선택">
+        <button class="plan" type="button" id="plan_basic" data-plan="basic" aria-pressed="false">
+          <h3>기본 리포트</h3>
+          <p class="for">내 사주의 뼈대를 근거와 함께 알고 싶은 분</p>
+          <p class="p-price">19,900<small>원</small></p>
+          <p class="p-list-price">정가 <s>29,000원</s> · 2월 4일까지</p>
           <ul>
-            <li>만세력 정밀 계산 (절기·진태양시 기준)</li>
-            <li>10장 서사형 MECE 분석 → A4 30쪽 내외 본문</li>
-            <li>원국표(지장간·12운성·신살) + 인포그래픽 7종</li>
-            <li>장 끝마다 ‘용어 풀이’ — 뜻 · 이론적 근거 · 사례</li>
-            <li>일주별 낭송 추천시 + 12칸 요약표</li>
-            <li>명리 상담 마스터 무극 선인 직접 검수·문장 보완</li>
+            <li>원국·오행·십성·대운 요약</li>
+            <li>고전 근거 3~5개와 출처</li>
+            <li>일주 낭송시와 낭송법</li>
             <li>PDF · 웹 열람</li>
-            <li>입금 확인 후 영업일 2일 내 이메일 발송</li>
-            <li>분석 착수 전 전액 환불 · 착수 후 3일 이내 50% 환불</li>
           </ul>
-          <span class="pick">✓ 선택됨 — 이 상품으로 신청합니다</span>
+          <span class="pick">이 상품으로 신청</span>
         </button>
 
-        <div class="product master">
-          <h3>마스터상담 8종 <span style="font-size:12.5px;color:var(--muted);font-weight:400">· 전화 예약</span></h3>
-          <p>온라인 화상(Zoom)으로 서로 얼굴을 보고 이야기하는 상담입니다.</p>
-          <ol>
-            <li>인생전환 대운 상담 <span>전화 예약</span></li>
-            <li>궁합·부부 상담 <span>전화 예약</span></li>
-            <li>자녀·진로 상담 <span>전화 예약</span></li>
-            <li>사업·직업 상담 <span>전화 예약</span></li>
-            <li>돈·재물운 상담 <span>전화 예약</span></li>
-            <li>작명·이름 상담 <span>전화 예약</span></li>
-            <li>택일·이사 상담 <span>전화 예약</span></li>
-            <li>건강·생활 리듬 상담 <span>전화 예약</span></li>
-          </ol>
-          <p style="margin-top:12px">상담비 10만 원 균일 · 월~토 10:00~18:00</p>
-          <a class="telbtn" href="tel:01087109935">☎ 010-8710-9935 전화 예약</a>
+        <button class="plan" type="button" id="plan_premium" data-plan="premium" aria-pressed="true">
+          <span class="ribbon">추천</span>
+          <h3>프리미엄 리포트</h3>
+          <p class="for">한 권으로 소장하고 두고두고 읽고 싶은 분</p>
+          <p class="p-price">49,000<small>원</small></p>
+          <p class="p-list-price">정가 <s>59,000원</s> · 2월 4일까지</p>
+          <ul>
+            <li>11장 전체 · 약 47쪽</li>
+            <li>고전 원문과 출처 · 장별 용어 풀이</li>
+            <li>낭송시 · 낭송 음성</li>
+            <li>앞으로 열두 달</li>
+            <li>PDF · 웹 열람</li>
+          </ul>
+          <span class="pick">이 상품으로 신청</span>
+        </button>
+
+        <button class="plan" type="button" id="plan_master" data-plan="master" aria-pressed="false">
+          <h3>마스터 상담</h3>
+          <p class="for">리포트를 읽고 직접 묻고 싶은 분</p>
+          <p class="p-price">150,000<small>원</small></p>
+          <p class="p-list-price">프리미엄 리포트 포함 · 1종</p>
+          <ul>
+            <li>프리미엄 리포트 전체</li>
+            <li>명리 마스터 무극 선인 1:1 전화 상담 30분</li>
+            <li>상담 뒤에 남길 요약 메모</li>
+          </ul>
+          <span class="pick">이 상품으로 신청</span>
+        </button>
+      </div>
+      <p class="price-note">표시 가격은 부가가치세를 포함한 금액입니다. 출시 기념가는 2월 4일까지 적용되고, 그 뒤에는 정가로 돌아갑니다.</p>
+    </div>
+  </section>
+
+  <!-- 마스터 상담 -->
+  <section id="master" style="padding-top:6px">
+    <div class="wrap">
+      <div class="card pad" style="border-color:rgba(230,184,92,.32);background:linear-gradient(160deg, rgba(230,184,92,.1), rgba(20,25,54,.65))">
+        <div style="display:grid;gap:22px" class="author">
+          <div>
+            <div class="sealbig" style="width:88px;height:88px;font-size:26px">無極</div>
+            <p class="role">명리 마스터 무극 선인<br>1:1 전화 상담 30분</p>
+          </div>
+          <div>
+            <h3 style="font-family:var(--serif);font-size:23px;margin-bottom:10px">프리미엄 리포트를 읽고, 직접 물어보세요</h3>
+            <p>리포트에는 근거와 계산이 적혀 있습니다. 그러나 큰 결정을 앞두셨을 때 끝까지 궁금한 것은 대개 한두 가지입니다.
+              프리미엄 리포트에 <b>전화 상담 30분</b>을 더해, 그 한두 가지를 직접 여쭤보실 수 있게 했습니다.</p>
+            <p style="margin-top:10px;font-size:14px;color:var(--muted)">상담 시간은 신청 후 서로 맞춰 잡습니다. 월~토 10:00~18:00 · 상담은 한국어로 진행합니다.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+              <a class="btn btn-gold" href="#apply" data-pick="master">마스터 상담 신청서 쓰기 · 150,000원</a>
+              <a class="btn btn-ghost" href="tel:01087109935">☎ 010-8710-9935 전화 문의</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 이용 절차 -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">이용 절차</p>
+        <h2>세 단계면 받아 보실 수 있습니다</h2>
+      </div>
+      <ol class="proc">
+        <li>
+          <span class="n">1</span>
+          <b>태어난 정보 입력</b>
+          <p>생년월일, 음력·양력, 태어난 시각과 그 시각의 출처, 태어난 곳, 가장 궁금한 질문 두 가지를 적어 주세요.</p>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <b>결제</b>
+          <p>신청서를 보내면 화면에 입금 계좌가 바로 나옵니다. 생성이 시작되기 전에는 전액 환불해 드리며, 시작된 뒤에는 청약철회가 제한됩니다.</p>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <b>받아 보기</b>
+          <p>입금 확인 후 영업일 2일 안에 이메일로 보내 드립니다. PDF로 내려받고 웹 화면으로도 보실 수 있습니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 혼례판 사주단자 -->
+  <section id="wedding">
+    <div class="wrap">
+      <div class="wedding">
+        <p class="k">혼례판 사주단자 · 준비 중</p>
+        <h2>사주단자, 이제 한 권의 책으로 보냅니다</h2>
+        <p class="body">혼담이 오가면 신랑 집은 붉은 보자기에 사주단자를 싸서 보냈습니다. “저는 이런 사람입니다”라는, 가장 오래되고 정중한 인사였지요.
+          한솔 명리는 그 여덟 글자를 고전의 근거와 한 편의 시로 풀어, 함께 살아갈 사람에게 건넬 수 있는 한 권의 책으로 엮습니다.</p>
+        <ul>
+          <li>두 사람 각각의 리포트 (혼례용 문체)</li>
+          <li>서로에게 건네는 일주 낭송시</li>
+          <li>한지 인쇄본과 붉은 보자기 포장</li>
+        </ul>
+        <p class="small">혼례판은 서로를 이해하는 데 초점을 두고 쓰며, 흉한 내용은 단정하지 않고 건강·배우자에 관한 서술은 담지 않습니다.
+          리포트의 주인이 직접 주문하고 먼저 읽어 본 뒤 전달하며, 상대방의 출생 정보는 본인의 동의를 받은 경우에만 입력해 주세요.</p>
+        <a class="btn btn-ghost" href="tel:01087109935">혼례판 사주단자 문의 · 010-8710-9935</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 저자 -->
+  <section id="author">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">이 리포트를 설계한 사람</p>
+        <h2>계산은 엔진이, 판단은 사람이</h2>
+      </div>
+      <div class="card pad">
+        <div class="author">
+          <div>
+            <div class="sealbig">無極</div>
+            <p class="role">명리 마스터 무극 선인<br>한솔 명리상담소 대표<br>시낭송 교육자 · 문학평론가</p>
+          </div>
+          <div>
+            <h3>명리 마스터 무극 선인</h3>
+            <p>시 한 편의 숨결이 쉼표 하나로 바뀌듯, 사주도 한 글자의 자리로 삶의 읽기가 달라집니다. 평론가로서 문장을 읽어 온 눈으로 명리학·자미두수·타로를 정식으로 공부했고, 그 둘을 이어 한솔 명리를 만들었습니다.</p>
+            <p>계산은 엔진이, 문장은 AI가 쓰지만 <b>판단 규칙과 고전 근거, 시의 배정은 모두 제가 세우고 감수합니다.</b></p>
+          </div>
         </div>
       </div>
     </div>
@@ -696,6 +1113,11 @@ footer a{color:var(--ink-2)}
           <span class="on" data-s="1"><i>1</i> 기본 정보</span><span class="bar"></span>
           <span data-s="2"><i>2</i> 질문·연락처</span><span class="bar"></span>
           <span data-s="3"><i>3</i> 확인·동의</span>
+        </div>
+
+        <div class="summary-card" id="planBar" style="margin-bottom:20px">
+          <div><span class="k">선택한 상품</span><span class="v" id="planBarName">프리미엄 리포트 · 49,000원</span></div>
+          <div><span class="k">출시 기념가</span><span class="v" id="planBarNote">정가 59,000원 → 2월 4일까지</span></div>
         </div>
 
         <!-- 1단계 -->
@@ -760,6 +1182,17 @@ footer a{color:var(--ink-2)}
               </label>
               <p class="note warn" id="unknownNote" style="display:none">시주(時柱)를 제외하고 분석합니다. 해석의 범위가 좁아질 수 있습니다.</p>
               <p class="err" id="e_time"></p>
+              <div style="margin-top:14px">
+                <label class="lbl" for="f_time_source">출생시각의 출처 <small>선택 · 해석의 신뢰도에 쓰입니다</small></label>
+                <select id="f_time_source">
+                  <option value="">고르지 않음</option>
+                  <option value="병원 기록">병원 기록</option>
+                  <option value="부모님 기억">부모님 기억</option>
+                  <option value="가족·지인의 기억">가족·지인의 기억</option>
+                  <option value="모름">모름</option>
+                </select>
+                <p class="note">병원 기록이 가장 정확합니다. 시각이 경계에 가까우면 리포트에서 다시 확인해 달라고 먼저 말씀드립니다.</p>
+              </div>
             </div>
             <div class="field">
               <label class="lbl" for="f_region">출생지 <small>선택 · 진태양시 보정</small></label>
@@ -781,12 +1214,17 @@ footer a{color:var(--ink-2)}
         <!-- 2단계 -->
         <fieldset id="step2" style="display:none">
           <legend>2. 질문과 연락처</legend>
-          <p class="step-hint">지금 가장 궁금한 것을 적어 주시면 6장 ‘지금의 시간’에서 먼저 답해 드립니다.</p>
+          <p class="step-hint">지금 가장 궁금한 것을 두 가지까지 적어 주시면, 그 질문에 먼저 답하는 장을 따로 둡니다.</p>
 
           <div class="field">
-            <label class="lbl" for="f_question">지금 가장 궁금한 것 <small>선택 · 500자</small></label>
-            <textarea id="f_question" maxlength="500" placeholder="예: 올해 이직해도 될까요? / 아이 진로를 어떻게 봐야 할까요?"></textarea>
-            <p class="note"><span id="qCount">0</span>/500자</p>
+            <label class="lbl" for="f_q1">가장 궁금한 질문 1 <small>선택 · 300자</small></label>
+            <textarea id="f_q1" maxlength="300" style="min-height:84px" placeholder="예: 올해 이직해도 될까요?"></textarea>
+            <p class="note"><span id="q1Count">0</span>/300자</p>
+          </div>
+          <div class="field">
+            <label class="lbl" for="f_q2">가장 궁금한 질문 2 <small>선택 · 300자</small></label>
+            <textarea id="f_q2" maxlength="300" style="min-height:84px" placeholder="예: 아이 진로를 어떻게 봐야 할까요?"></textarea>
+            <p class="note"><span id="q2Count">0</span>/300자</p>
           </div>
 
           <div class="row2">
@@ -834,6 +1272,7 @@ footer a{color:var(--ink-2)}
         <fieldset id="step3" style="display:none">
           <legend>3. 확인과 동의</legend>
           <p class="step-hint">아래 내용을 확인하시고 동의해 주세요.</p>
+          <p class="note" style="margin:-6px 0 16px">이 리포트는 <b>생성형 인공지능(AI)을 활용해 작성</b>되며, 한솔 명리상담소가 설계한 계산 엔진과 판단 규칙을 따릅니다. 생성이 시작된 뒤에는 디지털 콘텐츠 특성상 청약철회가 제한됩니다.</p>
 
           <div class="summary-card" id="reviewCard"></div>
 
@@ -852,8 +1291,8 @@ footer a{color:var(--ink-2)}
           <label class="check" for="c_prepay" style="margin-top:14px">
             <input type="checkbox" id="c_prepay">
             <span><b>선결제·환불 규정 확인</b> <span class="req">필수</span><br>
-              30,000원을 먼저 입금하시면 분석을 시작합니다. <b>신청서 작성 후 3일 이내에 입금하지 않으면 착수하지 않고 신청이 자동으로 취소·종료됩니다.</b><br>
-              환불은 <b>분석 착수 전에는 전액(100%)</b>, <b>착수 후 3일 이내에 요청하시면 50%</b>를 돌려 드립니다. 그 뒤에는 환불 대신 문장을 다시 써 드립니다.</span>
+              <b id="prepayAmount">49,000원</b>을 먼저 입금하시면 분석을 시작합니다. <b>신청서 작성 후 3일 이내에 입금하지 않으면 착수하지 않고 신청이 자동으로 취소·종료됩니다.</b><br>
+              환불은 <b>분석(생성) 착수 전에는 전액(100%)</b>, <b>착수 후 3일 이내에 요청하시면 50%</b>를 돌려 드립니다. 그 뒤에는 환불 대신 문장을 다시 써 드립니다.</span>
           </label>
 
           <label class="check" for="c_marketing" style="margin-top:14px">
@@ -900,7 +1339,7 @@ footer a{color:var(--ink-2)}
 
   <div class="card pad pay-card">
     <h3><span aria-hidden="true">🏦</span> 입금 안내</h3>
-    <div class="payline"><span class="k">금액</span><span class="v big" id="doneAmount">30,000원</span>
+    <div class="payline"><span class="k">금액</span><span class="v big" id="doneAmount">49,000원</span>
       <button class="copybtn" type="button" data-copy="amount">복사</button></div>
     <div class="payline"><span class="k">계좌</span><span class="v">카카오뱅크 <span id="doneAccount">3333-06-1674908</span></span>
       <button class="copybtn" type="button" data-copy="account">복사</button></div>
@@ -928,18 +1367,101 @@ footer a{color:var(--ink-2)}
     </div>
   </div>
 
-  <p class="trustline">분석 착수 전에는 전액 환불, 착수 후 3일 이내에 요청하시면 50%를 환불해 드립니다.<br>
-    한솔 명리상담소 · 명리 상담 마스터 무극 선인</p>
+  <p class="trustline">분석(생성) 착수 전에는 전액 환불, 착수 후 3일 이내에 요청하시면 50%를 환불해 드립니다.<br>
+    한솔 명리상담소 · 명리 마스터 무극 선인</p>
 </div>
+
+<!-- 자주 묻는 질문 · 고지 -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">자주 묻는 질문</p>
+      <h2>결제 전에 확인하세요</h2>
+    </div>
+
+    <details class="faq" open>
+      <summary>AI가 쓰는 리포트인가요?</summary>
+      <div class="a">네. 여덟 글자와 대운은 자체 계산 엔진이 세우고, 문장은 생성형 AI가 씬니다. 다만 판단 규칙과 고전 근거, 낭송시 배정은 명리 마스터 무극 선인이 설계하고 감수합니다. 그대로 자동 발송하지 않고, 이 사주에 맞지 않는 문장은 사람이 다시 고칩니다.</div>
+    </details>
+    <details class="faq">
+      <summary>태어난 시각을 모르면 어떻게 하나요?</summary>
+      <div class="a">시주를 빼고 분석합니다. 범위가 좀 좁아지지만 원국·대운·십성은 그대로 읽어 드립니다. 무료 낭송시는 일주만 필요해 생년월일만으로 받으실 수 있습니다. 단, 밤 11시 이후에 태어나셨다면 학파에 따라 일주가 달라질 수 있어 시각을 함께 확인하는 편이 좋습니다.</div>
+    </details>
+    <details class="faq">
+      <summary>서머타임 기간에 태어났는데 괜찮을까요?</summary>
+      <div class="a">서머타임과 경도, 균시차를 자동으로 보정하고, 보정 전후가 같은지 다른지를 리포트 첫 장에 보여 드립니다. 시주가 바뀌는 경계에 가까우면 출생 기록을 다시 확인해 달라고 먼저 말씀드립니다.</div>
+    </details>
+    <details class="faq">
+      <summary>시험 합격이나 소송 결과도 알 수 있나요?</summary>
+      <div class="a">결과를 단정하지 않습니다. 그 일을 앞둔 시기의 흐름과 마음가짐, 해 볼 일을 말씀드리고, 법률·의료·투자 문제는 전문가와 상의하시도록 권합니다.</div>
+    </details>
+    <details class="faq">
+      <summary>환불이 되나요?</summary>
+      <div class="a">리포트 생성이 시작되기 전에는 전액 환불해 드립니다. 생성이 시작된 뒤에는 디지털 콘텐츠 특성상 청약철회가 제한됩니다. 다만 안내한 구성과 다르거나 계산 오류가 확인되면 다시 만들어 드리거나 환불해 드립니다.</div>
+    </details>
+    <details class="faq">
+      <summary>입력한 정보는 어떻게 보관하나요?</summary>
+      <div class="a">리포트 생성과 발송에만 씁니다. 문장 생성을 위해 해외 AI 서버로 전송되는 항목은 이름·연락처를 제외하거나 가명으로 처리하며, 보관 기간은 개인정보 처리방침을 따릅니다. 무료 맛보기에서 받은 이메일은 무료 결과와 리포트 소식에만 쓰고, 언제든 철회하실 수 있습니다.</div>
+    </details>
+    <details class="faq">
+      <summary>가족이나 친구 것도 주문할 수 있나요?</summary>
+      <div class="a">네. 다만 당사자의 동의를 받은 뒤 입력해 주세요. 상대방의 출생 정보는 본인이 동의한 경우에만 받습니다.</div>
+    </details>
+    <details class="faq">
+      <summary>무료 맛보기만 이용해도 되나요?</summary>
+      <div class="a">그러셔도 됩니다. 타로와 내 일주 낭송시, 견본 리포트는 결제 없이 보실 수 있습니다. 유료 리포트는 그 다음에 결정하셔도 됩니다.</div>
+    </details>
+    <details class="faq">
+      <summary>마스터 상담 30분은 어떻게 진행되나요?</summary>
+      <div class="a">입금이 확인되고 프리미엄 리포트를 받으신 뒤, 전화로 시간을 맞춰 30분 동안 이야기합니다. 그동안 궁금하셨던 두 가지 질문을 중심으로 상담하고, 상담 뒤에 남길 요약 메모를 함께 보내 드립니다.</div>
+    </details>
+
+    <div class="legal">
+      <ul>
+        <li>이 리포트는 <b>생성형 인공지능(AI)을 활용해 작성</b>되며, 한솔 명리상담소가 설계한 계산 엔진과 판단 규칙을 따릅니다.</li>
+        <li>명리 해석은 삶을 돌아보기 위한 참고 자료이며, 의료·법률·투자 등 전문가의 판단을 대신하지 않습니다.</li>
+        <li>디지털 콘텐츠로, 생성이 시작된 뒤에는 청약철회가 제한됩니다. 구매 전에 무료 낭송시와 견본으로 미리 체험하실 수 있습니다.</li>
+        <li>만 14세 미만은 이용할 수 없습니다.</li>
+        <li>후기와 이용자 수는 실제 확인된 것만 싣고, 무상으로 제공받고 쓴 후기는 그 사실을 함께 표시합니다.</li>
+      </ul>
+      <p class="biz">상호 한솔 명리상담소 · 대표 명리 마스터 무극 선인 · 사업자등록번호 및 통신판매업 신고번호는 개업 절차에 맞추어 표기합니다.<br>
+        상담 시간 월~토 10:00~18:00 · ☎ 010-8710-9935 · gdhan77@gmail.com<br>
+        이용약관 · 개인정보 처리방침 · 환불 규정은 문의해 주시면 바로 보내 드립니다.</p>
+    </div>
+  </div>
+</section>
 </main>
+
+<!-- 견본 리포트 모달 -->
+<div class="modal" id="sampleModal" role="dialog" aria-modal="true" aria-labelledby="sampleTitle">
+  <div class="veil" data-sample-close></div>
+  <div class="box">
+    <button class="close" type="button" data-sample-close aria-label="닫기">✕</button>
+    <h3 id="sampleTitle">견본 리포트 · 가상 인물</h3>
+    <p class="hint">실제 고객 사례가 아닌 가상 인물로 만든 견본입니다. 표지와 첫 다섯 쪽을 보실 수 있고, 전문은 PDF로 내려받으실 수 있습니다.</p>
+    <div class="pages">
+      <figure><img src="./assets/sample/p1.jpg" alt="견본 리포트 1쪽 · 표지" loading="lazy"><figcaption>1쪽 · 표지와 생년월일 보정</figcaption></figure>
+      <figure><img src="./assets/sample/p2.jpg" alt="견본 리포트 2쪽" loading="lazy"><figcaption>2쪽</figcaption></figure>
+      <figure><img src="./assets/sample/p3.jpg" alt="견본 리포트 3쪽" loading="lazy"><figcaption>3쪽</figcaption></figure>
+      <figure><img src="./assets/sample/p4.jpg" alt="견본 리포트 4쪽" loading="lazy"><figcaption>4쪽</figcaption></figure>
+      <figure><img src="./assets/sample/p5.jpg" alt="견본 리포트 5쪽" loading="lazy"><figcaption>5쪽</figcaption></figure>
+    </div>
+    <div class="m-cta">
+      <a class="btn btn-gold" href="./assets/sample/hansol-sample-report.pdf" target="_blank" rel="noopener">견본 PDF 전체 열기</a>
+      <a class="btn btn-ghost" href="#product">상품과 가격 보기</a>
+      <p class="note">전문은 11장 약 47쪽입니다. 견본은 표지와 앞 다섯 쪽만 담았습니다.</p>
+    </div>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">
-    <p class="fbrand">한솔 명리상담소 · 명리 상담 마스터 무극 선인</p>
-    <p>사업자등록번호 · 통신판매업 신고번호는 개업 절차에 맞추어 표기합니다.<br>
+    <p class="fbrand">한솔 명리상담소 · 명리 마스터 무극 선인</p>
+    <p>고전이 근거를 대고, 시가 마음을 읽는 사주.<br>
       상담 시간 월~토 10:00~18:00 · ☎ <a href="tel:01087109935">010-8710-9935</a> · <a href="mailto:gdhan77@gmail.com">gdhan77@gmail.com</a></p>
     <div class="footlinks">
-      <a href="#tarot">무료 타로</a><a href="#report">리포트 구성</a><a href="#apply">신청서</a>
+      <a href="#free">무료 맛보기</a><a href="#tarot">무료 타로</a><a href="#report">리포트 11장</a>
+      <a href="#product">상품·가격</a><a href="#apply">신청서</a><a href="#faq">자주 묻는 질문</a>
       <a href="#" id="openSettings2">연결 설정</a>
     </div>
     <p style="margin-top:10px;font-size:12px" id="demoFoot">이 화면은 상담사 본인 확인용 체험판입니다. 실제 접수는 구글시트 연결 후 이루어집니다.</p>
@@ -973,11 +1495,18 @@ footer a{color:var(--ink-2)}
 
 <div id="toast" role="status" aria-live="polite"></div>
 
+<script src="./assets/ilju-data.js"></script>
 <script>
 (function(){
   'use strict';
 
-  var PRICE = 30000;
+  var PLANS = {
+    basic:  { key:'basic',   name:'기본 리포트',   price:19900,  list:29000, note:'정가 29,000원 → 2월 4일까지' },
+    premium:{ key:'premium', name:'프리미엄 리포트', price:49000,  list:59000, note:'정가 59,000원 → 2월 4일까지' },
+    master: { key:'master',  name:'마스터 상담',   price:150000, list:0,     note:'프리미엄 리포트 + 1:1 전화 상담 30분' }
+  };
+  function planOf(){ return PLANS[state.product] || PLANS.premium; }
+  function won(n){ return Number(n||0).toLocaleString('ko-KR') + '원'; }
   var BANK = { bank:'카카오뱅크', account:'3333-06-1674908', holder:'한경동' };
   var K_CFG = 'hs_app_config_v1';
   var K_APPS = 'hs_apps_v1';
@@ -1004,7 +1533,7 @@ footer a{color:var(--ink-2)}
   try{ var raw = lsGet(K_CFG); if(raw) cfg = JSON.parse(raw); }catch(e){ cfg = { endpoint: DEFAULT_ENDPOINT }; }
   if(!cfg.endpoint) cfg.endpoint = DEFAULT_ENDPOINT;
 
-  var state = { step:1, product:'report', src:{}, submitting:false, last:null };
+  var state = { step:1, product:'premium', src:{}, submitting:false, last:null };
 
   /* ── 유입 경로 수집 ── */
   function collectSrc(){
@@ -1064,23 +1593,22 @@ footer a{color:var(--ink-2)}
 
   /* ── 정적 목록 ── */
   var CHAPTERS = [
-    ['1','명식 요약과 시간 보정','태어난 날의 계절과 공기, 진태양시 보정, 네 기둥'],
-    ['2','일간과 오행의 균형','일간의 성정, 오행의 많고 적음, 뿌리(통근)'],
-    ['3','십성 구조와 격국','겉으로 드러난 나와 속의 나, 자리마다의 역할'],
-    ['4','강약·용신·조후','신강·신약의 근거, 용신과 희신·기신'],
-    ['5','합충과 신살','합·충·형·파, 12신살과 공망·귀인'],
-    ['6','타고난 기질과 적성·직업의 길','12운성의 리듬, 일하는 방식과 맞는 자리'],
-    ['7','재물과 인간관계','재성과 관성, 배우자 자리, 되풀이하는 습관'],
-    ['8','대운의 궤적','십 년 단위 흐름과 전환점'],
-    ['9','올해와 열두 달','세운·월운, 물어보신 질문에 대한 답'],
-    ['10','개운과 삶의 총평','살리는 기운과 생활 속 처방']
+    ['1','명식 요약과 시간 보정','내 여덟 글자와, 그 글자를 세운 계산 과정'],
+    ['2','일간과 오행의 균형','무엇이 넘치고 무엇이 비어 있는지'],
+    ['3','십성 구조와 격국','남에게 보이는 나와 속에 숨은 나'],
+    ['4','강약·용신·조후','나를 살리는 기운과 피할 기운'],
+    ['5','합충과 신살','끌어당기고 부딪히는 인연의 자리'],
+    ['6','타고난 기질과 적성·직업의 길','일과 재능이 잘 맞물리는 방향'],
+    ['7','재물과 인간관계','돈과 사람을 대하는 나의 방식'],
+    ['8','대운의 궤적','10년 단위로 바뀌는 삶의 계절'],
+    ['9','앞으로 열두 달','달마다의 흐름과 할 일'],
+    ['10','개운과 삶의 총평','습관·색·방향으로 기운을 고르는 법'],
+    ['11','일주별 낭송 추천시','나를 위한 시 한 편과 낭송법']
   ];
-  var POEM_CH = ['시','일주별 낭송 추천시','내 일주에 맞는 블로그 낭송 추천시 — 10장과 별도로 한 편'];
   function renderChapters(){
     var html = CHAPTERS.map(function(c){
       return '<div class="ch"><span class="n">'+c[0]+'</span><div><b>'+esc(c[1])+'</b><span>'+esc(c[2])+'</span></div></div>';
     }).join('');
-    html += '<div class="ch poem"><span class="n">'+POEM_CH[0]+'</span><div><b>'+esc(POEM_CH[1])+'</b><span>'+esc(POEM_CH[2])+'</span></div></div>';
     $('#chapterList').innerHTML = html;
   }
   var SAMPLE_CELLS = [
@@ -1094,8 +1622,8 @@ footer a{color:var(--ink-2)}
     ['⑧ 관계','귀하게 여기되 서두르지 않음'],
     ['⑨ 건강','수기(水氣) · 하체와 수면 관리'],
     ['⑩ 살리는 기운','목(木) · 아침 햇빛과 산책'],
-    ['⑪ 올해 키워드','정리'],
-    ['⑫ 올해의 문장','버리면 들어옵니다']
+    ['⑪ 앞으로 열두 달','첫 달의 할 일 하나'],
+    ['⑫ 지금의 문장','버리면 들어옵니다']
   ];
   function renderSummary(){
     $('#summaryPreview').innerHTML = SAMPLE_CELLS.map(function(c){
@@ -1342,9 +1870,9 @@ footer a{color:var(--ink-2)}
 
     html += '<div class="read-cta">'
       + '<p class="lead">타로가 짚어 준 자리를 생년월일시로 더 정확히 읽어 드립니다.</p>'
-      + '<a class="btn btn-gold" href="#apply">AI 사주리포트 신청 · 30,000원</a>'
-      + '<a class="btn btn-ghost" href="#product">1:1 화상 마스터 상담 8종 · 100,000원</a>'
-      + '<p class="note">리포트는 10장 서사형 MECE 분석 A4 30쪽 내외, 상담은 1:1 Zoom 8종 10만 원 균일(전화 예약)입니다.</p>'
+      + '<a class="btn btn-gold" href="#product">AI 사주리포트 · 기본 19,900원부터</a>'
+      + '<a class="btn btn-ghost" href="#master">마스터 상담 · 150,000원</a>'
+      + '<p class="note">프리미엄 리포트는 11장 약 47쪽, 마스터 상담은 프리미엄에 1:1 전화 상담 30분을 더한 상품입니다.</p>'
       + '</div>';
 
     var rd=$('#tarotReading');
@@ -1391,6 +1919,134 @@ footer a{color:var(--ink-2)}
     });
   }
 
+  /* ── 상품 선택 · 가격 표시 ── */
+  function setPlan(key){
+    if(!PLANS[key]) return;
+    state.product=key;
+    $$('.plan').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-plan')===key?'true':'false'); });
+    var pl=planOf();
+    var n=$('#planBarName'), note=$('#planBarNote'), pa=$('#prepayAmount');
+    if(n) n.textContent=pl.name+' ・ '+won(pl.price);
+    if(note) note.textContent=pl.note;
+    if(pa) pa.textContent=won(pl.price);
+    $$('.plan .pick').forEach(function(el){
+      var mine=el.closest('.plan').getAttribute('data-plan')===key;
+      el.innerHTML = mine ? '✓ 선택됨 — 이 상품으로 신청합니다' : '이 상품으로 신청';
+    });
+  }
+
+  /* ── 일주 계산 (음력 변환 + 60갑자) ── */
+  var ILJU_DATA = window.HANSOL_ILJU_DATA || {};
+  var ILJU = ILJU_DATA.ILJU || [];
+  var BY_HANJA = {};
+  ILJU.forEach(function(d){ BY_HANJA[d.h]=d; });
+  var LUN = (function(){
+    var L=ILJU_DATA.LUNAR; if(!L) return null;
+    var dec=function(s){ return s.split(',').map(function(x){ return parseInt(x,36); }); };
+    return { start:dec(L.start), ym:dec(L.ym), epoch:Date.UTC(1900,0,1) };
+  })();
+  var STEMS10=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+  var BR12=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+  function lunarToSolar(y,m,d,leap){
+    if(!LUN) return { error:'음력 표를 불러오지 못했습니다.' };
+    for(var i=0;i<LUN.ym.length-1;i++){
+      var v=LUN.ym[i];
+      if(Math.floor(v/100)===y && Math.floor((v%100)/2)===m && (v%2===1)===!!leap){
+        var len=LUN.start[i+1]-LUN.start[i];
+        if(d<1||d>len) return { error:'음력 '+y+'년 '+(leap?'윤':'')+m+'월은 '+len+'일까지입니다.' };
+        var dt=new Date(LUN.epoch+(LUN.start[i]+d-1)*86400000);
+        return { year:dt.getUTCFullYear(), month:dt.getUTCMonth()+1, day:dt.getUTCDate() };
+      }
+    }
+    return { error:'음력 '+y+'년에는 '+(leap?'윤':'')+m+'월이 없습니다. 음력을 다시 확인해 주세요.' };
+  }
+  function jdn(y,m,d){
+    var a=Math.floor((14-m)/12), y2=y+4800-a, m2=m+12*a-3;
+    return d+Math.floor((153*m2+2)/5)+365*y2+Math.floor(y2/4)-Math.floor(y2/100)+Math.floor(y2/400)-32045;
+  }
+  function dayGz(y,m,d){
+    var i=((jdn(y,m,d)+49)%60+60)%60;
+    return STEMS10[i%10]+BR12[i%12];
+  }
+
+  function iljuResultHtml(d){
+    var poems=(d.poems||[]).map(function(p){
+      return '<li><span>'+esc(p[0])+' 「'+esc(p[1])+'」</span>'+(p[2]?'<span class="pd">공유저작물</span>':'')+'</li>';
+    }).join('');
+    var traits=String(d.trait||'').split('/').filter(function(x){return x;}).slice(0,3).join(' · ');
+    return '<div class="ir-head">'
+      + '<div class="ir-art"><img src="./assets/ilju/'+esc(d.img)+'.jpg" alt="'+esc(d.h)+' '+esc(d.k)+' 일주 물상 그림" loading="lazy">'
+      + '<p class="cap">'+esc(d.pt)+'</p></div>'
+      + '<div><p class="ir-hanja">'+esc(d.h)+'</p><p class="ir-hangul">'+esc(d.k+' · '+d.yy+d.el)+'</p>'
+      + '<p class="ir-title">'+esc(d.sym)+'</p>'
+      + '<p class="ir-desc">'+esc(d.pd)+'</p>'
+      + '<div class="ir-chips"><span class="ir-chip">색 '+esc(d.g[0])+'</span><span class="ir-chip">방향 '+esc(d.g[1])+'</span><span class="ir-chip">숫자 '+esc(d.g[2])+'</span></div>'
+      + '</div></div>'
+      + '<ul class="ir-three">'
+      + '<li><span class="n">한 줄</span><span><b>'+esc(d.sym)+'</b> — '+esc(traits)+'의 결로 읽힙니다.</span></li>'
+      + '<li><span class="n">한 편</span><span>이 일주에 배정된 낭송시 세 편 가운데, 오늘은 '+esc(d.poems[0][0])+' 「'+esc(d.poems[0][1])+'」'+josaP(d.poems[0][1],'을','를')+' 권합니다.</span></li>'
+      + '<li><span class="n">한 마디</span><span>'+esc(d.rp)+' 읽어 보세요.</span></li>'
+      + '</ul>'
+      + '<div class="ir-poems"><p class="t">이 일주에 배정된 낭송시</p><ol>'+poems+'</ol></div>'
+      + '<div class="ir-cta">'
+      + '<button class="btn btn-gold small" type="button" data-pick="premium">프리미엄 리포트 49,000원</button>'
+      + '<button class="btn btn-ghost small" type="button" data-pick="basic">기본 리포트 19,900원</button>'
+      + '<button class="btn btn-ghost small" type="button" data-pick="master">마스터 상담 150,000원</button>'
+      + '<p class="note">일주 한 글자만 본 맛보기입니다. 여덟 글자 전체와 대운, 앞으로 열두 달은 리포트에서 이어집니다. 밤 11시 이후 출생이면 학파에 따라 일주가 달라질 수 있습니다.</p>'
+      + '</div>';
+  }
+
+  function iljuSubmit(){
+    var box=$('#iljuResult');
+    var msg=$('#irErr');
+    function fail(t){ if(msg){ msg.textContent=t; msg.classList.add('show'); } }
+    if(msg){ msg.textContent=''; msg.classList.remove('show'); }
+    var b=val('ir_birth');
+    if(!b || !validDateStr(b)){ fail('생년월일을 선택해 주세요.'); return; }
+    if(b<'1900-01-01' || b>todayStr()){ fail('1900년 이후, 오늘 이전 날짜만 볼 수 있습니다.'); return; }
+    var em=val('ir_email');
+    if(!em || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ fail('결과를 보내 드릴 이메일을 확인해 주세요.'); return; }
+    if(!$('#ir_consent').checked){ fail('개인정보 수집·이용에 동의해 주세요.'); return; }
+    var p=b.split('-').map(Number);
+    var cal=($('input[name=ir_cal]:checked')||{}).value||'solar';
+    var leap=!!($('#ir_leap') && $('#ir_leap').checked);
+    var solar={year:p[0],month:p[1],day:p[2]};
+    if(cal==='lunar'){
+      var r=lunarToSolar(p[0],p[1],p[2],leap);
+      if(r.error){ fail(r.error); return; }
+      solar={year:r.year,month:r.month,day:r.day};
+    }
+    var h=dayGz(solar.year,solar.month,solar.day);
+    var d=BY_HANJA[h];
+    if(!d){ fail('일주 자료를 찾지 못했습니다. 잠시 후 다시 시도해 주세요.'); return; }
+    box.hidden=false;
+    box.innerHTML=iljuResultHtml(d);
+    if(box.scrollIntoView){ var y=box.getBoundingClientRect().top+window.pageYOffset-80; if(window.scrollTo) window.scrollTo({top:(y>0?y:0),behavior:'smooth'}); }
+
+    var payload={
+      birth_date:b, calendar_type:cal, is_leap_month:leap,
+      solar_date:solar.year+'-'+pad2(solar.month)+'-'+pad2(solar.day),
+      ilju:d.h, ilju_ko:d.k, symbol:d.sym, email:em.toLowerCase(), phone:val('ir_phone'),
+      consent:{ privacy:true, marketing:false }, utm:state.src, client_time:new Date().toISOString()
+    };
+    if(!cfg.endpoint) return;
+    post(cfg.endpoint,{action:'freeLead',payload:payload}).then(function(res){
+      if(res && res.ok && res.email_sent){ toast('같은 내용을 '+em+'로 보내 드렸습니다'); }
+      else if(res && res.ok){ toast('결과를 보여 드렸습니다. 메일은 잠시 뒤 따로 보내 드립니다'); }
+    }).catch(function(){});
+  }
+
+  /* ── 견본 리포트 모달 ── */
+  function openSample(ev){
+    if(ev) ev.preventDefault();
+    var m=$('#sampleModal'); if(!m) return;
+    m.classList.add('open'); document.body.style.overflow='hidden';
+  }
+  function closeSample(){
+    var m=$('#sampleModal'); if(!m) return;
+    m.classList.remove('open'); document.body.style.overflow='';
+  }
+
   /* ── 출생지: 시·도 → 시·군·구 (경도 보정용 전국 목록) ── */
   var REGIONS = {
     '서울특별시':['종로구','중구','용산구','성동구','광진구','동대문구','중랑구','성북구','강북구','도봉구','노원구','은평구','서대문구','마포구','양천구','강서구','구로구','금천구','영등포구','동작구','관악구','서초구','강남구','송파구','강동구'],
@@ -1421,7 +2077,7 @@ footer a{color:var(--ink-2)}
   function renderPlaces(region){
     var sel=$('#f_place');
     var list=REGIONS[region]||[];
-    if(!list.length){ sel.innerHTML='<option value="">'+(region?'직접 적어 주세요':'먼저 시·도를 선택해 주세요')+'</option>'; return; }
+    if(!list.length){ sel.innerHTML='<option value="">'+(region?'직접 적어 주세요':'시·군·구')+'</option>'; return; }
     sel.innerHTML='<option value="">시·군·구 선택</option>'+list.map(function(k){
       return '<option value="'+esc(region+' '+k)+'">'+esc(k)+'</option>';
     }).join('');
@@ -1584,17 +2240,19 @@ footer a{color:var(--ink-2)}
     var name=val('f_name'), b=val('f_birth'), c=calendar()==='lunar'?'음력':'양력';
     var leap=(c==='음력'&&$('#f_leap').checked)?' 윤달':'';
     var t=timeLabel();
+    var pl=planOf();
     var rows=[
       ['성명', name||'-'],
       ['성별', gender()==='M'?'남':(gender()==='F'?'여':'-')],
       ['생년월일', (b||'-')+' · '+c+leap+' · '+t],
+      ['시각 출처', val('f_time_source')||(timeUnknown()?'모름':'적지 않음')],
       ['출생지', val('f_region') ? birthPlace() : '서울 기준(선택 안 함)'],
       ['이메일', val('f_email')||'-'],
       ['연락처', val('f_phone')||'-'],
       ['직업', val('f_job')||'적지 않음'],
       ['입금자명', val('f_depositor')||name||'-'],
-      ['상품', '「내 인생 사용설명서」 AI 사주리포트 · 30,000원'],
-      ['질문', val('f_question')||'적지 않음']
+      ['상품', pl.name+' · '+won(pl.price)],
+      ['질문', [val('f_q1'),val('f_q2')].filter(function(x){return x;}).join(' / ')||'적지 않음']
     ];
     $('#reviewCard').innerHTML = rows.map(function(r){
       return '<div><span class="k">'+esc(r[0])+'</span><span class="v">'+esc(r[1])+'</span></div>';
@@ -1603,16 +2261,20 @@ footer a{color:var(--ink-2)}
 
   function collect(){
     var name=val('f_name');
+    var pl=planOf();
+    var q1=val('f_q1'), q2=val('f_q2');
     return {
       name:name, gender:gender(),
       calendar_type:calendar(), is_leap_month:(calendar()==='lunar' && $('#f_leap').checked),
       birth_date:val('f_birth'), birth_time: timeUnknown()?'':to24(),
       time_unknown: timeUnknown(), birth_place: birthPlace(),
+      birth_time_source: timeUnknown() ? '모름' : val('f_time_source'),
       birth_region: val('f_region'), birth_place_detail: (val('f_region')==='국외'? val('f_place_etc') : val('f_place')),
-      job: val('f_job'), question: val('f_question'),
+      job: val('f_job'), question: [q1,q2].filter(function(x){return x;}).join(' / '),
+      question_1: q1, question_2: q2,
       email: val('f_email').toLowerCase(), phone: val('f_phone'),
       depositor_name: val('f_depositor')||name,
-      product:'report', amount:PRICE,
+      product: pl.key, product_name: pl.name, amount: pl.price,
       consent:{ privacy:$('#c_privacy').checked, prepay:$('#c_prepay').checked, marketing:$('#c_marketing').checked },
       utm: state.src,
       client_time: new Date().toISOString(),
@@ -1742,7 +2404,8 @@ footer a{color:var(--ink-2)}
     state.last=info;
     var dup=!!info.duplicate;
     $('#doneCode').textContent=info.code;
-    $('#doneAmount').textContent=nf(PRICE)+'원';
+    var paidAmt=(info.data && info.data.amount) || planOf().price;
+    $('#doneAmount').textContent=won(paidAmt);
     $('#doneAccount').textContent=BANK.account;
     $('#doneDepositor').textContent=(info.data&&info.data.depositor_name)||'-';
     $('#doneEmail').textContent=(info.data&&info.data.email)||'-';
@@ -1899,24 +2562,47 @@ footer a{color:var(--ink-2)}
       $('#f_place_etc').style.display = (r==='국외')?'block':'none';
       if(r!=='국외') $('#f_place_etc').value='';
     });
-    $('#f_question').addEventListener('input', function(){
-      $('#qCount').textContent=this.value.length;
-    });
+    $('#f_q1').addEventListener('input', function(){ $('#q1Count').textContent=this.value.length; });
+    $('#f_q2').addEventListener('input', function(){ $('#q2Count').textContent=this.value.length; });
     $('#f_name').addEventListener('blur', function(){
       if(!val('f_depositor')) $('#f_depositor').setAttribute('placeholder', this.value? (this.value+' (성명과 같음)') : '비워 두시면 성명과 같게 처리합니다');
     });
 
-    $('#prodReport').addEventListener('click', function(){
-      state.product='report';
-      $('#prodReport').setAttribute('aria-pressed','true');
-      toast('AI 사주리포트 30,000원으로 신청합니다');
+    $$('.plan').forEach(function(b){
+      b.addEventListener('click', function(){
+        setPlan(b.getAttribute('data-plan'));
+        toast(planOf().name+' · '+won(planOf().price)+'로 신청합니다');
+      });
     });
+    $$('[data-pick]').forEach(function(el){
+      el.addEventListener('click', function(){
+        setPlan(el.getAttribute('data-pick'));
+        var a=$('#apply'); if(a && a.scrollIntoView) a.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+    $$('[data-sample]').forEach(function(el){ el.addEventListener('click', openSample); });
+    $$('[data-sample-close]').forEach(function(el){ el.addEventListener('click', closeSample); });
+    $$('[data-free-focus]').forEach(function(el){
+      el.addEventListener('click', function(){
+        var box=$('#iljuBox'); if(box && box.scrollIntoView) box.scrollIntoView({behavior:'smooth',block:'start'});
+        setTimeout(function(){ var f=$('#ir_birth'); if(f) f.focus({preventScroll:true}); }, 420);
+      });
+    });
+    $$('input[name=ir_cal]').forEach(function(r){
+      r.addEventListener('change', function(){
+        var w=$('#irLeapWrap');
+        var lunar=($('input[name=ir_cal]:checked')||{}).value==='lunar';
+        if(w) w.style.display=lunar?'flex':'none';
+        if(!lunar && $('#ir_leap')) $('#ir_leap').checked=false;
+      });
+    });
+    $('#iljuForm').addEventListener('submit', function(e){ e.preventDefault(); iljuSubmit(); });
 
     $('#openSettings').addEventListener('click', openDrawer);
     $('#openSettings2').addEventListener('click', function(e){ e.preventDefault(); openDrawer(); });
     $('#bannerConnect').addEventListener('click', openDrawer);
     $$('[data-close]').forEach(function(el){ el.addEventListener('click', closeDrawer); });
-    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeDrawer(); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeDrawer(); closeSample(); } });
     $('#saveConn').addEventListener('click', saveConn);
     $('#testConn').addEventListener('click', testConn);
     $('#clearLocal').addEventListener('click', function(){
@@ -1930,7 +2616,7 @@ footer a{color:var(--ink-2)}
       var kind=b.getAttribute('data-copy'), txt='';
       if(kind==='code') txt=$('#doneCode').textContent;
       else if(kind==='account') txt=BANK.account;
-      else if(kind==='amount') txt=nf(PRICE)+'원';
+      else if(kind==='amount') txt=won((state.last && state.last.data && state.last.data.amount) || planOf().price);
       else if(kind==='all') txt=BANK.bank+' '+BANK.account+' (예금주 '+BANK.holder+')';
       copyText(txt).then(function(ok){
         toast(ok?('복사했습니다: '+txt):'복사하지 못했습니다. 길게 눌러 선택해 주세요');
@@ -1950,7 +2636,8 @@ footer a{color:var(--ink-2)}
       $('#screenDone').style.display='none';
       $('#screenApply').style.display='block';
       $('#applyForm').reset();
-      $('#qCount').textContent='0';
+      $('#q1Count').textContent='0';
+      $('#q2Count').textContent='0';
       $('#unknownNote').style.display='none';
       $('#leapWrap').style.display='none';
       renderPlaces('');
@@ -1978,6 +2665,7 @@ footer a{color:var(--ink-2)}
     var bd=$('#f_birth');
     bd.max=todayStr(); bd.min='1900-01-01';
     bind();
+    setPlan('premium');
     refreshLocalList();
     showStep(1, false);
   }
