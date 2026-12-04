@@ -232,6 +232,24 @@ select option{background:#1b2148;color:#ffffff}
 details.explain{margin-top:6px;font-size:13px;color:var(--muted)}
 details.explain summary{cursor:pointer;color:var(--gold-2)}
 details.explain p{margin-top:8px;line-height:1.65}
+/* 개인정보 수집/이용동의 블록 (신청 1단계 · 무료 낭송시) */
+.consent-box{border:1px solid var(--line-2);border-radius:var(--r-s);padding:16px 17px 15px;background:rgba(255,255,255,.03);margin-top:22px}
+.consent-box h3{display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:.2px;margin-bottom:11px}
+.consent-box h3::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--gold);flex:0 0 auto}
+.consent-list{list-style:none;counter-reset:consent;margin:0 0 2px;padding:0}
+.consent-list li{counter-increment:consent;position:relative;padding-left:19px;font-size:13.5px;line-height:1.72;color:var(--muted);margin-bottom:5px}
+.consent-list li:last-child{margin-bottom:0}
+.consent-list li::before{content:counter(consent) ".";position:absolute;left:0;top:0;color:var(--gold-2);font-weight:700}
+.consent-list b{color:var(--ink-2);font-weight:600}
+.consent-box .note{margin-top:10px}
+.consent-box .check{margin:13px 0 0}
+.consent-box.compact{padding:13px 14px 12px;margin:16px 0 10px}
+.consent-box.compact h3{font-size:14px;margin-bottom:8px}
+.consent-box.compact .consent-list li{font-size:12.8px;line-height:1.65;margin-bottom:3px}
+@media(max-width:520px){
+  .consent-box{padding:14px 14px 13px}
+  .consent-list li{font-size:13px}
+}
 .actions{display:flex;gap:10px;justify-content:space-between;margin-top:26px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 26px;border-radius:999px;
   font-size:16.5px;font-weight:700;transition:.15s;text-decoration:none}
@@ -840,6 +858,17 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
           <p class="inline-note">결과는 이 화면에 바로 나오고, 같은 내용을 적어 주신 이메일로도 보내 드립니다.
             밤 11시 이후에 태어나셨다면 학파에 따라 일주가 달라질 수 있어, 유료 리포트에서는 시각을 함께 확인합니다.</p>
 
+          <div class="consent-box compact">
+            <h3>개인정보 수집/이용동의</h3>
+            <ol class="consent-list">
+              <li><b>개인정보 수집 주체</b> : 한솔 명리상담소 (대표 한경동 · 명리 상담 마스터 무극 선인)</li>
+              <li><b>개인정보 수집·이용 목적</b> : 무료 일주 낭송시 발송 및 리포트 안내</li>
+              <li><b>개인정보 수집 항목</b> : 생년월일, 이메일, 연락처(선택)</li>
+              <li><b>개인정보 보유 및 이용 기간</b> : 목적 달성 및 동의 철회 시 지체 없이 파기</li>
+              <li><b>동의를 거부할 수 있으며</b>, 거부 시 무료 낭송시 발송이 제한됩니다.</li>
+            </ol>
+          </div>
+
           <label class="check" for="ir_consent" style="margin-bottom:0">
             <input type="checkbox" id="ir_consent">
             <span><b>개인정보 수집·이용 동의</b> <span class="req">필수</span><br>
@@ -1245,6 +1274,29 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
             </div>
           </div>
 
+          <!-- 개인정보 수집/이용동의 · 연월일시(출생 시간·출생지) 입력 바로 아래 -->
+          <div class="consent-box" id="step1Consent">
+            <h3>개인정보 수집/이용동의</h3>
+            <ol class="consent-list">
+              <li><b>개인정보 수집 주체</b> : 한솔 명리상담소 (대표 한경동 · 명리 상담 마스터 무극 선인)</li>
+              <li><b>개인정보 수집·이용 목적</b> : 사주 명리 분석, 맞춤형 리포트 제작·발송 및 상담 안내</li>
+              <li><b>개인정보 수집 항목</b> : 성명, 성별, 생년월일·시각, 출생지, 이메일, 연락처, 직업, 질문 내용</li>
+              <li><b>개인정보 보유 및 이용 기간</b> : 상담 이력 3년, 결제 기록 5년(관계 법령), 동의 철회 시 지체 없이 파기</li>
+              <li><b>동의를 거부할 수 있으며</b>, 거부 시 사주 분석 신청이 제한됩니다.</li>
+            </ol>
+            <p class="note">본 리포트는 생성형 AI를 활용해 작성되며, 한솔 명리상담소가 설계한 계산 엔진과 판단 규칙을 따릅니다.</p>
+            <details class="explain"><summary>자세히 보기</summary>
+              <p>이용 목적 상세: 만세력 계산, AI 분석 초안 생성, 상담가 검수, 리포트 발송, 입금 확인.<br>
+                제3자 제공: 하지 않습니다. 분석 초안 생성을 위해 국외 AI 서비스로 내용이 전송될 수 있으며, 이름·연락처는 제외하거나 가명으로 처리합니다.<br>
+                보관 기간: 신청·리포트 3년(상담 이력), 결제 기록 5년(전자상거래법). 동의 철회 시 즉시 분리·삭제.</p>
+            </details>
+            <label class="check" for="c_privacy">
+              <input type="checkbox" id="c_privacy">
+              <span><b>개인정보 수집·이용에 동의합니다.</b> <span class="req">필수</span></span>
+            </label>
+            <p class="err" id="e_privacy"></p>
+          </div>
+
           <div class="actions">
             <span></span>
             <button class="btn btn-gold" type="button" data-next="2">다음 →</button>
@@ -1311,24 +1363,12 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
         <!-- 3단계 -->
         <fieldset id="step3" style="display:none">
           <legend>3. 확인과 동의</legend>
-          <p class="step-hint">아래 내용을 확인하시고 동의해 주세요.</p>
+          <p class="step-hint">아래 내용을 확인하시고 동의해 주세요. 개인정보 수집·이용 동의는 1단계에서 받았습니다.</p>
           <p class="note" style="margin:-6px 0 16px">이 리포트는 <b>생성형 인공지능(AI)을 활용해 작성</b>되며, 한솔 명리상담소가 설계한 계산 엔진과 판단 규칙을 따릅니다. 리포트는 <b>디지털 어문저작물(맞춤형 PDF·웹 리포트)</b>로, <b>발송이 시작된 뒤에는 열람 여부와 관계없이 청약철회(단순 변심 환불)가 제한</b>됩니다. 결제 전에 <a href="#free" style="color:var(--gold);text-decoration:underline">무료 낭송시</a>와 <a href="#sampleModal" data-sample="1" style="color:var(--gold);text-decoration:underline">견본 리포트</a>로 먼저 확인해 주세요.</p>
 
           <div class="summary-card" id="reviewCard"></div>
 
-          <label class="check" for="c_privacy">
-            <input type="checkbox" id="c_privacy">
-            <span><b>개인정보 수집·이용 동의</b> <span class="req">필수</span><br>
-              성명·생년월일시·연락처·이메일을 사주 분석과 리포트 발송 목적으로만 사용하며, 상담 이력 3년 보관 후 파기합니다.</span>
-          </label>
-          <details class="explain"><summary>자세히 보기</summary>
-            <p>수집 항목: 성명, 성별, 생년월일·시각, 출생지, 이메일, 연락처, 직업, 질문 내용.<br>
-              이용 목적: 만세력 계산, AI 분석 초안 생성, 상담가 검수, 리포트 발송, 입금 확인.<br>
-              보관 기간: 신청·리포트 3년(상담 이력), 결제 기록 5년(전자상거래법). 동의 철회 시 즉시 분리·삭제.<br>
-              제3자 제공: 하지 않습니다. 분석 초안 생성을 위해 국외 AI 서비스로 내용이 전송될 수 있으며, 이름·연락처는 제외하거나 가명으로 처리합니다.</p>
-          </details>
-
-          <label class="check" for="c_prepay" style="margin-top:14px">
+          <label class="check" for="c_prepay">
             <input type="checkbox" id="c_prepay">
             <span><b>선결제·환불 규정 확인</b> <span class="req">필수</span><br>
               <b id="prepayAmount">24,500원</b>을 먼저 입금하시면 분석을 시작합니다. <b>신청서 작성 후 3일 이내에 입금하지 않으면 착수하지 않고 신청이 자동으로 취소·종료됩니다.</b><br>
@@ -2255,7 +2295,7 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
   }
 
   function validateStep1(){
-    clearErrs(['e_name','e_gender','e_birth','e_cal','e_time']);
+    clearErrs(['e_name','e_gender','e_birth','e_cal','e_time','e_privacy']);
     var ok=true;
     var name=val('f_name');
     if(!name){ setErr('e_name','성명을 적어 주세요.'); ok=false; }
@@ -2277,6 +2317,7 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
       if(!hour12()){ setErr('e_time','출생 시간의 ‘시’를 골라 주시거나, 모르시면 ‘시간을 모릅니다’를 체크해 주세요.'); ok=false; }
       else if(minuteVal()<0){ setErr('e_time','출생 시간의 ‘분’을 골라 주세요. 모르시면 00분으로 두셔도 됩니다.'); ok=false; }
     }
+    if(!$('#c_privacy').checked){ setErr('e_privacy','개인정보 수집·이용에 동의해 주셔야 다음 단계로 넘어갈 수 있습니다.'); ok=false; }
     return ok;
   }
 
@@ -2297,8 +2338,8 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
   function validateStep3(){
     clearErrs(['e_consent']);
     var ok=true;
-    if(!$('#c_privacy').checked){ setErr('e_consent','개인정보 수집·이용에 동의해 주셔야 신청할 수 있습니다.'); ok=false; }
-    else if(!$('#c_prepay').checked){ setErr('e_consent','선결제·환불(발송 이후 청약철회 제한) 규정에 동의해 주세요.'); ok=false; }
+    if(!$('#c_privacy').checked){ setErr('e_privacy','개인정보 수집·이용에 동의해 주셔야 신청할 수 있습니다.'); ok=false; }
+    if(!$('#c_prepay').checked){ setErr('e_consent','선결제·환불(발송 이후 청약철회 제한) 규정에 동의해 주세요.'); ok=false; }
     return ok;
   }
 
@@ -2318,7 +2359,8 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
       ['직업', val('f_job')||'적지 않음'],
       ['입금자명', val('f_depositor')||name||'-'],
       ['상품', pl.name+' · '+won(pl.price)],
-      ['질문', [val('f_q1'),val('f_q2')].filter(function(x){return x;}).join(' / ')||'적지 않음']
+      ['질문', [val('f_q1'),val('f_q2')].filter(function(x){return x;}).join(' / ')||'적지 않음'],
+      ['개인정보 동의', $('#c_privacy').checked?'동의함':'미동의']
     ];
     $('#reviewCard').innerHTML = rows.map(function(r){
       return '<div><span class="k">'+esc(r[0])+'</span><span class="v">'+esc(r[1])+'</span></div>';
@@ -2596,7 +2638,7 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
     });
 
     /* 입력을 고치면 그 칸의 오래된 오류 문구는 지운다 */
-    var ERR_MAP={ f_name:'e_name', f_birth:'e_birth', f_email:'e_email', f_email2:'e_email2', f_phone:'e_phone', c_privacy:'e_consent', c_prepay:'e_consent' };
+    var ERR_MAP={ f_name:'e_name', f_birth:'e_birth', f_email:'e_email', f_email2:'e_email2', f_phone:'e_phone', c_privacy:'e_privacy', c_prepay:'e_consent' };
     Object.keys(ERR_MAP).forEach(function(id){
       var el=$('#'+id); if(!el) return;
       ['input','change'].forEach(function(ev){ el.addEventListener(ev, function(){ setErr(ERR_MAP[id],''); }); });
