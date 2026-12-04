@@ -2678,7 +2678,7 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
   function tpMetaHtml(r, st){
     var el = r.elements, els = TPE.ELEMENTS.map(function(e){ return e + (el[e]||0); }).join(' ');
     return '<div class="tp-meta">'
-      + '<span class="tp-chip">일간 ' + r.dayMaster.ko + r.dayMaster.element + '</span>'
+      + '<span class="tp-chip">일간 ' + r.dayMaster.ko + r.dayMaster.element + ' · 일지 ' + TPE.BRANCHES_KO[r.chart.day.branch] + r.chart.day.branchElement + '</span>'
       + '<span class="tp-chip">일간 세력 ' + st.label + '</span>'
       + '<span class="tp-chip">오행 ' + els + '</span>'
       + '<span class="tp-chip">시각 보정 ' + (r.correction.totalMin > 0 ? '+' : '−') + Math.abs(Math.round(r.correction.totalMin)) + '분</span>'
