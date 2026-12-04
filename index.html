@@ -2486,10 +2486,10 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
   }
   function tpStrengthLine(st, tail){
     if(st.label === '신강')
-      return '일간을 돕는 기운이 ' + st.score + '점으로 두터운 편(신강)입니다. 안에 모인 힘은 밖으로 써야 균형이 잡힙니다 — 맡은 일, 사람을 키우는 자리, 표현하는 일에 먼저 쓰십시오.' + (tail||'');
+      return '일간을 돕는 기운이 두터운 편(신강)입니다. 안에 모인 힘은 밖으로 써야 균형이 잡힙니다 — 맡은 일, 사람을 키우는 자리, 표현하는 일에 먼저 쓰십시오.' + (tail||'');
     if(st.label === '신약')
-      return '일간을 돕는 기운이 ' + st.score + '점으로 얇은 편(신약)입니다. 혼자 다 짊어지기보다 사람·시간표·환경의 도움을 미리 설계하는 쪽이 낫습니다.' + (tail||'');
-    return '일간을 돕는 기운이 ' + st.score + '점으로 고르게 놓였습니다(중화). 큰 파도보다 걸음의 리듬이 결과를 만드는 사주입니다.' + (tail||'');
+      return '일간을 돕는 기운이 얇은 편(신약)입니다. 혼자 다 짊어지기보다 사람·시간표·환경의 도움을 미리 설계하는 쪽이 낫습니다.' + (tail||'');
+    return '일간을 돕는 기운이 고르게 놓였습니다(중화). 큰 파도보다 걸음의 리듬이 결과를 만드는 사주입니다.' + (tail||'');
   }
   function tpElementLine(r){
     var el = r.elements, keys = TPE.ELEMENTS, n = r.chart.hour ? 8 : 6;
@@ -2679,7 +2679,7 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
     var el = r.elements, els = TPE.ELEMENTS.map(function(e){ return e + (el[e]||0); }).join(' ');
     return '<div class="tp-meta">'
       + '<span class="tp-chip">일간 ' + r.dayMaster.ko + r.dayMaster.element + '</span>'
-      + '<span class="tp-chip">강약 ' + st.label + ' ' + st.score + '</span>'
+      + '<span class="tp-chip">일간 세력 ' + st.label + '</span>'
       + '<span class="tp-chip">오행 ' + els + '</span>'
       + '<span class="tp-chip">시각 보정 ' + (r.correction.totalMin > 0 ? '+' : '−') + Math.abs(Math.round(r.correction.totalMin)) + '분</span>'
       + '</div>';
@@ -2711,7 +2711,7 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
       + '<button class="btn btn-ghost small" type="button" data-sample="1">견본 리포트 먼저 보기</button>'
       + '<p class="note">2027년 열두 달 상세 전략과 내 용신 풀이는 리포트에 담깁니다. 버튼을 누르면 신청 1단계로 넘어가고, 방금 입력한 생년월일·시각·성별·출생지가 그대로 채워집니다.</p>'
       + '</div>'
-      + '<p class="tp-note">사기둥과 오행은 절입 시각·출생지 경도를 보정해 계산했습니다. 이 풀이는 명리 규칙에 따른 참고용이며, 의료·법률·투자 같은 판단의 근거로 삼지 마십시오.</p>';
+      + '<p class="tp-note">사기둥과 오행은 절입 시각·출생지 경도를 보정해 계산했습니다. 일간 세력은 천간·지지에서 비겁·인성의 비중을 가늠한 요약이고, 정밀한 강약 점수와 용신 풀이는 리포트에서 다룹니다. 이 풀이는 명리 규칙에 따른 참고용이며, 의료·법률·투자 같은 판단의 근거로 삼지 마십시오.</p>';
     $$('[data-taste-apply]', box).forEach(function(el){ el.addEventListener('click', tpApply); });
     $$('[data-sample]', box).forEach(function(el){ el.addEventListener('click', openSample); });
     $$('[data-taste-tab]', box).forEach(function(el){
