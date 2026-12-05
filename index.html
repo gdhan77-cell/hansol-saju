@@ -465,6 +465,10 @@ footer a{color:var(--ink-2)}
 .beta-note{margin-top:6px;font-size:12.5px;color:var(--gold-2);font-weight:600}
 .beta-over .beta-only{display:none!important}
 .beta-box + .plans{margin-top:26px}
+/* 베타 후기 설문 링크 (2026-12-06) */
+.beta-box li a{color:var(--gold);border-bottom:1px solid rgba(230,184,92,.5)}
+.beta-survey{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(230,184,92,.28);font-size:13.5px;color:var(--ink-2);line-height:1.7}
+.beta-survey a{color:var(--gold);font-weight:700;border-bottom:1px solid rgba(230,184,92,.55);padding-bottom:1px;white-space:nowrap}
 .beta-after{display:none}
 .beta-over .beta-after{display:inline}
 .nav-link{font-size:14px;color:var(--ink-2);padding:6px 2px;white-space:nowrap}
@@ -1204,9 +1208,10 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
         <ul>
           <li>대상 — 프리미엄 리포트 11챕터 · 약 40쪽 (기본·마스터 상담 가격은 그대로)</li>
           <li>가격 — <b>24,500원</b> (출시 특가 49,000원의 50% · 정가 59,000원 대비 58% 할인)</li>
-          <li>조건 — 받으신 후 설문지 작성 제출(솔직한 후기 포함)</li>
+          <li>조건 — 받으신 후 <a href="https://docs.google.com/forms/d/e/1FAIpQLScrnpHwVn3ria3LfamJ1vXP95mFg85FT6vFu_IgAw8ChEsCdA/viewform" target="_blank" rel="noopener">설문지</a> 작성 제출(솔직한 후기 포함)</li>
           <li>기간 — <b>2026년 12월 31일까지</b> 입금하신 분 · 30명 선착순 마감</li>
         </ul>
+        <p class="beta-survey">설문은 리포트를 받으신 뒤 10일 이내에 작성하시면 됩니다(약 10분). 끝까지 작성해 주신 분께 정식 출시 후 마스터 상담 30% 할인권을 드립니다. <a href="https://docs.google.com/forms/d/e/1FAIpQLScrnpHwVn3ria3LfamJ1vXP95mFg85FT6vFu_IgAw8ChEsCdA/viewform" target="_blank" rel="noopener">베타 후기 설문지 열기 →</a></p>
       </div>
 
       <div class="plans" role="group" aria-label="상품 선택">
@@ -1636,6 +1641,12 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
     </div>
   </div>
 
+  <div class="card pad beta-only" style="margin-top:14px" id="doneSurveyCard">
+    <h3 style="font-family:var(--serif);font-size:18px;margin-bottom:10px">리포트를 다 읽으신 뒤 — 베타 후기 설문</h3>
+    <p class="note" style="margin:0 0 12px">리포트를 받으시고 다 읽으신 뒤에 아래 설문에 솔직한 후기를 남겨 주세요(약 10분). 고칠 점과 틀린 곳을 알려 주시면 다음 분의 리포트가 나아집니다. 끝까지 작성해 주신 분께 정식 출시 후 <b>마스터 상담 30% 할인권</b>을 드립니다.</p>
+    <a class="btn btn-gold small" href="https://docs.google.com/forms/d/e/1FAIpQLScrnpHwVn3ria3LfamJ1vXP95mFg85FT6vFu_IgAw8ChEsCdA/viewform" target="_blank" rel="noopener">베타 후기 설문지 열기 →</a>
+  </div>
+
   <p class="trustline">발송 개시 전에는 전액 환불, 발송이 시작된 뒤에는 열람 여부와 관계없이 디지털 어문저작물로 보아 단순 변심 환불이 제한됩니다.<br>
     제작상 하자는 무료 재작성 또는 전액 환불해 드립니다.<br>
     한솔 명리상담소 · 명리 마스터 무극 선인</p>
@@ -1667,7 +1678,8 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
     </details>
     <details class="faq" open>
       <summary>12월 베타 특가는 무엇인가요?</summary>
-      <div class="a">12월 11일 정식 출시 전에 리포트 내용을 검증해 주실 테스터 30분을 모시는 자리입니다. 프리미엄 리포트(11챕터 · 약 40쪽)를 출시 특가 49,000원의 50%인 <b>24,500원</b>에 보내 드리고, 받으신 후 설문지에 솔직한 후기와 고칠 점을 담아 작성해 제출해 주시면 됩니다. 2026년 12월 31일까지 입금하신 분에 한하며, 30명이 차면 마감합니다. 기본 리포트(19,900원)와 마스터 상담(150,000원)은 베타와 상관없이 같은 가격입니다.</div>
+      <div class="a">12월 11일 정식 출시 전에 리포트 내용을 검증해 주실 테스터 30분을 모시는 자리입니다. 프리미엄 리포트(11챕터 · 약 40쪽)를 출시 특가 49,000원의 50%인 <b>24,500원</b>에 보내 드리고, 받으신 후 설문지에 솔직한 후기와 고칠 점을 담아 작성해 제출해 주시면 됩니다. 2026년 12월 31일까지 입금하신 분에 한하며, 30명이 차면 마감합니다. 기본 리포트(19,900원)와 마스터 상담(150,000원)은 베타와 상관없이 같은 가격입니다.<br><br>
+        설문은 리포트를 받으신 뒤 10일 이내에 하시면 됩니다. → <a href="https://docs.google.com/forms/d/e/1FAIpQLScrnpHwVn3ria3LfamJ1vXP95mFg85FT6vFu_IgAw8ChEsCdA/viewform" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">베타 후기 설문지 열기</a></div>
     </details>
     <details class="faq" id="refundPolicy" open>
       <summary>환불·청약철회는 어떻게 되나요?</summary>
