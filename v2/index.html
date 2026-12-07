@@ -116,7 +116,7 @@ h2{font-size:22px;line-height:1.5}
   font-size:17px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.5}
 .chip:hover{border-color:var(--ok)}
 .chip[aria-pressed="true"]{background:var(--ok-soft);border:2px solid var(--ok);padding:11px 13px;font-weight:600}
-.chip[aria-pressed="true"]::after{content:"✓";color:var(--ok);font-weight:700;font-size:16px}
+.chip[aria-pressed="true"]::after{content:"";flex:0 0 16px;width:16px;height:16px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 8.4l3.2 3.2L13 4.8' fill='none' stroke='%232F6F62' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/16px no-repeat}
 .seg{display:flex;gap:8px;margin-top:10px}
 .seg button{flex:1;min-height:52px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
 .seg button[aria-pressed="true"]{background:var(--ok-soft);border:2px solid var(--ok);font-weight:600}
@@ -877,6 +877,11 @@ details.consent ul{margin:8px 0 0 18px}
     S.step = n;
     $$('.step').forEach(function(sec){ sec.classList.toggle('on', Number(sec.getAttribute('data-step')) === n); });
     var prog = $('#prog');
+    if(n === 6){
+      var cp = $('#inConsentPrivacy'), cq = $('#inConsentPrepay');
+      if(cp) cp.checked = !!S.privacy;   /* 5단계에서 받은 동의를 그대로 보여 준다 */
+      if(cq) cq.checked = !!S.prepay;
+    }
     if(n >= 1 && n <= 6){
       prog.hidden = false;
       $('#progText').textContent = n + ' / 6';
@@ -1311,6 +1316,10 @@ details.consent ul{margin:8px 0 0 18px}
     if(S.submitting) return;
     if(!validate6()) return;
     var payload = buildPayload();
+    if(!payload.email || !payload.phone){
+      setErr('err6','연락처가 비어 있습니다. 5단계로 돌아가 이메일과 휴대폰을 다시 적어 주세요.');
+      return;
+    }
     S.submitting = true;
     var btn = $('#submitBtn');
     btn.disabled = true; btn.textContent = '접수 중…';
@@ -1408,8 +1417,8 @@ details.consent ul{margin:8px 0 0 18px}
     ctx.font = '600 74px "Nanum Myeongjo","Noto Serif KR",serif';
     ctx.fillText((S.name || '') + ' 님의', 110, 300);
 
-    if(S.chart){
-      var day = S.chart.day;
+    if(S.chart && S.chart.chart){
+      var day = S.chart.chart.day;
       ctx.font = '600 74px "Nanum Myeongjo","Noto Serif KR",serif';
       ctx.fillText(day.hanja, 110, 392);
       var il = iljuOf(S.chart);
@@ -1607,7 +1616,9 @@ details.consent ul{margin:8px 0 0 18px}
       try{ renderHook(); }catch(e){}
     }
     renderPlans();
-    go(Math.min(step, 6));
+    /* 연락처(이메일·휴대폰)는 기기에 저장하지 않으므로, 5단계 이후는 5단계부터 다시 받는다 */
+    var target = (step >= 5) ? 5 : step;
+    go(target);
   }
 
   /* ── 시작 ── */
