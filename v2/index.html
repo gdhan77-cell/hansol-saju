@@ -1375,7 +1375,7 @@ details.consent ul{margin:8px 0 0 18px}
     $('#doneCode').textContent = o.code || '—';
     $('#donePlan').textContent = pl.name;
     $('#doneAmount').textContent = won(pl.price);
-    $('#doneAccount').innerHTML = esc(BANK.bank) + '<br>' + esc(BANK.account);
+    $('#doneAccount').innerHTML = esc(BANK.bank) + ' <br>' + esc(BANK.account);
     $('#doneHolder').textContent = BANK.holder;
     $('#doneDepositor').textContent = (S.depositor || '').trim() || S.name;
     var eta = new Date(Date.now() + 9*3600e3 + 2*86400e3);
