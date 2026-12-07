@@ -878,6 +878,7 @@ details.consent ul{margin:8px 0 0 18px}
       var cp = $('#inConsentPrivacy'), cq = $('#inConsentPrepay');
       if(cp) cp.checked = !!S.privacy;   /* 5단계에서 받은 동의를 그대로 보여 준다 */
       if(cq) cq.checked = !!S.prepay;
+      renderPlans();                      /* 봉인 카드·상품 금액·CTA를 현재 입력값으로 다시 그린다 */
     }
     if(n >= 1 && n <= 6){
       prog.hidden = false;
