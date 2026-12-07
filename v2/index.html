@@ -1658,8 +1658,12 @@ details.consent ul{margin:8px 0 0 18px}
     if(GIFT){ go(1); }
 
     if(QA){
-      var free = $('.top .free');
-      if(free) free.textContent = 'QA · 실제 전송 없음';
+      var tag = document.createElement('span');
+      tag.textContent = 'QA';
+      tag.setAttribute('aria-hidden','true');
+      tag.style.cssText = 'position:absolute;top:2px;right:6px;font-size:10px;line-height:1;color:#7A7166;background:rgba(255,253,247,.92);border:1px solid #DED5C4;border-radius:4px;padding:2px 4px;letter-spacing:.04em';
+      var top = document.querySelector('.top');
+      if(top){ top.style.position = 'relative'; top.appendChild(tag); }
       window.__hs2Qa = true;
     }
   }
