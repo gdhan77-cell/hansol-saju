@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F6F1E6">
+<meta name="robots" content="noindex, nofollow">
+<title>한솔 명리 · 2027년, 당신의 여덟 글자가 건네는 첫마디</title>
+<meta name="description" content="생년월일 하나로 1분. 내 사주의 여덟 글자와 2027년의 한 줄을 무료로 먼저 보여 드립니다. 결제는 마지막 단계에서, 원하실 때만.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한솔 명리상담소">
+<meta property="og:title" content="2027년, 당신의 여덟 글자가 건네는 첫마디">
+<meta property="og:description" content="생년월일 하나로 1분. 여덟 글자와 2027년의 한 줄을 무료로 먼저 보여 드립니다. 결제는 마지막에, 원하실 때만.">
+<meta property="og:url" content="https://gdhan77-cell.github.io/hansol-saju/v2/">
+<meta property="og:image" content="https://gdhan77-cell.github.io/hansol-saju/card-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="한솔 명리상담소 — 2027년, 당신의 여덟 글자가 건네는 첫마디">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027년, 당신의 여덟 글자가 건네는 첫마디">
+<meta name="twitter:description" content="생년월일 하나로 1분. 여덟 글자와 2027년의 한 줄을 무료로 먼저 보여 드립니다.">
+<meta name="twitter:image" content="https://gdhan77-cell.github.io/hansol-saju/card-preview.png">
+<style>
+/* ─────────────────────────────────────────────────────────────
+   한솔 명리 2호기 · 소프트 & 트레디셔널 위자드
+   토큰: 한지 #F6F1E6 · 옥 #2F6F62 · 먹 #241F1B · 낙관 #A6372C
+   본문 18px · 행간 1.85 · 버튼 56px · 금색 글자 미사용
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --hanji:#F6F1E6; --hanji-2:#FBF7EE; --paper:#FFFDF7;
+  --ink:#241F1B; --ink-2:#4A423B; --muted:#7A7166;
+  --ok:#2F6F62; --ok-deep:#1F4E46; --ok-soft:#E4EEE9;
+  --seal:#A6372C; --line:#DED5C4; --gold-hint:#B99A5E;
+  --serif:'Nanum Myeongjo','Noto Serif KR','Batang','AppleMyungjo','Times New Roman',serif;
+  --sans:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans); font-size:18px; line-height:1.85; color:var(--ink);
+  background:var(--hanji); word-break:keep-all; overflow-wrap:break-word;
+  text-wrap:pretty; -webkit-font-smoothing:antialiased;
+}
+/* 종이 결 — CSS 반복 그라데이션 2겹(3%)만. 이미지 파일 없음 */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(36,31,27,.03) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(36,31,27,.022) 0 1px, transparent 1px 6px);
+}
+a{color:var(--ok);text-underline-offset:3px}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.45}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper);padding:12px 16px;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* ── 상단 바 · 진행률 ── */
+.top{position:sticky;top:0;z-index:30;background:rgba(246,241,230,.96);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top-in{max-width:640px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-size:17px;letter-spacing:.02em}
+.seal{width:30px;height:30px;border-radius:6px;background:var(--seal);color:#fff;
+  display:grid;place-items:center;font-family:var(--serif);font-size:11px;line-height:1;
+  transform:rotate(-2deg);letter-spacing:0;flex:0 0 auto}
+.top .free{font-size:14px;color:var(--muted)}
+.prog{max-width:640px;margin:0 auto;padding:0 20px 9px;display:flex;align-items:center;gap:10px}
+.prog[hidden]{display:none}
+.prog-bar{flex:1;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.prog-bar i{display:block;height:100%;width:16.6%;background:var(--ok);border-radius:2px;transition:width .3s ease}
+.prog span{font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* ── 화면 ── */
+main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 20px 0}
+.step{display:none;padding:26px 0 0}
+.step.on{display:block;animation:rise .3s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step.on{animation:none}.prog-bar i{transition:none}}
+.kicker{font-size:14px;color:var(--muted);letter-spacing:.06em;margin-bottom:10px}
+h1{font-size:26px;line-height:1.4}
+h2{font-size:22px;line-height:1.5}
+.lead{font-size:18px;color:var(--ink-2);margin-top:14px}
+.sub{font-size:18px;color:var(--ink-2)}
+.muted{color:var(--muted)}
+.note{font-size:15.5px;line-height:1.7;color:var(--muted)}
+.hairline{height:1px;background:var(--line);border:0;margin:22px 0}
+.hairline.top3{height:3px;background:rgba(36,31,27,.2);width:44px;margin:0 0 18px}
+
+/* ── 카드 ── */
+.card{background:var(--hanji-2);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-top:18px}
+.card h3{font-size:19.5px;margin-bottom:8px}
+.card .k{font-size:14px;color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
+
+/* ── 랜딩 ── */
+.land{padding-top:12px}
+.land h1{font-size:29px;line-height:1.38}
+.land .lead{margin-top:16px}
+.trust{list-style:none;margin:22px 0 0;display:grid;gap:9px}
+.trust li{display:flex;gap:9px;font-size:16px;color:var(--ink-2);line-height:1.65}
+.trust li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:var(--ok);margin-top:11px}
+.sample-link{display:inline-block;margin-top:16px;font-size:16px}
+.reviews{display:grid;gap:12px;margin-top:8px}
+.reviews blockquote{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:16px;color:var(--ink-2);line-height:1.75}
+.reviews cite{display:block;margin-top:6px;font-style:normal;font-size:14px;color:var(--muted)}
+.resume{background:var(--ok-soft);border:1px solid #C9DED5;border-radius:12px;padding:14px 16px;margin-top:18px;font-size:16px}
+.resume .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.resume button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--ok);background:var(--paper);font-size:15.5px;font-weight:600}
+.resume button.primary{background:var(--ok);color:#fff}
+
+/* ── 선택 칩 ── */
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.chips.one{grid-template-columns:1fr}
+.chip{min-height:52px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);
+  font-size:17px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.5}
+.chip:hover{border-color:var(--ok)}
+.chip[aria-pressed="true"]{background:var(--ok-soft);border:2px solid var(--ok);padding:11px 13px;font-weight:600}
+.chip[aria-pressed="true"]::after{content:"✓";color:var(--ok);font-weight:700;font-size:16px}
+.seg{display:flex;gap:8px;margin-top:10px}
+.seg button{flex:1;min-height:52px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.seg button[aria-pressed="true"]{background:var(--ok-soft);border:2px solid var(--ok);font-weight:600}
+
+/* ── 입력 ── */
+.field{margin-top:18px}
+.field label,.flabel{display:block;font-size:15.5px;color:var(--ink-2);margin-bottom:7px}
+.field .hint{font-size:15.5px;color:var(--muted);margin-top:7px;line-height:1.65}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{
+  width:100%;min-height:56px;padding:12px 14px;font-family:inherit;font-size:18px;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line);border-radius:10px;line-height:1.5;
+}
+textarea{min-height:88px;resize:vertical;line-height:1.7}
+input::placeholder,textarea::placeholder{color:#A79E92}
+input:focus,select:focus,textarea:focus{border-color:var(--ok);outline:2px solid var(--ok-soft);outline-offset:0}
+input[type=date]{-webkit-appearance:none;appearance:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px}
+.date-wrap{position:relative}
+.date-wrap input{letter-spacing:.02em}
+.check{display:flex;gap:11px;align-items:flex-start;margin-top:14px;font-size:16.5px;line-height:1.65;cursor:pointer}
+.check input{flex:0 0 auto;width:24px;height:24px;margin-top:2px;accent-color:var(--ok)}
+.err{font-size:15.5px;color:var(--seal);margin-top:8px;line-height:1.6;min-height:0}
+.err:empty{display:none}
+.err.lead-err{font-size:16px;background:#FBEDEA;border:1px solid #E8C4BD;border-radius:10px;padding:10px 12px}
+.box-note{border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:10px;background:var(--paper);padding:12px 14px;font-size:15.5px;color:var(--ink-2);line-height:1.7;margin-top:16px}
+details.consent{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:12px 14px;margin-top:12px}
+details.consent summary{font-size:16px;cursor:pointer;color:var(--ok-deep);font-weight:600}
+details.consent div{margin-top:10px;font-size:15.5px;color:var(--ink-2);line-height:1.75}
+details.consent ul{margin:8px 0 0 18px}
+
+/* ── 하단 이동 ── */
+.footnav{position:sticky;bottom:0;z-index:20;margin-top:26px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(246,241,230,0),rgba(246,241,230,.97) 32%)}
+.footnav .inner{display:flex;align-items:center;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;
+  border-radius:12px;font-size:18px;font-weight:600;line-height:1.2;text-align:center;padding:0 16px}
+.btn-primary{background:var(--ok);color:#fff}
+.btn-primary:hover{background:var(--ok-deep)}
+.btn-primary:disabled{background:#B9C6C1;color:#F4F4F2;cursor:not-allowed}
+.btn-ghost{border:1px solid var(--ok);color:var(--ink);background:transparent;min-height:48px;font-size:16.5px}
+.btn-prev{flex:0 0 auto;min-height:48px;width:auto;padding:0 12px!important;color:var(--ink-2);font-size:16.5px;font-weight:500;text-decoration:underline;background:none;border:0;border-radius:8px}
+.btn-prev[hidden]{display:none}
+.cta-block{margin-top:22px}
+.cta-block .fineprint{font-size:15.5px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.65}
+
+/* ── 훅 결과 ── */
+.hook{background:var(--hanji-2);border:1px solid var(--line);border-radius:14px;padding:22px 18px;margin-top:18px;position:relative}
+.hook .seal{position:absolute;right:16px;top:16px;width:34px;height:34px;font-size:11px}
+.hook-name{font-family:var(--serif);font-size:17px;color:var(--ink-2);padding-right:44px}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0 12px}
+.pil{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:10px 4px;min-width:0}
+.pil .pk{font-size:13.5px;color:var(--muted)}
+.pil .pc{font-family:var(--serif);font-size:23px;line-height:1.3;letter-spacing:.02em;display:flex;flex-direction:column;gap:0}
+.pil .pc.empty{color:var(--muted);font-size:20px}
+.pil .pg{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.4;min-height:18px}
+.el-목{color:#2F6F62}.el-화{color:#A6372C}.el-토{color:#7A5A38}.el-금{color:#5C574E}.el-수{color:#2E4A6B}
+.metas{display:flex;flex-wrap:wrap;gap:7px}
+.mchip{font-size:14.5px;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 11px;line-height:1.5}
+.keep{font-size:16px;color:var(--ink-2);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.ilju{display:grid;grid-template-columns:1fr;gap:14px}
+.ilju img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.ilju .sym{font-family:var(--serif);font-size:21px;margin-bottom:2px}
+.traits{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.traits span{font-size:14.5px;background:var(--ok-soft);color:var(--ok-deep);border-radius:999px;padding:3px 11px}
+.pd{font-size:16.5px;color:var(--ink-2);line-height:1.8}
+.gline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.gline div{font-size:14.5px;color:var(--ink-2);line-height:1.6}
+.gline b{display:block;font-size:13px;color:var(--muted);font-weight:500}
+.kw .year{font-size:14px;color:var(--seal);letter-spacing:.08em}
+.kw h3{font-family:var(--serif);font-size:24px;line-height:1.4;margin:4px 0 8px}
+.kw p{font-size:18px;line-height:1.85;color:var(--ink)}
+.poem .by{font-size:15.5px;color:var(--ink-2);margin-bottom:8px}
+.poem .verse{font-family:var(--serif);font-size:19px;line-height:2;color:var(--ink)}
+.more ul{list-style:none;margin-top:8px;display:grid;gap:6px}
+.more li{font-size:16.5px;color:var(--ink-2);display:flex;gap:8px}
+.more li::before{content:"";flex:0 0 5px;height:5px;border-radius:50%;background:var(--gold-hint);margin-top:12px}
+
+/* ── 가격 ── */
+.plans{display:grid;gap:12px;margin-top:16px}
+.plan{width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 16px;position:relative}
+.plan[aria-pressed="true"]{border:2px solid var(--ok);background:var(--ok-soft);padding:17px 15px}
+.plan .badge{position:absolute;right:14px;top:-11px;background:var(--seal);color:#fff;font-size:13px;padding:2px 10px;border-radius:999px;letter-spacing:.02em}
+.plan .pname{font-family:var(--serif);font-size:20px;display:block;line-height:1.4}
+.plan .pfor{display:block;font-size:15px;color:var(--muted);margin-top:1px}
+.plan .pline{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:10px}
+.plan s{color:var(--muted);font-size:16px;text-decoration-thickness:1px}
+.plan .mid{font-size:15.5px;color:var(--ink-2)}
+.plan .now{font-family:var(--serif);font-size:29px;line-height:1.15;color:var(--ink)}
+.plan .cond{display:block;font-size:14.5px;color:var(--seal);margin-top:2px}
+.plan .pdesc{display:block;font-size:15.5px;color:var(--ink-2);margin-top:8px;line-height:1.65}
+.sealed{background:var(--hanji-2);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.sealed .nm{font-family:var(--serif);font-size:18px}
+.sealed .hh{font-family:var(--serif);font-size:20px;margin-top:2px}
+.sealed p{font-size:16.5px;color:var(--ink-2);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.paybox{margin-top:20px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+.paybox p{font-size:16.5px;color:var(--ink-2)}
+.ai-note{font-size:15px;color:var(--muted);line-height:1.7;margin-top:12px}
+
+/* ── 완료 ── */
+.done-ico{width:52px;height:52px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;font-size:26px;margin-bottom:12px}
+.receipt{background:var(--hanji-2);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.receipt dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:16.5px}
+.receipt dt{color:var(--muted)}
+.receipt dd{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.receipt .acct{font-family:var(--serif);font-size:19px;letter-spacing:.02em}
+.todo{list-style:none;margin-top:12px;display:grid;gap:10px}
+.todo li{display:flex;gap:11px;font-size:16.5px;line-height:1.7;color:var(--ink-2)}
+.todo .bx{flex:0 0 22px;height:22px;border:1.5px solid var(--muted);border-radius:5px;margin-top:3px}
+.share{display:grid;gap:10px;margin-top:12px}
+#shareCard{width:100%;max-width:320px;border:1px solid var(--line);border-radius:12px;margin:0 auto;display:block;background:var(--hanji)}
+.foot{margin:34px 0 30px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.8;color:var(--muted)}
+.foot .links{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:8px}
+.foot a{color:var(--ink-2)}
+.foot .tel{font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;bottom:94px;transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--hanji);
+  font-size:15.5px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── 넓은 화면 ── */
+@media (min-width:760px){
+  body{font-size:18.5px}
+  .top-in,.prog{max-width:720px}
+  main{max-width:720px;padding:0 28px}
+  h1{font-size:34px}
+  .land h1{font-size:37px}
+  h2{font-size:27px}
+  .card{padding:26px 26px}
+  .hook{padding:26px 24px}
+  .pillars{gap:10px}
+  .pil .pc{font-size:27px}
+  .ilju{grid-template-columns:180px 1fr;align-items:start}
+  .plans{gap:14px}
+  .plan .now{font-size:33px}
+  .chips{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .chips.two{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .share{grid-template-columns:1fr 1fr}
+  #shareCard{grid-column:1 / -1;max-width:360px}
+}
+@media (max-width:359px){
+  .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chips{grid-template-columns:1fr}
+  .row3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><span class="seal" aria-hidden="true">無極</span><span>한솔 명리</span></div>
+    <span class="free">무료 맛보기 · 결제 없이</span>
+  </div>
+  <div class="prog" id="prog" hidden>
+    <div class="prog-bar"><i id="progFill"></i></div>
+    <span id="progText">1 / 6</span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ───────────── S0 · 랜딩 (가격 없음 · CTA 1개) ───────────── -->
+  <section class="step on land" id="s0" data-step="0" aria-labelledby="s0h">
+    <p class="kicker">한솔 명리상담소 · 명리 상담 마스터 무극 선인</p>
+    <h1 id="s0h">2027년, 당신의 여덟 글자가 건네는 첫마디</h1>
+    <p class="lead">생년월일 하나로 1분. 내 사주의 여덟 글자와 2027년의 한 줄을 <b>무료로 먼저</b> 보여 드립니다. 결제는 마지막 단계에서, 원하실 때만.</p>
+
+    <div id="resume" class="resume" hidden>
+      <b>이어서 하시겠어요?</b> 지난번에 적으신 내용이 이 기기에 남아 있습니다.
+      <div class="row">
+        <button type="button" class="primary" id="resumeGo">이어서 보기</button>
+        <button type="button" id="resumeReset">처음부터</button>
+      </div>
+    </div>
+
+    <div class="cta-block">
+      <button type="button" class="btn btn-primary" id="startBtn">내 2027 키워드 무료로 보기</button>
+      <p class="fineprint">1분 · 무료 · 결제 없이 시작합니다</p>
+    </div>
+
+    <ul class="trust">
+      <li>30년 상담 · 명리 마스터 무극 선인 설계·감수</li>
+      <li>계산은 엔진이, 판단은 사람이 (절입·경도 보정)</li>
+      <li>계좌이체 · 발송 전 전액 환불</li>
+    </ul>
+
+    <hr class="hairline">
+    <h2 style="font-size:20px">먼저 보시는 분들의 말</h2>
+    <div class="reviews">
+      <blockquote>“여덟 글자를 먼저 보여 주니, 값을 묻기 전에 제 이야기라는 생각이 들었습니다.”<cite>김○○ 님 · 2026년 11월</cite></blockquote>
+      <blockquote>“어머니 사주를 대신 뽑아 드렸는데, 낭송시 한 소절을 몇 번이고 다시 읽으셨습니다.”<cite>이○○ 님 · 2026년 11월</cite></blockquote>
+      <blockquote>“용어가 어렵지 않고, 무엇보다 재촉하지 않아서 끝까지 읽었습니다.”<cite>박○○ 님 · 2026년 12월</cite></blockquote>
+    </div>
+    <p class="note" style="margin-top:10px">후기는 실제 상담에서 받은 말씀을 이름을 가린 형태로 옮겼습니다.</p>
+
+    <p style="margin-top:20px"><a class="sample-link" href="../assets/sample/hansol-sample-report.pdf" target="_blank" rel="noopener">리포트 한 쪽 미리 보기 (견본 PDF) →</a></p>
+    <p class="note" style="margin-top:6px">가격과 상품 구성은 마지막 단계에서 한 번에 보여 드립니다.</p>
+
+    <hr class="hairline">
+    <p class="note">근거·견본·전체 상품을 먼저 읽고 싶으시다면 <a href="../">1호기 페이지로</a> 가실 수 있습니다.</p>
+  </section>
+
+  <!-- ───────────── S1 · 대상과 성함 ───────────── -->
+  <section class="step" id="s1" data-step="1" aria-labelledby="s1h">
+    <hr class="hairline top3" aria-hidden="true">
+    <p class="kicker">1 / 6 · 무료</p>
+    <h2 id="s1h" tabindex="-1">누구의 사주를 펼쳐 볼까요?</h2>
+    <div class="chips" id="targetChips" role="group" aria-label="대상 선택"></div>
+    <p class="err lead-err" id="err1" role="status" aria-live="polite"></p>
+
+    <div class="field">
+      <label for="inName">성함</label>
+      <input type="text" id="inName" name="name" autocomplete="name" maxlength="20" placeholder="예: 박순자">
+      <p class="hint">성함은 리포트 표지와 인사말에 쓰입니다. 부르는 이름(예: 순자)으로 적으셔도 됩니다.</p>
+    </div>
+
+    <div class="field">
+      <span class="flabel" id="genderLabel">성별 <span class="note" style="display:inline">— 대운의 방향을 정합니다</span></span>
+      <div class="seg" role="group" aria-labelledby="genderLabel">
+        <button type="button" data-gender="M" aria-pressed="false">남</button>
+        <button type="button" data-gender="F" aria-pressed="false">여</button>
+      </div>
+    </div>
+
+    <div class="footnav"><div class="inner">
+      <button type="button" class="btn-prev" data-prev="0">← 처음으로</button>
+      <button type="button" class="btn btn-primary" id="next1">다음</button>
+    </div></div>
+  </section>
+
+  <!-- ───────────── S2 · 생년월일시 ───────────── -->
+  <section class="step" id="s2" data-step="2" aria-labelledby="s2h">
+    <hr class="hairline top3" aria-hidden="true">
+    <p class="kicker">2 / 6</p>
+    <h2 id="s2h" tabindex="-1">태어난 날과 시각을 알려 주세요</h2>
+
+    <div class="field">
+      <span class="flabel" id="calLabel">달력</span>
+      <div class="seg" role="group" aria-labelledby="calLabel">
+        <button type="button" data-cal="solar" aria-pressed="true">양력</button>
+        <button type="button" data-cal="lunar" aria-pressed="false">음력</button>
+      </div>
+      <label class="check" id="leapWrap" hidden>
+        <input type="checkbox" id="inLeap"><span>윤달입니다</span>
+      </label>
+      <p class="hint">음력이면 양력 생일과 다릅니다. 확실하지 않으면 양력으로 확인해 주세요.</p>
+    </div>
+
+    <div class="field">
+      <label for="inBirth">생년월일</label>
+      <input type="date" id="inBirth" min="1900-01-01" max="2026-12-07" autocomplete="bday">
+      <p class="hint">1900년 이후 출생만 볼 수 있습니다.</p>
+    </div>
+
+    <div class="field">
+      <span class="flabel">출생 시간</span>
+      <div class="row2">
+        <div class="seg" role="group" aria-label="오전 오후">
+          <button type="button" data-ampm="AM" aria-pressed="true">오전</button>
+          <button type="button" data-ampm="PM" aria-pressed="false">오후</button>
+        </div>
+        <div class="row2" style="gap:8px">
+          <select id="inHour" aria-label="시"><option value="">시</option></select>
+          <select id="inMin" aria-label="분"><option value="">분</option></select>
+        </div>
+      </div>
+      <label class="check">
+        <input type="checkbox" id="inUnknown"><span>시간을 모르겠습니다</span>
+      </label>
+      <p class="hint" id="timeHint">시각을 모르시면 체크해 주세요. 시주를 빼고 봅니다. 해석의 폭이 조금 좁아집니다.</p>
+    </div>
+
+    <div class="field">
+      <label for="inSource">시각 출처 <span class="note" style="display:inline">(선택)</span></label>
+      <select id="inSource">
+        <option value="">적지 않음</option>
+        <option value="병원 기록">병원 기록</option>
+        <option value="부모님 기억">부모님 기억</option>
+        <option value="가족·지인">가족·지인</option>
+        <option value="모름">모름</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="inRegion">출생지 <span class="note" style="display:inline">(선택 · 적지 않으면 서울 기준)</span></label>
+      <div class="row2">
+        <select id="inRegion"><option value="">시·도 선택</option></select>
+        <select id="inPlace"><option value="">시·군·구 선택</option></select>
+      </div>
+      <p class="hint">같은 도에서도 동·서에 따라 시각 보정이 다릅니다.</p>
+    </div>
+
+    <p class="err lead-err" id="err2" role="status" aria-live="polite"></p>
+    <div class="box-note">입력하신 생년월일은 이 화면에서만 계산되며, 지금은 어디에도 저장되지 않습니다.</div>
+
+    <div class="footnav"><div class="inner">
+      <button type="button" class="btn-prev" data-prev="1">← 이전</button>
+      <button type="button" class="btn btn-primary" id="next2">여덟 글자 보기</button>
+    </div></div>
+  </section>
+
+  <!-- ───────────── S3 · 훅 (무료·즉시) ───────────── -->
+  <section class="step" id="s3" data-step="3" aria-labelledby="s3h">
+    <hr class="hairline top3" aria-hidden="true">
+    <p class="kicker">3 / 6 · 무료 맛보기</p>
+    <p class="sub" id="s3Target" style="font-size:16px;color:var(--muted)"></p>
+    <h2 id="s3h" tabindex="-1">여덟 글자가 지금 말하는 것</h2>
+    <p class="sub" id="s3sub" style="margin-top:6px;font-size:16.5px"></p>
+
+    <div class="hook">
+      <span class="seal" aria-hidden="true">無極</span>
+      <p class="hook-name" id="hookName"></p>
+      <div class="pillars" id="hookPillars" aria-label="사주 네 기둥"></div>
+      <div class="metas" id="hookMetas"></div>
+      <p class="keep">이 여덟 글자는 다시 뽑아도 바뀌지 않습니다.</p>
+    </div>
+
+    <div class="card ilju" id="iljuCard">
+      <img id="iljuImg" alt="" loading="lazy" width="320" height="320">
+      <div>
+        <p class="k">일주 물상</p>
+        <p class="sym" id="iljuSym"></p>
+        <div class="traits" id="iljuTraits"></div>
+        <p class="pd" id="iljuPd"></p>
+        <div class="gline" id="iljuG"></div>
+      </div>
+    </div>
+
+    <div class="card kw">
+      <p class="year">2027 정미년</p>
+      <h3 id="kwTitle"></h3>
+      <p id="kwLine"></p>
+      <p class="note" style="margin-top:10px" id="kwGod"></p>
+    </div>
+
+    <div class="card poem">
+      <p class="k" id="poemLabel">일주 낭송시</p>
+      <p class="by" id="poemBy"></p>
+      <p class="verse" id="poemVerse"></p>
+      <p class="note" style="margin-top:10px" id="poemNote"></p>
+    </div>
+
+    <div class="card more">
+      <h3>이 리포트에 더 담기는 것</h3>
+      <ul>
+        <li>2027 열두 달 세운</li>
+        <li>재물·관계·건강의 구조</li>
+        <li>대운의 흐름</li>
+        <li>적어 주신 질문에 대한 답</li>
+      </ul>
+      <p class="note" style="margin-top:10px">대운·세운·용신·격국은 무료 화면에서 보여 드리지 않습니다. 이 여덟 글자로 만드는 리포트에서 다룹니다.</p>
+    </div>
+
+    <div class="footnav"><div class="inner">
+      <button type="button" class="btn-prev" data-prev="2">← 이전</button>
+      <button type="button" class="btn btn-primary" id="next3">이 여덟 글자의 2027년을 더 볼게요</button>
+    </div></div>
+  </section>
+
+  <!-- ───────────── S4 · 고민과 한 줄 질문 ───────────── -->
+  <section class="step" id="s4" data-step="4" aria-labelledby="s4h">
+    <hr class="hairline top3" aria-hidden="true">
+    <p class="kicker">4 / 6</p>
+    <h2 id="s4h" tabindex="-1">지금 가장 궁금한 것은 무엇인가요?</h2>
+    <div class="chips two" id="concernChips" role="group" aria-label="고민 분야 선택"></div>
+    <p class="err lead-err" id="err4" role="status" aria-live="polite"></p>
+
+    <div class="field">
+      <label for="inQuestion">한 줄 질문 <span class="note" style="display:inline">(선택)</span></label>
+      <textarea id="inQuestion" maxlength="100" placeholder="예: 내년에 가게를 옮겨도 될까요"></textarea>
+      <p class="hint">질문을 적어 주시면 리포트에서 그 질문에 먼저 답합니다. 비워 두셔도 됩니다.</p>
+    </div>
+
+    <div class="footnav"><div class="inner">
+      <button type="button" class="btn-prev" data-prev="3">← 이전</button>
+      <button type="button" class="btn btn-primary" id="next4">다음</button>
+    </div></div>
+  </section>
+
+  <!-- ───────────── S5 · 연락처 ───────────── -->
+  <section class="step" id="s5" data-step="5" aria-labelledby="s5h">
+    <hr class="hairline top3" aria-hidden="true">
+    <p class="kicker">5 / 6</p>
+    <h2 id="s5h" tabindex="-1">방금 뽑힌 무료 분석과 전체 안내를 보내 드릴게요</h2>
+    <p class="lead" style="font-size:17px">무료 분석은 이미 화면에 있습니다. 같은 내용을 메일로 한 번 더 보내 드리는 것입니다.</p>
+
+    <div class="field">
+      <label for="inEmail">이메일 <span class="note" style="display:inline">(필수)</span></label>
+      <input type="email" id="inEmail" autocomplete="email" inputmode="email" placeholder="abc@example.com">
+    </div>
+    <div class="field">
+      <label for="inPhone">휴대폰 <span class="note" style="display:inline">(필수)</span></label>
+      <input type="tel" id="inPhone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000">
+    </div>
+
+    <label class="check">
+      <input type="checkbox" id="inPrivacy"><span><b>개인정보 수집·이용에 동의합니다.</b> <span class="note" style="display:inline">필수</span></span>
+    </label>
+    <details class="consent">
+      <summary>무엇을, 왜, 얼마 동안 모으는지 보기</summary>
+      <div>
+        <ul>
+          <li><b>수집 주체</b> : 한솔 명리상담소 (대표 한경동 · 명리 상담 마스터 무극 선인)</li>
+          <li><b>목적</b> : 사주 명리 분석, 맞춤형 리포트 제작·발송 및 상담 안내</li>
+          <li><b>항목</b> : 성명, 성별, 생년월일·시각, 출생지, 이메일, 연락처, 질문 내용</li>
+          <li><b>보유</b> : 상담 이력 3년, 결제 기록 5년(관계 법령), 동의 철회 시 지체 없이 파기</li>
+          <li><b>거부권</b> : 동의를 거부할 수 있으며, 거부 시 신청이 제한됩니다.</li>
+          <li>제3자에게 제공하지 않습니다. 분석 초안 생성을 위해 국외 AI 서비스로 전송될 수 있으며 이름·연락처는 제외하거나 가명으로 처리합니다.</li>
+        </ul>
+        <p style="margin-top:8px">무료 맛보기(여덟 글자·2027 한 줄)는 이 화면에서만 계산되며, 연락처를 주시기 전에는 어디에도 저장되지 않습니다.</p>
+      </div>
+    </details>
+
+    <label class="check">
+      <input type="checkbox" id="inMarketing"><span>리포트 소식과 새 글 안내를 받겠습니다. <span class="note" style="display:inline">(선택 · 기본 꺼짐)</span></span>
+    </label>
+
+    <p class="err lead-err" id="err5" role="status" aria-live="polite"></p>
+
+    <div class="footnav"><div class="inner">
+      <button type="button" class="btn-prev" data-prev="4">← 이전</button>
+      <button type="button" class="btn btn-primary" id="next5">다음</button>
+    </div></div>
+  </section>
+
+  <!-- ───────────── S6 · 가격 공개 ───────────── -->
+  <section class="step" id="s6" data-step="6" aria-labelledby="s6h">
+    <hr class="hairline top3" aria-hidden="true">
+    <p class="kicker">6 / 6</p>
+    <h2 id="s6h" tabindex="-1">여기까지는 무료로 보셨습니다</h2>
+    <p class="sub" style="margin-top:6px">아래는 이 여덟 글자로 만드는 한 권입니다.</p>
+
+    <div class="sealed">
+      <p class="k" style="margin:0 0 6px">봉인</p>
+      <p class="nm" id="sealName"></p>
+      <p class="hh" id="sealPillar"></p>
+      <p id="sealLine">가격은 여기서 처음 말씀드립니다. 정가와 오늘 금액, 마감 조건을 함께 적었습니다.</p>
+    </div>
+
+    <div class="plans" id="plans" role="group" aria-label="상품 선택">
+      <button type="button" class="plan" data-plan="basic" aria-pressed="false">
+        <span class="pname">기본 리포트</span>
+        <span class="pfor">핵심만 빠르게</span>
+        <span class="pline"><s>29,000원</s><b class="now">19,900원</b></span>
+        <span class="pdesc">10챕터 핵심 · 약 18쪽 · PDF·웹</span>
+      </button>
+      <button type="button" class="plan" data-plan="premium" aria-pressed="true">
+        <span class="badge">추천</span>
+        <span class="pname">프리미엄 리포트</span>
+        <span class="pfor">한 권으로 소장</span>
+        <span class="pline"><s>59,000원</s><span class="mid">출시 특가 49,000원</span></span>
+        <span class="pline"><b class="now" id="premiumNow">24,500원</b></span>
+        <span class="cond" id="premiumCond">12월 31일까지 · 30명</span>
+        <span class="pdesc">11챕터 약 40쪽 · 2027 열두 달 세운 · 낭송시 · PDF·웹</span>
+      </button>
+      <button type="button" class="plan" data-plan="master" aria-pressed="false">
+        <span class="pname">마스터 상담</span>
+        <span class="pfor">직접 묻기</span>
+        <span class="pline"><b class="now">150,000원</b></span>
+        <span class="pdesc">프리미엄 전체 + 전화(화상) 30분 · 상담 내용 요약</span>
+      </button>
+    </div>
+
+    <div class="paybox">
+      <p>계좌이체로 입금하시면 확인 후 제작을 시작합니다. 카드 결제는 받지 않습니다.</p>
+
+      <label class="check" style="margin-top:16px">
+        <input type="checkbox" id="inConsentPrivacy"><span>개인정보 수집·이용에 동의합니다. <span class="note" style="display:inline">필수</span></span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="inConsentPrepay"><span>선결제·환불 규정을 확인했고 이에 동의합니다. <span class="note" style="display:inline">필수</span></span>
+      </label>
+      <details class="consent">
+        <summary>환불·청약철회 규정 보기</summary>
+        <div>
+          <p><b>① 발송 개시 전</b> — 입금 확인 전, 또는 입금 후라도 리포트 발송(PDF 이메일 발송 또는 웹 열람 링크 전달)이 시작되기 전에 취소하시면 <b>전액(100%) 환불</b>해 드립니다.</p>
+          <p style="margin-top:8px"><b>② 발송 개시 후</b> — 이메일로 PDF를 보내 드리거나 웹 열람·다운로드 링크를 전달하는 발송이 시작된 시점부터는, 실제 열람·다운로드 여부와 관계없이 디지털 어문저작물(맞춤형 PDF·웹 리포트) 특성상 단순 변심 환불이 제한됩니다. (「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항 제5호·제6호)</p>
+          <p style="margin-top:8px"><b>③ 제작상 하자</b> — 생년월일·시각 반영 오류, 파일 손상, 시스템 장애가 있으면 <b>무료 재작성 또는 전액 환불</b>해 드립니다.</p>
+          <p style="margin-top:8px">마스터 상담은 리포트를 보내 드린 뒤 상담 전에 취소하시면 리포트 상당분을 공제한 차액을 돌려 드립니다.</p>
+        </div>
+      </details>
+
+      <div class="field">
+        <label for="inDepositor">입금자명 <span class="note" style="display:inline">(선택 · 비우면 성함)</span></label>
+        <input type="text" id="inDepositor" maxlength="20" placeholder="">
+      </div>
+
+      <p class="ai-note">이 리포트는 생성형 AI를 활용해 작성되며, 한솔 명리상담소가 설계한 계산 엔진과 판단 규칙을 따릅니다.</p>
+    </div>
+
+    <p class="err lead-err" id="err6" role="status" aria-live="polite"></p>
+
+    <div class="footnav"><div class="inner">
+      <button type="button" class="btn-prev" data-prev="5">← 이전</button>
+      <button type="button" class="btn btn-primary" id="submitBtn">이 리포트로 열기 — 24,500원</button>
+    </div></div>
+    <p class="fineprint" style="font-size:15.5px;color:var(--muted);text-align:center;margin:6px 0 4px">지금 결제되지 않습니다. 다음 화면의 계좌로 입금하시면 됩니다.</p>
+  </section>
+
+  <!-- ───────────── S7 · 완료 ───────────── -->
+  <section class="step" id="s7" data-step="7" aria-labelledby="s7h">
+    <div class="done-ico" aria-hidden="true">✓</div>
+    <h2 id="s7h" tabindex="-1">신청이 접수되었습니다</h2>
+    <p class="sub" style="margin-top:6px" id="doneSub">아래 계좌로 입금해 주시면 제작을 시작합니다.</p>
+
+    <div class="receipt">
+      <dl>
+        <dt>주문코드</dt><dd id="doneCode">—</dd>
+        <dt>상품</dt><dd id="donePlan">—</dd>
+        <dt>입금 금액</dt><dd id="doneAmount">—</dd>
+        <dt>입금 계좌</dt><dd class="acct" id="doneAccount">—</dd>
+        <dt>예금주</dt><dd id="doneHolder">—</dd>
+        <dt>입금자명</dt><dd id="doneDepositor">—</dd>
+        <dt>예상 발송</dt><dd id="doneEta">—</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h3>오늘 하실 일 세 가지</h3>
+      <ul class="todo">
+        <li><span class="bx" aria-hidden="true"></span><span>오늘 안에 입금해 주세요.</span></li>
+        <li><span class="bx" aria-hidden="true"></span><span>메일함에서 안내 메일을 확인해 주세요. 스팸함도 함께 봐 주세요.</span></li>
+        <li><span class="bx" aria-hidden="true"></span><span>리포트를 받으시면 10분 설문에 솔직한 후기를 남겨 주세요.</span></li>
+      </ul>
+      <p class="note" style="margin-top:12px">입금이 확인되면 제작을 시작하고, 영업일 2일 뒤 리포트를 보내 드립니다. 메일이 오지 않으면 010-8710-9935로 연락 주세요.</p>
+    </div>
+
+    <div class="card">
+      <h3>내 2027년 첫마디 카드</h3>
+      <p class="note">이름과 일주 물상, 2027년 한 줄만 담은 카드입니다. 저장해서 보내실 수 있습니다.</p>
+      <div class="share">
+        <canvas id="shareCard" width="1080" height="1080" aria-label="2027년 첫마디 카드 미리보기"></canvas>
+        <button type="button" class="btn btn-ghost" id="saveCard">이미지로 저장</button>
+        <button type="button" class="btn btn-ghost" id="copyLink">링크 복사</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>부모님·배우자 사주를 선물하시려면</h3>
+      <p class="note">같은 방식으로 한 분 더 시작하실 수 있습니다. 결제는 선물하시는 분이 하십니다.</p>
+      <p style="margin-top:12px"><a class="btn btn-ghost" href="?gift=1" id="giftBtn">선물용으로 다시 시작하기</a></p>
+    </div>
+
+    <p class="note" style="margin-top:18px">문의 : 한솔 명리상담소 · 010-8710-9935 · 월~토 10:00~18:00</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="links">
+    <a href="../">1호기 페이지</a>
+    <a href="../assets/sample/hansol-sample-report.pdf" target="_blank" rel="noopener">견본 리포트</a>
+    <a href="tel:01087109935">010-8710-9935</a>
+  </div>
+  <p>한솔 명리상담소 · 대표 한경동(명리 상담 마스터 무극 선인) · 월~토 10:00~18:00</p>
+  <p>무료 맛보기에서 적으신 생년월일은 화면 안에서만 계산되며, 연락처를 주시기 전에는 저장되지 않습니다.</p>
+  <p class="tel" style="margin-top:6px">이용약관 · 개인정보 처리방침 · 환불 규정은 문의해 주시면 바로 보내 드립니다.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/saju-engine.js"></script>
+<script src="../assets/ilju-data.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var qs = new URLSearchParams(window.location.search);
+  var QA = qs.get('qa') === '1';
+  var GIFT = qs.get('gift') === '1';
+
+  /* ── 서버·상품 상수 (1호기와 같은 값 · 서버가 금액을 최종 결정) ── */
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxvLc_luN76XqVd4fZ7vKv7tpaEqh9lh_DLH8eZXB7aPiCAYH87iX57DSI54e5MkBVv/exec';
+  var BETA = { until: new Date('2026-12-31T23:59:59+09:00').getTime(), price: 24500, base: 49000 };
+  var BETA_ON = Date.now() <= BETA.until;
+  var PLANS = {
+    basic:   { key:'basic',   name:'기본 리포트',    price:19900 },
+    premium: { key:'premium', name:'프리미엄 리포트', price: BETA_ON ? BETA.price : BETA.base },
+    master:  { key:'master',  name:'마스터 상담',    price:150000 }
+  };
+  var BANK = { bank:'카카오뱅크', account:'3333-06-1674908', holder:'한경동' };
+  var K_SAVE = 'hs2_wizard';
+  var SID = (function(){
+    try{ if(window.crypto && crypto.randomUUID) return crypto.randomUUID(); }catch(e){}
+    return 'sid-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+  })();
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function won(n){ return Number(n||0).toLocaleString('ko-KR') + '원'; }
+  function pad2(n){ return (n<10?'0':'')+n; }
+  function todayStr(){
+    var d = new Date(Date.now() + 9*3600e3);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth()+1) + '-' + pad2(d.getUTCDate());
+  }
+  function toast(msg){
+    var t = $('#toast'); if(!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  /* ── 유입 경로 (utm 캠페인은 항상 v2-wizard) ── */
+  var src = (function(){
+    var source = (qs.get('utm_source') || qs.get('src') || '').toLowerCase();
+    return {
+      source: source || 'direct',
+      medium: qs.get('utm_medium') || '',
+      campaign: 'v2-wizard',
+      ref: (qs.get('ref') || '').toLowerCase(),
+      landing: window.location.href
+    };
+  })();
+
+  /* ── 상태 ── */
+  var S = {
+    step:0, target:'', name:'', gender:'',
+    cal:'solar', leap:false, birth:'', unknown:false, ampm:'AM', hour:'', min:'00',
+    timeSource:'', region:'', place:'',
+    concern:'', question:'',
+    email:'', phone:'', product:'premium', depositor:'',
+    privacy:false, prepay:false, marketing:false,
+    chart:null, meta:null, submitting:false
+  };
+
+  var TARGETS = [
+    { v:'self',     label:'나' },
+    { v:'spouse',   label:'배우자' },
+    { v:'parent',   label:'부모님' },
+    { v:'child',    label:'자녀' },
+    { v:'grandchild', label:'손주' },
+    { v:'sibling',  label:'형제·자매' },
+    { v:'friend',   label:'친구·지인' },
+    { v:'other',    label:'그 외' }
+  ];
+  var TCOPY = {
+    self:      { hook:'당신의 여덟 글자가 지금 말하는 것', pay:'제 2027년을 열어 볼게요' },
+    spouse:    { hook:'곁에 있는 분의 여덟 글자',         pay:'배우자의 한 해를 열어 볼게요' },
+    parent:    { hook:'오래 곁에 있어 준 분의 여덟 글자',  pay:'부모님의 한 해를 열어 볼게요' },
+    child:     { hook:'자라나는 아이의 여덟 글자',         pay:'아이의 한 해를 열어 볼게요' },
+    grandchild:{ hook:'자라나는 아이의 여덟 글자',         pay:'아이의 한 해를 열어 볼게요' },
+    sibling:   { hook:'그분의 여덟 글자',                 pay:'그분의 한 해를 열어 볼게요' },
+    friend:    { hook:'그분의 여덟 글자',                 pay:'그분의 한 해를 열어 볼게요' },
+    other:     { hook:'그분의 여덟 글자',                 pay:'그분의 한 해를 열어 볼게요' }
+  };
+  var CONCERNS = [
+    { v:'money',   label:'재물·수입' },
+    { v:'work',    label:'일·사업·이직' },
+    { v:'family',  label:'가족·관계' },
+    { v:'health',  label:'건강과 체력' },
+    { v:'study',   label:'공부·시험·이동' },
+    { v:'year2027',label:'2027년의 큰 방향' }
+  ];
+
+  /* ── 2027 한 줄 키워드 (PRD 부록 D · 십성 10문장) ── */
+  var KW = {
+    '비견':{ kw:'나란히 서는 해', line:'내 이름으로 서는 일이 힘을 받습니다. 겨루기보다 함께 세우십시오.' },
+    '겁재':{ kw:'몫을 나누는 해', line:'사람을 통해 일이 커집니다. 다만 몫은 먼저 문서로 남기십시오.' },
+    '식신':{ kw:'쌓아 낳는 해', line:'꾸준히 만들어 쌓는 일이 결실이 됩니다. 속도를 줄일수록 남습니다.' },
+    '상관':{ kw:'드러내는 해', line:'말과 글로 드러낼 때 길이 열립니다. 다만 한 번 더 듣고 쓰십시오.' },
+    '편재':{ kw:'크게 벌이는 해', line:'사람을 통해 큰돈이 오갑니다. 벌인 만큼 확실히 거두십시오.' },
+    '정재':{ kw:'쌓이는 해', line:'성실한 소득이 쌓입니다. 크게 벌이기보다 오래 남는 것을 고르십시오.' },
+    '편관':{ kw:'책임이 오는 해', line:'맡은 자리가 무거워집니다. 버티는 힘이 곧 재물이 됩니다.' },
+    '정관':{ kw:'이름이 서는 해', line:'직책·명예·절차가 나를 세웁니다. 서두르지 말고 자리를 닦으십시오.' },
+    '편인':{ kw:'파고드는 해', line:'남다른 공부가 값을 합니다. 혼자 깊이 들어갈 시간을 확보하십시오.' },
+    '정인':{ kw:'배움이 오는 해', line:'배움·문서·보호가 따릅니다. 어른의 도움을 청하십시오.' }
+  };
+
+  /* ── 낭송시 첫 두 행 (공유저작물만 · 두 행 이내) ── */
+  var POEM_LINES = {
+    '김소월|산유화':          ['산에는 꽃 피네','꽃이 피네'],
+    '김소월|진달래꽃':        ['나 보기가 역겨워','가실 때에는'],
+    '김영랑|독을 차고':       ['내 가슴에 독을 찬 지 오래로다','아직 아무도 해한 일 없는 새로 뽑은 독'],
+    '김영랑|돌담에 속삭이는 햇발같이': ['돌담에 속삭이는 햇발같이','풀 아래 웃음짓는 샘물같이'],
+    '김영랑|모란이 피기까지는': ['모란이 피기까지는','나는 아직 나의 봄을 기다리고 있을 테요'],
+    '박인환|목마와 숙녀':      ['한 잔의 술을 마시고','우리는 버지니아 울프의 생애와'],
+    '윤동주|또 다른 고향':     ['고향에 돌아온 날 밤에','내 백골이 따라와 한 방에 누웠다'],
+    '윤동주|별 헤는 밤':       ['계절이 지나가는 하늘에는','가을로 가득 차 있습니다'],
+    '윤동주|서시':            ['죽는 날까지 하늘을 우러러','한 점 부끄럼이 없기를'],
+    '윤동주|쉽게 씌어진 시':    ['창밖에 밤비가 속살거려','육첩방은 남의 나라'],
+    '윤동주|십자가':          ['쫓아오던 햇빛인데','지금 교회당 꼭대기'],
+    '이상|오감도 시제1호':     ['십삼인의 아해가 도로로 질주하오'],
+    '이육사|광야':            ['까마득한 날에','하늘이 처음 열리고'],
+    '이육사|절정':            ['매운 계절의 열매같이','갈래갈래 찢기었던 가슴의 상처'],
+    '정지용|바다':            ['오, 오, 오, 오, 오, 소리치며 달려 가니','오, 오, 오, 오, 오, 연달어서 몰아 온다'],
+    '정지용|유리창':          ['유리에 차고 슬픈 것이 어린거린다','열없이 붙어서서 입김을 흐리우니'],
+    '정지용|향수':            ['넓은 벌 동쪽 끝으로','옛이야기 지줄대는 실개천이 휘돌아 나가고'],
+    '한용운|님의 침묵':        ['님은 갔습니다. 아아 사랑하는 나의 님은 갔습니다.'],
+    '한용운|알 수 없어요':     ['바람도 없는 공중에 수직의 파문을 내며','고요히 떨어지는 오동잎은 누구의 발자취입니까']
+  };
+  var POEM_FALLBACK = ['윤동주','서시'];
+
+  /* ── 출생지 데이터 ── */
+  var REGIONS = {
+    '서울특별시':['종로구','중구','용산구','성동구','광진구','동대문구','중랑구','성북구','강북구','도봉구','노원구','은평구','서대문구','마포구','양천구','강서구','구로구','금천구','영등포구','동작구','관악구','서초구','강남구','송파구','강동구'],
+    '부산광역시':['중구','서구','동구','영도구','부산진구','동래구','남구','북구','해운대구','사하구','금정구','강서구','연제구','수영구','사상구','기장군'],
+    '대구광역시':['중구','동구','서구','남구','북구','수성구','달서구','달성군','군위군'],
+    '인천광역시':['중구','동구','미추홀구','연수구','남동구','부평구','계양구','서구','강화군','옹진군'],
+    '광주광역시':['동구','서구','남구','북구','광산구'],
+    '대전광역시':['동구','중구','서구','유성구','대덕구'],
+    '울산광역시':['중구','남구','동구','북구','울주군'],
+    '세종특별자치시':['세종시'],
+    '경기도':['수원시','성남시','의정부시','안양시','부천시','광명시','평택시','동두천시','안산시','고양시','과천시','구리시','남양주시','오산시','시흥시','군포시','의왕시','하남시','용인시','파주시','이천시','안성시','김포시','화성시','광주시','양주시','포천시','여주시','연천군','가평군','양평군'],
+    '강원특별자치도':['춘천시','원주시','강릉시','동해시','태백시','속초시','삼척시','홍천군','횡성군','영월군','평창군','정선군','철원군','화천군','양구군','인제군','고성군','양양군'],
+    '충청북도':['청주시','충주시','제천시','보은군','옥천군','영동군','증평군','진천군','괴산군','음성군','단양군'],
+    '충청남도':['천안시','공주시','보령시','아산시','서산시','논산시','계룡시','당진시','금산군','부여군','서천군','청양군','홍성군','예산군','태안군'],
+    '전북특별자치도':['전주시','군산시','익산시','정읍시','남원시','김제시','완주군','진안군','무주군','장수군','임실군','순창군','고창군','부안군'],
+    '전라남도':['목포시','여수시','순천시','나주시','광양시','담양군','곡성군','구례군','고흥군','보성군','화순군','장흥군','강진군','해남군','영암군','무안군','함평군','영광군','장성군','완도군','진도군','신안군'],
+    '경상북도':['포항시','경주시','김천시','안동시','구미시','영주시','영천시','상주시','문경시','경산시','의성군','청송군','영양군','영덕군','청도군','고령군','성주군','칠곡군','예천군','봉화군','울진군','울릉군'],
+    '경상남도':['창원시','진주시','통영시','사천시','김해시','밀양시','거제시','양산시','의령군','함안군','창녕군','고성군','남해군','하동군','산청군','함양군','거창군','합천군'],
+    '제주특별자치도':['제주시','서귀포시'],
+    '국외':[]
+  };
+  var PROV_SHORT = {
+    '서울특별시':'서울','부산광역시':'부산','대구광역시':'대구','인천광역시':'인천','광주광역시':'광주','대전광역시':'대전',
+    '울산광역시':'울산','세종특별자치시':'세종','경기도':'경기','강원특별자치도':'강원','충청북도':'충북','충청남도':'충남',
+    '전북특별자치도':'전북','전라남도':'전남','경상북도':'경북','경상남도':'경남','제주특별자치도':'제주'
+  };
+
+  /* ── 이벤트 전송 (개인정보 없음 · 실패는 무시) ── */
+  function track(event, meta){
+    if(QA) return;
+    var body = {
+      action:'funnelEvent',
+      payload:{
+        ab:'v2', sid:SID, event:event, step:S.step,
+        ts:new Date().toISOString(),
+        utm:{ source:src.source, medium:src.medium, campaign:src.campaign },
+        ms: (meta && meta.ms) || null,
+        meta: meta && meta.meta ? meta.meta : null
+      }
+    };
+    try{
+      if(navigator.webdriver) return;
+      if(navigator.sendBeacon){
+        navigator.sendBeacon(ENDPOINT, new Blob([JSON.stringify(body)], { type:'text/plain;charset=utf-8' }));
+      }else{
+        fetch(ENDPOINT, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+          body:JSON.stringify(body), keepalive:true, mode:'cors' }).catch(function(){});
+      }
+    }catch(e){}
+  }
+
+  /* ── 화면 전환 ── */
+  function go(n, opts){
+    opts = opts || {};
+    if(n === S.step && !opts.force) { /* 같은 화면 재진입 허용 */ }
+    S.step = n;
+    $$('.step').forEach(function(sec){ sec.classList.toggle('on', Number(sec.getAttribute('data-step')) === n); });
+    var prog = $('#prog');
+    if(n >= 1 && n <= 6){
+      prog.hidden = false;
+      $('#progText').textContent = n + ' / 6';
+      $('#progFill').style.width = (n / 6 * 100) + '%';
+    }else{
+      prog.hidden = true;
+    }
+    saveState();
+    if(!opts.keepScroll){
+      try{ window.scrollTo({ top:0, behavior:'instant' in window ? 'instant' : 'auto' }); }catch(e){ window.scrollTo(0,0); }
+    }
+    var sec = $('#s' + n);
+    var h = sec ? sec.querySelector('[tabindex="-1"]') : null;
+    if(h && opts.focus !== false){ try{ h.focus({ preventScroll:true }); }catch(e){ try{ h.focus(); }catch(e2){} } }
+    if(n === 7) track('done_view');
+  }
+
+  function stepEvent(n){
+    if(n === 1) track('step1_done', { meta:{ target:S.target } });
+    if(n === 2) track('step2_done', { meta:{ time_unknown:S.unknown, calendar:S.cal } });
+    if(n === 4) track('step4_done', { meta:{ concern:S.concern } });
+    if(n === 6) track('price_view');
+  }
+
+  /* ── 저장·복원 (연락처 제외) ── */
+  function saveState(){
+    try{
+      var data = {
+        step:S.step, target:S.target, name:S.name, gender:S.gender,
+        cal:S.cal, leap:S.leap, birth:S.birth, unknown:S.unknown, ampm:S.ampm,
+        hour:S.hour, min:S.min, timeSource:S.timeSource, region:S.region, place:S.place,
+        concern:S.concern, question:S.question, product:S.product, depositor:S.depositor,
+        savedAt:new Date().toISOString()
+      };
+      localStorage.setItem(K_SAVE, JSON.stringify(data));
+    }catch(e){}
+  }
+  function loadState(){
+    try{ var raw = localStorage.getItem(K_SAVE); return raw ? JSON.parse(raw) : null; }catch(e){ return null; }
+  }
+  function clearState(){ try{ localStorage.removeItem(K_SAVE); }catch(e){} }
+
+  /* ── 폼 채우기 ── */
+  function fillSelect(el, items, firstLabel){
+    var html = firstLabel ? '<option value="">' + esc(firstLabel) + '</option>' : '';
+    html += items.map(function(x){
+      var v = (typeof x === 'string') ? x : x.value, l = (typeof x === 'string') ? x : x.label;
+      return '<option value="' + esc(v) + '">' + esc(l) + '</option>';
+    }).join('');
+    el.innerHTML = html;
+  }
+
+  function renderTargets(){
+    var box = $('#targetChips');
+    box.innerHTML = TARGETS.map(function(t){
+      return '<button type="button" class="chip" data-target="' + t.v + '" aria-pressed="false">' + esc(t.label) + '</button>';
+    }).join('');
+    $$('[data-target]', box).forEach(function(b){
+      b.addEventListener('click', function(){
+        S.target = b.getAttribute('data-target');
+        $$('[data-target]', box).forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      });
+    });
+  }
+  function renderConcerns(){
+    var box = $('#concernChips');
+    box.innerHTML = CONCERNS.map(function(c){
+      return '<button type="button" class="chip" data-concern="' + c.v + '" aria-pressed="false">' + esc(c.label) + '</button>';
+    }).join('');
+    $$('[data-concern]', box).forEach(function(b){
+      b.addEventListener('click', function(){
+        S.concern = b.getAttribute('data-concern');
+        $$('[data-concern]', box).forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      });
+    });
+  }
+
+  function setSegment(name, value){
+    $$('[data-' + name + ']').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-' + name) === value));
+    });
+  }
+
+  function syncTimeRow(){
+    var off = S.unknown;
+    $('#inHour').disabled = off;
+    $('#inMin').disabled = off;
+    $$('[data-ampm]').forEach(function(b){ b.disabled = off; });
+    $('#timeHint').textContent = off
+      ? '시주를 빼고 봅니다. 해석의 폭이 조금 좁아집니다.'
+      : '시각을 모르시면 체크해 주세요. 시주를 빼고 봅니다.';
+  }
+
+  function renderPlaces(){
+    var sel = $('#inPlace'), list = REGIONS[S.region] || [];
+    if(!S.region || !list.length){
+      sel.innerHTML = '<option value="">' + (S.region === '국외' ? '국외(서울 기준)' : '시·군·구 선택') + '</option>';
+      sel.disabled = true;
+      return;
+    }
+    sel.disabled = false;
+    fillSelect(sel, list, '시·군·구 선택');
+  }
+
+  function initSelects(){
+    var hours = [];
+    for(var i = 1; i <= 12; i++) hours.push({ value:String(i), label:i + '시' });
+    fillSelect($('#inHour'), hours, '시');
+    var mins = [];
+    for(var m = 0; m < 60; m += 5) mins.push({ value:pad2(m), label:pad2(m) + '분' });
+    fillSelect($('#inMin'), mins, '분');
+    fillSelect($('#inRegion'), Object.keys(REGIONS), '시·도 선택');
+    $('#inBirth').max = todayStr();
+  }
+
+  /* ── 생년월일 조립 ── */
+  function to24(){
+    var h = parseInt(S.hour, 10);
+    if(isNaN(h)) return '';
+    if(S.ampm === 'AM') return pad2(h === 12 ? 0 : h) + ':' + (S.min || '00');
+    return pad2(h === 12 ? 12 : h + 12) + ':' + (S.min || '00');
+  }
+  function placeName(){
+    if(!S.region) return '서울';
+    if(S.region === '국외') return '국외';
+    return S.place || S.region;
+  }
+  function longitude(){
+    var cities = window.SAJU_CITIES || [];
+    if(!S.region || S.region === '국외') return 126.978;
+    var prov = PROV_SHORT[S.region] || '';
+    var name = S.place ? String(S.place).split(' ').pop().replace(/(특별시|광역시|특별자치시|특별자치도|시|군|구)$/,'') : '';
+    var hit = null;
+    if(name) cities.forEach(function(c){ if(!hit && c[0] === name && (!prov || c[1] === prov)) hit = c; });
+    if(!hit && name) cities.forEach(function(c){ if(!hit && c[0] === name) hit = c; });
+    if(!hit && !name) cities.forEach(function(c){ if(!hit && c[1] === prov) hit = c; });
+    return hit ? hit[2] : 126.978;
+  }
+
+  /* ── 검증 ── */
+  function setErr(id, msg){
+    var el = $('#' + id); if(!el) return;
+    el.textContent = msg || '';
+  }
+  function validate1(){
+    setErr('err1', '');
+    if(!S.target){ setErr('err1','누구의 사주인지 골라 주세요.'); return false; }
+    if(!S.name || S.name.trim().length < 2){ setErr('err1','성함을 두 글자 이상 적어 주세요.'); $('#inName').focus(); return false; }
+    if(S.name.trim().length > 20){ setErr('err1','성함은 20자까지 적을 수 있습니다.'); $('#inName').focus(); return false; }
+    if(!S.gender){ setErr('err1','성별을 골라 주세요. 대운의 방향을 정합니다.'); return false; }
+    return true;
+  }
+  function validate2(){
+    setErr('err2', '');
+    if(!S.birth){ setErr('err2','생년월일을 골라 주세요.'); $('#inBirth').focus(); return false; }
+    if(S.birth < '1900-01-01'){ setErr('err2','1900년 이후 출생만 볼 수 있습니다.'); $('#inBirth').focus(); return false; }
+    if(S.birth > todayStr()){ setErr('err2','오늘 이후 날짜는 볼 수 없습니다.'); $('#inBirth').focus(); return false; }
+    if(!S.unknown && !S.hour){ setErr('err2','오전·오후와 시를 고르거나, 시간을 모른다고 체크해 주세요.'); $('#inHour').focus(); return false; }
+    return true;
+  }
+  function validate4(){
+    setErr('err4', '');
+    if(!S.concern){ setErr('err4','가장 궁금한 분야를 하나 골라 주세요.'); return false; }
+    if(S.question && S.question.trim().length && S.question.trim().length < 5){
+      setErr('err4','질문은 다섯 글자 이상 적어 주세요. 비워 두셔도 됩니다.'); $('#inQuestion').focus(); return false;
+    }
+    return true;
+  }
+  function validate5(){
+    setErr('err5', '');
+    var em = (S.email || '').trim();
+    if(!em){ setErr('err5','이메일을 적어 주세요. 리포트를 받으실 곳입니다.'); $('#inEmail').focus(); return false; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ setErr('err5','이메일 형식을 확인해 주세요.'); $('#inEmail').focus(); return false; }
+    var ph = (S.phone || '').replace(/\s/g,'');
+    if(!ph){ setErr('err5','연락처를 적어 주세요.'); $('#inPhone').focus(); return false; }
+    if(!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(ph)){ setErr('err5','휴대폰 번호 형식을 확인해 주세요. 예: 010-0000-0000'); $('#inPhone').focus(); return false; }
+    if(!S.privacy){ setErr('err5','개인정보 수집·이용에 동의해 주셔야 다음 단계로 갈 수 있습니다.'); $('#inPrivacy').focus(); return false; }
+    return true;
+  }
+  function validate6(){
+    setErr('err6', '');
+    if(!S.privacy){ setErr('err6','개인정보 수집·이용에 동의해 주세요.'); $('#inConsentPrivacy').focus(); return false; }
+    if(!S.prepay){ setErr('err6','선결제·환불 규정에 동의해 주세요.'); $('#inConsentPrepay').focus(); return false; }
+    return true;
+  }
+
+  /* ── 훅 계산·렌더 ── */
+  function calcChart(){
+    var E = window.SajuEngine;
+    if(!E || !E.calculate) throw new Error('ENGINE_LOAD');
+    var p = S.birth.split('-').map(Number);
+    var hh = 12, mi = 0;
+    if(!S.unknown){
+      var t = to24();
+      hh = parseInt(t.slice(0,2), 10); mi = parseInt(t.slice(3,5), 10);
+    }
+    var r = E.calculate({
+      calendar:S.cal, year:p[0], month:p[1], day:p[2], leap:!!S.leap,
+      hour:hh, minute:mi, timeUnknown:!!S.unknown, gender:S.gender,
+      longitude:longitude(), timeZone:'Asia/Seoul', placeName:placeName()
+    }, { useSolarTime:true, dst:'auto', jasi:'yaja', shinsalBase:'year' });
+    S.chart = r;
+    S.meta = { cal:S.cal, leap:S.leap, unknown:S.unknown, place:placeName(), hour:hh, minute:mi };
+    return r;
+  }
+
+  function pillarsHtml(r){
+    var E = window.SajuEngine;
+    var cols = [['hour','시주'],['day','일주'],['month','월주'],['year','연주']];
+    return cols.map(function(c){
+      var p = r.chart[c[0]], label = c[1];
+      if(!p){
+        return '<div class="pil"><span class="pk">' + label + '</span>'
+          + '<b class="pc empty">— —</b><span class="pg">시각 모름</span></div>';
+      }
+      var st = E.STEMS[p.stem], br = E.BRANCHES[p.branch];
+      var aria = label + ' ' + E.STEMS_KO[p.stem] + E.BRANCHES_KO[p.branch] + ', ' +
+        (p.stemTenGod === '일간' ? '일간' : p.stemTenGod) + ' ' + p.branchTenGod;
+      return '<div class="pil" role="group" aria-label="' + esc(aria) + '">'
+        + '<span class="pk">' + label + '</span>'
+        + '<b class="pc"><span class="el-' + p.stemElement + '">' + st + '</span>'
+        + '<span class="el-' + p.branchElement + '">' + br + '</span></b>'
+        + '<span class="pg">' + (p.stemTenGod === '일간' ? '일간' : p.stemTenGod) + ' · ' + p.branchTenGod + '</span>'
+        + '</div>';
+    }).join('');
+  }
+
+  function iljuOf(r){
+    var list = (window.HANSOL_ILJU_DATA && window.HANSOL_ILJU_DATA.ILJU) || [];
+    var h = r.chart.day.hanja;
+    for(var i = 0; i < list.length; i++){ if(list[i].h === h) return list[i]; }
+    return null;
+  }
+
+  function keywordOf(r){
+    var E = window.SajuEngine;
+    var god = '';
+    try{ god = E.tenGod ? E.tenGod(r.chart.day.stem, 3) : ''; }catch(e){ god = ''; }  /* 2027년 천간 丁(정) */
+    var k = KW[god] || KW['비견'];
+    return { god:god, kw:k.kw, line:k.line };
+  }
+
+  function renderHook(){
+    var r = S.chart; if(!r) return;
+    var E = window.SajuEngine;
+    var name = S.name || '이름';
+    var tc = TCOPY[S.target] || TCOPY.self;
+
+    $('#s3h').textContent = name + ' 님의 여덟 글자가 지금 말하는 것';
+    $('#s3Target').textContent = tc.hook;
+    $('#hookName').textContent = name + ' 님의 여덟 글자';
+    $('#hookPillars').innerHTML = pillarsHtml(r);
+
+    /* 요약·오행·보정 */
+    var el = r.elements || {};
+    var elText = E.ELEMENTS.map(function(e){ return e + (el[e] || 0); }).join(' ');
+    var sum = [];
+    sum.push((S.cal === 'lunar' ? '음력 ' : '양력 ') + S.birth + (S.leap && S.cal === 'lunar' ? ' (윤달)' : ''));
+    if(S.cal === 'lunar' && r.input && r.input.solar){
+      sum.push('→ 양력 ' + r.input.solar.year + '-' + pad2(r.input.solar.month) + '-' + pad2(r.input.solar.day));
+    }
+    sum.push(S.unknown ? '시각 모름' : (S.ampm === 'AM' ? '오전 ' : '오후 ') + S.hour + '시 ' + (S.min || '00') + '분');
+    sum.push(placeName());
+    sum.push(S.gender === 'F' ? '여' : '남');
+    $('#s3sub').textContent = sum.join(' · ');
+
+    var meta = [];
+    meta.push('일간 ' + r.dayMaster.ko + r.dayMaster.element + ' · 일지 ' + E.BRANCHES_KO[r.chart.day.branch] + r.chart.day.branchElement);
+    meta.push('오행 ' + elText);
+    if(!S.unknown && r.correction){
+      var cm = Math.round(r.correction.totalMin);
+      meta.push('시각 보정 ' + (cm > 0 ? '+' : '−') + Math.abs(cm) + '분');
+    }
+    $('#hookMetas').innerHTML = meta.map(function(t){ return '<span class="mchip">' + esc(t) + '</span>'; }).join('');
+
+    /* 일주 물상 */
+    var il = iljuOf(r);
+    if(il){
+      var img = $('#iljuImg');
+      img.src = '../assets/ilju/' + il.img + '.jpg';
+      img.alt = il.sym + ' — ' + il.k + '(' + il.h + ') 일주 물상 그림';
+      $('#iljuSym').textContent = '「' + il.sym + '」';
+      $('#iljuTraits').innerHTML = String(il.trait || '').split('/').filter(Boolean).slice(0,3)
+        .map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('');
+      $('#iljuPd').textContent = il.pd || il.pt || '';
+      var g = il.g || [];
+      $('#iljuG').innerHTML = [['빛깔', g[0] || '-'], ['방향', g[1] || '-'], ['숫자', g[2] || '-']]
+        .map(function(x){ return '<div><b>' + x[0] + '</b>' + esc(x[1]) + '</div>'; }).join('');
+    }else{
+      $('#iljuCard').hidden = true;
+    }
+
+    /* 2027 한 줄 */
+    var kw = keywordOf(r);
+    $('#kwTitle').textContent = '「' + kw.kw + '」';
+    $('#kwLine').textContent = kw.line;
+    $('#kwGod').textContent = kw.god
+      ? '일간 ' + r.dayMaster.ko + r.dayMaster.element + '에게 2027년은 ' + kw.god + '의 자리로 들어옵니다. 한 해의 큰 흐름만 본 한 줄입니다.'
+      : '한 해의 큰 흐름만 본 한 줄입니다.';
+
+    /* 낭송시 */
+    var poems = (il && il.poems) || [];
+    var pick = null;
+    for(var i = 0; i < poems.length; i++){ if(poems[i][2] === 1){ pick = poems[i]; break; } }
+    var label = '일주 낭송시', note = '';
+    if(!pick){
+      pick = POEM_FALLBACK;
+      label = '함께 읽는 시';
+      note = '이 일주에 배정된 시는 저작권 보호 기간 중이라, 대신 공유저작물 시 한 소절을 함께 실었습니다.';
+    }else{
+      note = '공유저작물(저작권 보호 기간이 끝난 작품)의 제목과 두 행만 보여 드립니다.';
+      if(il && il.rp) note = '낭송 안내 — ' + il.rp + '. ' + note;
+    }
+    var lines = POEM_LINES[pick[0] + '|' + pick[1]] || [];
+    $('#poemLabel').textContent = label;
+    $('#poemBy').textContent = pick[0] + ' 「' + pick[1] + '」';
+    $('#poemVerse').innerHTML = lines.length
+      ? lines.map(function(t){ return esc(t); }).join('<br>')
+      : '<span style="font-family:var(--sans);font-size:16px;color:var(--muted)">이 작품의 두 행은 리포트의 낭송 장에 담았습니다.</span>';
+    $('#poemNote').textContent = note;
+  }
+
+  /* ── 상품·금액 ── */
+  function plan(){ return PLANS[S.product] || PLANS.premium; }
+  function renderPlans(){
+    $$('[data-plan]').forEach(function(b){
+      var key = b.getAttribute('data-plan');
+      b.setAttribute('aria-pressed', String(key === S.product));
+    });
+    $('#premiumNow').textContent = BETA_ON ? won(PLANS.premium.price) : won(BETA.base);
+    $('#premiumCond').textContent = BETA_ON ? '12월 31일까지 · 30명' : '정가 59,000원 → 출시 특가 49,000원';
+    var btn = $('#submitBtn');
+    if(btn && !S.submitting) btn.textContent = '이 리포트로 열기 — ' + won(plan().price);
+    renderSeal();
+  }
+  function renderSeal(){
+    var r = S.chart;
+    $('#sealName').textContent = (S.name || '이름') + ' 님의 여덟 글자';
+    if(r){
+      var day = r.chart.day;
+      var il = iljuOf(r);
+      $('#sealPillar').textContent = day.hanja + (il ? ' · ' + il.sym : '') + ' · 2027 한 줄';
+    }
+  }
+
+  /* ── 페이로드 ── */
+  function buildPayload(){
+    var pl = plan();
+    var q = (S.question || '').trim();
+    return {
+      name:(S.name || '').trim(),
+      gender:S.gender,
+      calendar_type:S.cal,
+      is_leap_month:(S.cal === 'lunar' && !!S.leap),
+      birth_date:S.birth,
+      birth_time: S.unknown ? '' : to24(),
+      time_unknown: !!S.unknown,
+      birth_place: placeName(),
+      birth_time_source: S.unknown ? '모름' : (S.timeSource || ''),
+      birth_region: (S.region && S.region !== '국외') ? S.region : '',
+      birth_place_detail: S.place || '',
+      job:'',
+      question:q,
+      question_1:q,
+      question_2:'',
+      email:(S.email || '').trim().toLowerCase(),
+      phone:(S.phone || '').trim(),
+      depositor_name:(S.depositor || '').trim() || (S.name || '').trim(),
+      product:pl.key,
+      product_name:pl.name,
+      amount:pl.price,
+      consent:{ privacy:!!S.privacy, prepay:!!S.prepay, marketing:!!S.marketing },
+      utm:{ source:src.source, medium:src.medium, campaign:'v2-wizard', ref:src.ref, landing:src.landing },
+      client_time:(new Date()).toISOString(),
+      user_agent:navigator.userAgent,
+      funnel:'v2', target:S.target, concern:S.concern
+    };
+  }
+  function buildLead(){
+    var p = buildPayload();
+    return {
+      email:p.email, phone:p.phone, name:p.name, gender:p.gender, target:S.target,
+      birth_date:p.birth_date, birth_time:p.birth_time, time_unknown:p.time_unknown,
+      calendar_type:p.calendar_type, is_leap_month:p.is_leap_month,
+      birth_place:p.birth_place, concern:S.concern, question:p.question,
+      consent:{ privacy:!!S.privacy, marketing:!!S.marketing },
+      ab:'v2', utm:p.utm, client_time:p.client_time
+    };
+  }
+
+  function post(url, body, timeoutMs){
+    var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var t = setTimeout(function(){ if(ctl) ctl.abort(); }, timeoutMs || 35000);
+    return fetch(url, {
+      method:'POST',
+      headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+      body:JSON.stringify(body),
+      redirect:'follow',
+      signal: ctl ? ctl.signal : undefined
+    }).then(function(r){ return r.text(); }).then(function(txt){
+      clearTimeout(t);
+      var data;
+      try{ data = JSON.parse(txt); }catch(e){ throw new Error('서버 응답을 읽지 못했습니다.'); }
+      return data;
+    }).catch(function(e){ clearTimeout(t); throw e; });
+  }
+
+  /* ── 리드 저장 (실패해도 퍼널은 계속) ── */
+  function sendLead(){
+    if(QA) return;
+    try{
+      fetch(ENDPOINT, {
+        method:'POST',
+        headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+        body:JSON.stringify({ action:'funnelLead', payload:buildLead() }),
+        redirect:'follow',
+        keepalive:true
+      }).then(function(r){ return r.json(); }).then(function(res){
+        track('lead_capture', { meta:{ ok: !!(res && res.ok) } });
+      }).catch(function(){ track('lead_capture', { meta:{ ok:false } }); });
+    }catch(e){}
+  }
+
+  /* ── 주문 제출 ── */
+  function submit(){
+    if(S.submitting) return;
+    if(!validate6()) return;
+    var payload = buildPayload();
+    S.submitting = true;
+    var btn = $('#submitBtn');
+    btn.disabled = true; btn.textContent = '접수 중…';
+    track('apply_submit', { meta:{ plan:S.product } });
+
+    if(QA){
+      /* QA 모드: 실제 서버로 보내지 않고 페이로드만 노출한다 */
+      window.__hs2Payload = payload;
+      try{ console.info('[HS2 QA] apply payload', payload); }catch(e){}
+      S.submitting = false;
+      btn.disabled = false;
+      showDone({ code:'HS-QA-' + Date.now().toString().slice(-6), duplicate:false, qa:true });
+      return;
+    }
+
+    post(ENDPOINT, { action:'apply', payload:payload }, 35000).then(function(res){
+      if(res && res.ok === true && res.code){
+        track('apply_ok', { meta:{ plan:S.product } });
+        showDone({ code:res.code, duplicate:false });
+        return;
+      }
+      if(res && res.error === 'DUPLICATE_APPLICATION' && res.code){
+        showDone({ code:res.code, duplicate:true });
+        return;
+      }
+      var code = (res && res.error) || 'UNKNOWN';
+      var err = new Error((res && res.message) || code); err.code = code;
+      throw err;
+    }).catch(function(e){
+      track('apply_fail', { meta:{ plan:S.product } });
+      var aborted = e && (e.name === 'AbortError' || /abort/i.test(String(e.message || '')));
+      if(aborted){
+        setErr('err6', '서버 응답이 늦어 접수 확인을 하지 못했습니다. 신청이 접수되었을 수 있으니, 바로 다시 누르지 마시고 메일함(스팸함 포함)을 먼저 확인해 주세요. 메일이 없으면 010-8710-9935로 전화 주세요.');
+      }else{
+        var msg = e && e.message ? e.message : '';
+        setErr('err6', '접수되지 않았습니다. (' + msg + ') 잠시 후 다시 시도하시거나 010-8710-9935로 전화 주시면 바로 접수해 드립니다.');
+      }
+      S.submitting = false;
+      btn.disabled = false;
+      renderPlans();
+    });
+  }
+
+  function showDone(o){
+    S.submitting = false;
+    var pl = plan();
+    $('#doneCode').textContent = o.code || '—';
+    $('#donePlan').textContent = pl.name;
+    $('#doneAmount').textContent = won(pl.price);
+    $('#doneAccount').textContent = BANK.bank + ' ' + BANK.account;
+    $('#doneHolder').textContent = BANK.holder;
+    $('#doneDepositor').textContent = (S.depositor || '').trim() || S.name;
+    var eta = new Date(Date.now() + 9*3600e3 + 2*86400e3);
+    $('#doneEta').textContent = '영업일 2일 뒤 (' + (eta.getUTCMonth()+1) + '월 ' + eta.getUTCDate() + '일 무렵)';
+    if(o.duplicate){
+      $('#doneSub').textContent = '이미 접수된 신청이 있어 그 주문코드를 안내해 드립니다. 이중으로 결제하실 필요가 없습니다.';
+    }else if(o.qa){
+      $('#doneSub').textContent = '검증용 화면입니다. 실제 서버로 신청은 전송되지 않았습니다.';
+    }else{
+      $('#doneSub').textContent = '아래 계좌로 입금해 주시면 제작을 시작합니다.';
+    }
+    drawCard();
+    go(7);
+  }
+
+  /* ── 공유 카드 (1080×1080 · 브라우저에서 생성) ── */
+  function drawCard(){
+    var cv = $('#shareCard'); if(!cv || !S.chart) return;
+    var ctx = cv.getContext('2d');
+    var W = 1080, H = 1080;
+    ctx.fillStyle = '#F6F1E6'; ctx.fillRect(0,0,W,H);
+    /* 종이 결 */
+    ctx.strokeStyle = 'rgba(36,31,27,0.045)'; ctx.lineWidth = 1;
+    for(var y = 0; y < H; y += 6){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+    /* 테두리 */
+    ctx.strokeStyle = '#DED5C4'; ctx.lineWidth = 3;
+    ctx.strokeRect(48,48,W-96,H-96);
+    /* 낙관 */
+    ctx.save();
+    ctx.translate(910, 92); ctx.rotate(-2 * Math.PI / 180);
+    ctx.fillStyle = '#A6372C';
+    ctx.fillRect(0,0,96,96);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '600 30px "Nanum Myeongjo","Noto Serif KR",serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('無極', 48, 52);
+    ctx.restore();
+
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#7A7166';
+    ctx.font = '500 30px "Pretendard","Apple SD Gothic Neo",sans-serif';
+    ctx.fillText('한솔 명리상담소 · 2027 정미년', 110, 200);
+
+    ctx.fillStyle = '#241F1B';
+    ctx.font = '600 74px "Nanum Myeongjo","Noto Serif KR",serif';
+    ctx.fillText((S.name || '') + ' 님의', 110, 300);
+
+    if(S.chart){
+      var day = S.chart.day;
+      ctx.font = '600 74px "Nanum Myeongjo","Noto Serif KR",serif';
+      ctx.fillText(day.hanja, 110, 392);
+      var il = iljuOf(S.chart);
+      if(il){
+        ctx.fillStyle = '#2F6F62';
+        ctx.font = '600 58px "Nanum Myeongjo","Noto Serif KR",serif';
+        ctx.fillText('「' + il.sym + '」', 110, 486);
+      }
+    }
+
+    ctx.strokeStyle = '#DED5C4'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(110, 552); ctx.lineTo(W-110, 552); ctx.stroke();
+
+    var kw = keywordOf(S.chart);
+    ctx.fillStyle = '#7A7166';
+    ctx.font = '500 30px "Pretendard","Apple SD Gothic Neo",sans-serif';
+    ctx.fillText('2027년의 한 줄', 110, 618);
+    ctx.fillStyle = '#A6372C';
+    ctx.font = '600 64px "Nanum Myeongjo","Noto Serif KR",serif';
+    ctx.fillText('「' + kw.kw + '」', 110, 706);
+
+    ctx.fillStyle = '#241F1B';
+    ctx.font = '400 34px "Pretendard","Apple SD Gothic Neo",sans-serif';
+    var words = kw.line.split(' ');
+    var line = '', yy = 786;
+    for(var i = 0; i < words.length; i++){
+      var test = line ? line + ' ' + words[i] : words[i];
+      if(ctx.measureText(test).width > W - 220){ ctx.fillText(line, 110, yy); yy += 50; line = words[i]; }
+      else line = test;
+    }
+    if(line) ctx.fillText(line, 110, yy);
+
+    ctx.fillStyle = '#7A7166';
+    ctx.font = '400 28px "Pretendard","Apple SD Gothic Neo",sans-serif';
+    ctx.fillText('gdhan77-cell.github.io/hansol-saju/v2/', 110, H-110);
+  }
+
+  function saveCard(){
+    var cv = $('#shareCard'); if(!cv) return;
+    try{
+      var a = document.createElement('a');
+      a.download = '한솔명리_2027_첫마디.png';
+      a.href = cv.toDataURL('image/png');
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('카드 이미지를 저장했습니다.');
+    }catch(e){ toast('이 브라우저에서는 저장이 막혀 있습니다. 화면을 길게 눌러 저장해 주세요.'); }
+  }
+  function copyLink(){
+    var url = window.location.href.split('#')[0];
+    function done(){ toast('링크를 복사했습니다.'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
+    }else{ fallback(); }
+    function fallback(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove(); done();
+      }catch(e){ toast('주소창의 주소를 복사해 주세요.'); }
+    }
+  }
+
+  /* ── 입력 바인딩 ── */
+  function bind(){
+    $('#inName').addEventListener('input', function(){ S.name = this.value; });
+    $$('[data-gender]').forEach(function(b){
+      b.addEventListener('click', function(){
+        S.gender = b.getAttribute('data-gender');
+        setSegment('gender', S.gender);
+      });
+    });
+    $$('[data-cal]').forEach(function(b){
+      b.addEventListener('click', function(){
+        S.cal = b.getAttribute('data-cal');
+        setSegment('cal', S.cal);
+        $('#leapWrap').hidden = (S.cal !== 'lunar');
+        if(S.cal !== 'lunar'){ S.leap = false; $('#inLeap').checked = false; }
+      });
+    });
+    $('#inLeap').addEventListener('change', function(){ S.leap = this.checked; });
+    $('#inBirth').addEventListener('change', function(){ S.birth = this.value; });
+    $$('[data-ampm]').forEach(function(b){
+      b.addEventListener('click', function(){
+        S.ampm = b.getAttribute('data-ampm');
+        setSegment('ampm', S.ampm);
+      });
+    });
+    $('#inHour').addEventListener('change', function(){ S.hour = this.value; });
+    $('#inMin').addEventListener('change', function(){ S.min = this.value || '00'; });
+    $('#inUnknown').addEventListener('change', function(){ S.unknown = this.checked; syncTimeRow(); });
+    $('#inSource').addEventListener('change', function(){ S.timeSource = this.value; });
+    $('#inRegion').addEventListener('change', function(){
+      S.region = this.value; S.place = '';
+      renderPlaces();
+    });
+    $('#inPlace').addEventListener('change', function(){ S.place = this.value; });
+    $('#inQuestion').addEventListener('input', function(){ S.question = this.value; });
+    $('#inEmail').addEventListener('input', function(){ S.email = this.value; });
+    $('#inPhone').addEventListener('input', function(){ S.phone = this.value; });
+    $('#inPrivacy').addEventListener('change', function(){ S.privacy = this.checked; });
+    $('#inMarketing').addEventListener('change', function(){ S.marketing = this.checked; });
+    $('#inConsentPrivacy').addEventListener('change', function(){ S.privacy = this.checked; $('#inPrivacy').checked = this.checked; });
+    $('#inConsentPrepay').addEventListener('change', function(){ S.prepay = this.checked; });
+    $('#inDepositor').addEventListener('input', function(){ S.depositor = this.value; });
+
+    $('#startBtn').addEventListener('click', function(){
+      track('landing_view');
+      go(1);
+    });
+    $('#next1').addEventListener('click', function(){
+      if(!validate1()) return;
+      stepEvent(1); go(2);
+    });
+    $('#next2').addEventListener('click', function(){
+      if(!validate2()) return;
+      var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+      try{
+        calcChart();
+      }catch(e){
+        var code = (e && e.message === 'ENGINE_LOAD') ? 'ENGINE_LOAD' : (e && e.code) || 'CALC';
+        track('step2_error', { meta:{ code:code } });
+        if(code === 'ENGINE_LOAD'){
+          setErr('err2', '계산 모듈을 불러오지 못했습니다. 새로 고친 뒤 다시 시도해 주세요.');
+          return;
+        }
+        setErr('err2', '계산하지 못했습니다. 생년월일을 다시 확인해 주세요. ' + (e && e.message ? e.message : ''));
+        return;
+      }
+      var ms = Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - t0);
+      try{ renderHook(); }catch(e){ /* 렌더 실패 시 훅을 건너뛴다 */ }
+      stepEvent(2);
+      track('hook_view', { ms: ms, meta:{ ilju_el: S.chart ? S.chart.chart.day.branchElement : null, time_unknown: !!S.unknown } });
+      go(3);
+    });
+    $('#next3').addEventListener('click', function(){ go(4); });
+    $('#next4').addEventListener('click', function(){
+      if(!validate4()) return;
+      stepEvent(4);
+      track('question_written', { meta:{ has_question: !!(S.question && S.question.trim()) } });
+      go(5);
+    });
+    $('#next5').addEventListener('click', function(){
+      if(!validate5()) return;
+      sendLead();
+      go(6);
+    });
+    $$('[data-plan]').forEach(function(b){
+      b.addEventListener('click', function(){
+        S.product = b.getAttribute('data-plan');
+        renderPlans();
+        track('plan_select', { meta:{ plan:S.product } });
+      });
+    });
+    $('#submitBtn').addEventListener('click', submit);
+    $('#saveCard').addEventListener('click', saveCard);
+    $('#copyLink').addEventListener('click', copyLink);
+    $$('[data-prev]').forEach(function(b){
+      b.addEventListener('click', function(){ go(Number(b.getAttribute('data-prev'))); });
+    });
+  }
+
+  /* ── 복원 ── */
+  function applyState(d){
+    ['target','name','gender','cal','leap','birth','unknown','ampm','hour','min','timeSource','region','place','concern','question','product','depositor']
+      .forEach(function(k){ if(d[k] !== undefined) S[k] = d[k]; });
+    $('#inName').value = S.name || '';
+    setSegment('gender', S.gender);
+    setSegment('cal', S.cal || 'solar');
+    setSegment('ampm', S.ampm || 'AM');
+    $('#leapWrap').hidden = (S.cal !== 'lunar');
+    $('#inLeap').checked = !!S.leap;
+    $('#inBirth').value = S.birth || '';
+    $('#inUnknown').checked = !!S.unknown;
+    $('#inHour').value = S.hour || '';
+    $('#inMin').value = S.min || '00';
+    $('#inSource').value = S.timeSource || '';
+    $('#inRegion').value = S.region || '';
+    renderPlaces();
+    if(S.place) $('#inPlace').value = S.place;
+    $('#inQuestion').value = S.question || '';
+    $('#inDepositor').value = S.depositor || '';
+    syncTimeRow();
+    $$('[data-target]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-target') === S.target)); });
+    $$('[data-concern]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-concern') === S.concern)); });
+    renderPlans();
+  }
+
+  function tryResumeTo(step){
+    if(step < 1) { go(0); return; }
+    if(step >= 3 && !S.chart){
+      try{ calcChart(); renderHook(); }
+      catch(e){ go(2); return; }
+    }else if(step >= 3 && S.chart){
+      try{ renderHook(); }catch(e){}
+    }
+    renderPlans();
+    go(Math.min(step, 6));
+  }
+
+  /* ── 시작 ── */
+  function init(){
+    initSelects();
+    renderTargets();
+    renderConcerns();
+    bind();
+    S.birth = '';
+    $('#inBirth').max = todayStr();
+    syncTimeRow();
+    renderPlans();
+
+    var saved = loadState();
+    if(GIFT){
+      clearState();
+      saved = null;
+      $('#s0h').insertAdjacentHTML('afterend',
+        '<p class="box-note" style="margin-top:14px">선물하실 분의 사주로 새로 시작합니다. 받으실 분의 성함과 태어난 날을 적어 주세요.</p>');
+    }
+    if(saved && saved.step >= 1 && !GIFT){
+      $('#resume').hidden = false;
+      $('#resumeGo').addEventListener('click', function(){
+        applyState(saved);
+        tryResumeTo(Number(saved.step) || 1);
+      });
+      $('#resumeReset').addEventListener('click', function(){
+        clearState(); $('#resume').hidden = true; toast('처음부터 시작합니다.');
+      });
+    }
+    if(GIFT){ go(1); }
+
+    if(QA){
+      var badge = document.createElement('div');
+      badge.className = 'box-note';
+      badge.style.margin = '12px 0 0';
+      badge.textContent = 'QA 검증 모드입니다. 리드·이벤트·주문이 실제 서버로 전송되지 않습니다.';
+      $('#main').insertBefore(badge, $('#main').firstChild);
+    }
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* QA·검증용 노출 */
+  window.__hs2 = { state:S, buildPayload:buildPayload, plan:plan, go:go };
+})();
+</script>
+</body>
+</html>
