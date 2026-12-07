@@ -1206,7 +1206,7 @@ details.consent ul{margin:8px 0 0 18px}
     $('#poemLabel').textContent = label;
     $('#poemBy').textContent = pick[0] + ' 「' + pick[1] + '」';
     $('#poemVerse').innerHTML = lines.length
-      ? lines.map(function(t){ return esc(t); }).join('<br>')
+      ? lines.map(function(t,i){ return esc(t) + (i < lines.length - 1 ? ' ' : ''); }).join('<br>')
       : '<span style="font-family:var(--sans);font-size:16px;color:var(--muted)">이 작품의 두 행은 리포트의 낭송 장에 담았습니다.</span>';
     $('#poemNote').textContent = note;
   }
