@@ -686,22 +686,44 @@ details.consent ul{margin:8px 0 0 18px}
 
 <script>
 /* ── 자산 기준 주소 ──
-   라이브(/v2/)에서는 ../assets/, 파일로 바로 열 때(file://)는 라이브 자산을 쓴다.
-   계산 모듈은 여기서 불러오고, 실패하면 라이브 자산으로 한 번 더 시도한다. */
+   http/https 로 열린 페이지에서는 ../assets/ 를 그대로 쓰고,
+   그 밖의 환경(file://, 안드로이드 content://, blob: 등 내려받은 파일을 여는 경우)에서는
+   라이브 자산 주소를 쓴다. 계산 모듈도 여기서 불러오고, 실패하면 라이브 자산으로 한 번 더 시도한다. */
 (function(){
   'use strict';
   var CDN = 'https://gdhan77-cell.github.io/hansol-saju/assets/';
-  var base = '../assets/';
-  try{ if(window.location.protocol === 'file:') base = CDN; }catch(e){}
+  var ROOT = 'https://gdhan77-cell.github.io/hansol-saju/';
+  var proto = '';
+  try{ proto = String(window.location.protocol || ''); }catch(e){}
+  var LOCAL = !/^https?:/i.test(proto);      /* http:/https: 가 아니면 전부 로컬·뷰어 환경으로 본다 */
+  var base = LOCAL ? CDN : '../assets/';
   window.HANSOL_ASSET_BASE = base;
   window.HANSOL_ASSET_CDN = CDN;
+  window.HANSOL_LOCAL_VIEW = LOCAL;
 
-  /* HTML에 박힌 견본 표지·PDF 주소도 같은 기준으로 바꾸고, 이미지는 실패하면 라이브로 한 번 더 받는다 */
+  function closestLink(node){
+    while(node && node !== document){
+      if(node.tagName === 'A') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  /* HTML에 박힌 견본 표지·PDF 주소도 같은 기준으로 바꾼다.
+     이미지는 실패하면 라이브 주소로 한 번 더 받고, 로컬에서는 링크를 직접 열어 준다. */
   try{
     Array.prototype.forEach.call(document.querySelectorAll('img, a'), function(el){
       var attr = (el.tagName === 'IMG') ? 'src' : 'href';
       var v = el.getAttribute(attr) || '';
+
+      /* 상단·바닥의 1호기 페이지 링크(../)는 로컬에서 의미가 없어 라이브 주소로 둔다 */
+      if(LOCAL && el.tagName === 'A' && (v === '../' || v === '..')){
+        el.setAttribute('href', ROOT);
+        el.setAttribute('data-live-url', ROOT);
+        return;
+      }
       if(v.indexOf('../assets/') !== 0) return;
+
       var rest = v.slice('../assets/'.length);
       el.setAttribute(attr, base + rest);
       if(el.tagName === 'IMG'){
@@ -709,9 +731,26 @@ details.consent ul{margin:8px 0 0 18px}
           var cur = el.getAttribute('src') || '';
           if(cur !== CDN + rest) el.setAttribute('src', CDN + rest);
         });
+      }else{
+        el.setAttribute('data-live-url', CDN + rest);
       }
     });
   }catch(e){}
+
+  /* 로컬 뷰어에서는 target="_blank" 가 아무 동작도 하지 않는 경우가 있다.
+     새 창이 안 열리면 같은 화면에서 이동해 최소한 열리게 한다. */
+  if(LOCAL){
+    document.addEventListener('click', function(ev){
+      var a = closestLink(ev.target);
+      if(!a) return;
+      var url = a.getAttribute('data-live-url');
+      if(!url) return;
+      ev.preventDefault();
+      var w = null;
+      try{ w = window.open(url, '_blank'); }catch(e){ w = null; }
+      if(!w){ try{ window.location.href = url; }catch(e){} }
+    }, false);
+  }
 
   var started = false, finished = false, allOk = true, waiters = [];
   function engineReady(){ return !!(window.SajuEngine && window.SajuEngine.calculate); }
