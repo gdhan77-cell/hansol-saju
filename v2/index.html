@@ -149,16 +149,17 @@ details.consent div{margin-top:10px;font-size:15.5px;color:var(--ink-2);line-hei
 details.consent ul{margin:8px 0 0 18px}
 
 /* ── 하단 이동 ── */
-.footnav{position:sticky;bottom:0;z-index:20;margin-top:26px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));
-  background:linear-gradient(180deg,rgba(246,241,230,0),rgba(246,241,230,.97) 32%)}
-.footnav .inner{display:flex;align-items:center;gap:12px}
+.footnav{position:sticky;bottom:0;z-index:20;margin-top:26px;padding:14px 0 calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(246,241,230,0) 0,rgba(246,241,230,.92) 26%,rgba(246,241,230,.99) 55%)}
+.footnav .inner{display:flex;align-items:center;gap:10px}
+.footnav .btn-primary{flex:1 1 auto;width:auto;min-width:0;font-size:17px;line-height:1.3;padding:8px 12px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;
   border-radius:12px;font-size:18px;font-weight:600;line-height:1.2;text-align:center;padding:0 16px}
 .btn-primary{background:var(--ok);color:#fff}
 .btn-primary:hover{background:var(--ok-deep)}
 .btn-primary:disabled{background:#B9C6C1;color:#F4F4F2;cursor:not-allowed}
 .btn-ghost{border:1px solid var(--ok);color:var(--ink);background:transparent;min-height:48px;font-size:16.5px}
-.btn-prev{flex:0 0 auto;min-height:48px;width:auto;padding:0 12px!important;color:var(--ink-2);font-size:16.5px;font-weight:500;text-decoration:underline;background:none;border:0;border-radius:8px}
+.btn-prev{flex:0 0 auto;min-height:48px;width:auto;padding:0 10px!important;color:var(--ink-2);font-size:16px;font-weight:500;text-decoration:underline;background:none;border:0;border-radius:8px;white-space:nowrap}
 .btn-prev[hidden]{display:none}
 .cta-block{margin-top:22px}
 .cta-block .fineprint{font-size:15.5px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.65}
@@ -1003,7 +1004,10 @@ details.consent ul{margin:8px 0 0 18px}
   function placeName(){
     if(!S.region) return '서울';
     if(S.region === '국외') return '국외';
-    return S.place || S.region;
+    var prov = PROV_SHORT[S.region] || S.region;
+    if(!S.place) return prov;
+    var short = String(S.place).replace(/(특별시|광역시|특별자치시|특별자치도|시|군|구)$/,'');
+    return prov + ' ' + short;
   }
   function longitude(){
     var cities = window.SAJU_CITIES || [];
@@ -1127,7 +1131,8 @@ details.consent ul{margin:8px 0 0 18px}
     var tc = TCOPY[S.target] || TCOPY.self;
 
     $('#s3h').textContent = name + ' 님의 여덟 글자가 지금 말하는 것';
-    $('#s3Target').textContent = tc.hook;
+    $('#s3Target').textContent = (S.target && S.target !== 'self') ? tc.hook : '';
+    $('#s3Target').hidden = !(S.target && S.target !== 'self');
     $('#hookName').textContent = name + ' 님의 여덟 글자';
     $('#hookPillars').innerHTML = pillarsHtml(r);
 
