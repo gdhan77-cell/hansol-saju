@@ -684,11 +684,82 @@ details.consent ul{margin:8px 0 0 18px}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="../assets/saju-engine.js"></script>
-<script src="../assets/ilju-data.js"></script>
+<script>
+/* ── 자산 기준 주소 ──
+   라이브(/v2/)에서는 ../assets/, 파일로 바로 열 때(file://)는 라이브 자산을 쓴다.
+   계산 모듈은 여기서 불러오고, 실패하면 라이브 자산으로 한 번 더 시도한다. */
+(function(){
+  'use strict';
+  var CDN = 'https://gdhan77-cell.github.io/hansol-saju/assets/';
+  var base = '../assets/';
+  try{ if(window.location.protocol === 'file:') base = CDN; }catch(e){}
+  window.HANSOL_ASSET_BASE = base;
+  window.HANSOL_ASSET_CDN = CDN;
+
+  /* HTML에 박힌 견본 표지·PDF 주소도 같은 기준으로 바꾸고, 이미지는 실패하면 라이브로 한 번 더 받는다 */
+  try{
+    Array.prototype.forEach.call(document.querySelectorAll('img, a'), function(el){
+      var attr = (el.tagName === 'IMG') ? 'src' : 'href';
+      var v = el.getAttribute(attr) || '';
+      if(v.indexOf('../assets/') !== 0) return;
+      var rest = v.slice('../assets/'.length);
+      el.setAttribute(attr, base + rest);
+      if(el.tagName === 'IMG'){
+        el.addEventListener('error', function(){
+          var cur = el.getAttribute('src') || '';
+          if(cur !== CDN + rest) el.setAttribute('src', CDN + rest);
+        });
+      }
+    });
+  }catch(e){}
+
+  var started = false, finished = false, allOk = true, waiters = [];
+  function engineReady(){ return !!(window.SajuEngine && window.SajuEngine.calculate); }
+
+  function loadOne(file, done){
+    function attempt(url){
+      var s = document.createElement('script');
+      s.async = false;
+      s.src = url;
+      s.onload = function(){ done(true); };
+      s.onerror = function(){
+        if(url !== CDN + file){ attempt(CDN + file); return; }
+        done(false);
+      };
+      (document.head || document.documentElement).appendChild(s);
+    }
+    attempt(base + file);
+  }
+
+  /* ensureEngine(cb) — 계산 모듈이 준비되면 cb(true), 끝내 못 받으면 cb(false) */
+  function ensureEngine(cb){
+    if(cb){
+      if(finished){ try{ cb(engineReady()); }catch(e){} }
+      else waiters.push(cb);
+    }
+    if(started) return;
+    started = true;
+    var left = 2;
+    function one(flag){
+      if(!flag) allOk = false;
+      if(--left > 0) return;
+      finished = true;
+      var res = engineReady();
+      var list = waiters; waiters = [];
+      for(var i = 0; i < list.length; i++){ try{ list[i](res); }catch(e){} }
+    }
+    loadOne('saju-engine.js', one);
+    loadOne('ilju-data.js', one);
+  }
+  window.ensureEngine = ensureEngine;
+  ensureEngine();   /* 미리 받아 둔다 */
+})();
+</script>
 <script>
 (function(){
   'use strict';
+  var ASSET_BASE = window.HANSOL_ASSET_BASE || '../assets/';
+  var ASSET_CDN = window.HANSOL_ASSET_CDN || ASSET_BASE;
 
   /* 화면 오류 수집(검증용) — 사용자 화면에는 영향 없음 */
   window.__hs2Errors = [];
@@ -1170,7 +1241,11 @@ details.consent ul{margin:8px 0 0 18px}
     var il = iljuOf(r);
     if(il){
       var img = $('#iljuImg');
-      img.src = '../assets/ilju/' + il.img + '.jpg';
+      img.onerror = function(){
+        var live = ASSET_CDN + 'ilju/' + il.img + '.jpg';
+        if(img.src.indexOf(ASSET_CDN) !== 0) img.src = live;
+      };
+      img.src = ASSET_BASE + 'ilju/' + il.img + '.jpg';
       img.alt = il.sym + ' — ' + il.k + '(' + il.h + ') 일주 물상 그림';
       $('#iljuSym').textContent = '「' + il.sym + '」';
       $('#iljuTraits').innerHTML = String(il.trait || '').split('/').filter(Boolean).slice(0,3)
@@ -1550,24 +1625,39 @@ details.consent ul{margin:8px 0 0 18px}
     });
     $('#next2').addEventListener('click', function(){
       if(!validate2()) return;
-      var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
-      try{
-        calcChart();
-      }catch(e){
-        var code = (e && e.message === 'ENGINE_LOAD') ? 'ENGINE_LOAD' : (e && e.code) || 'CALC';
-        track('step2_error', { meta:{ code:code } });
-        if(code === 'ENGINE_LOAD'){
-          setErr('err2', '계산 모듈을 불러오지 못했습니다. 새로 고친 뒤 다시 시도해 주세요.');
+      var btn = this, label0 = btn.textContent;
+      function blocked(){ return !(window.SajuEngine && window.SajuEngine.calculate); }
+      function calc(){
+        var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+        try{
+          calcChart();
+        }catch(e){
+          var code = (e && e.message === 'ENGINE_LOAD') ? 'ENGINE_LOAD' : (e && e.code) || 'CALC';
+          track('step2_error', { meta:{ code:code } });
+          if(code === 'ENGINE_LOAD'){
+            setErr('err2', '계산 모듈을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+            return;
+          }
+          setErr('err2', '계산하지 못했습니다. 생년월일을 다시 확인해 주세요. ' + (e && e.message ? e.message : ''));
           return;
         }
-        setErr('err2', '계산하지 못했습니다. 생년월일을 다시 확인해 주세요. ' + (e && e.message ? e.message : ''));
-        return;
+        var ms = Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - t0);
+        try{ renderHook(); }catch(e){ /* 렌더 실패 시 훅을 건너뛴다 */ }
+        stepEvent(2);
+        track('hook_view', { ms: ms, meta:{ ilju_el: S.chart ? S.chart.chart.day.branchElement : null, time_unknown: !!S.unknown } });
+        go(3);
       }
-      var ms = Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - t0);
-      try{ renderHook(); }catch(e){ /* 렌더 실패 시 훅을 건너뛴다 */ }
-      stepEvent(2);
-      track('hook_view', { ms: ms, meta:{ ilju_el: S.chart ? S.chart.chart.day.branchElement : null, time_unknown: !!S.unknown } });
-      go(3);
+      if(!blocked()){ calc(); return; }
+      if(!window.ensureEngine){ go(2); setErr('err2', '계산 모듈을 불러오지 못했습니다. 새로 고친 뒤 다시 시도해 주세요.'); return; }
+      /* 아직 계산 모듈이 없으면 받아 온 뒤 이어서 계산한다 */
+      setErr('err2', '');
+      btn.disabled = true; btn.textContent = '계산 모듈을 불러오는 중…';
+      window.ensureEngine(function(ok){
+        btn.disabled = false; btn.textContent = label0;
+        if(ok){ calc(); return; }
+        track('step2_error', { meta:{ code:'ENGINE_LOAD' } });
+        setErr('err2', '계산 모듈을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+      });
     });
     $('#next3').addEventListener('click', function(){ go(4); });
     $('#next4').addEventListener('click', function(){
@@ -1624,16 +1714,28 @@ details.consent ul{margin:8px 0 0 18px}
 
   function tryResumeTo(step){
     if(step < 1) { go(0); return; }
+    function proceed(){
+      renderPlans();
+      /* 연락처(이메일·휴대폰)는 기기에 저장하지 않으므로, 5단계 이후는 5단계부터 다시 받는다 */
+      var target = (step >= 5) ? 5 : step;
+      go(target);
+    }
+    function build(){
+      try{ calcChart(); renderHook(); proceed(); }
+      catch(e){ go(2); }
+    }
     if(step >= 3 && !S.chart){
-      try{ calcChart(); renderHook(); }
-      catch(e){ go(2); return; }
-    }else if(step >= 3 && S.chart){
+      if(window.SajuEngine && window.SajuEngine.calculate){ build(); return; }
+      if(window.ensureEngine){
+        window.ensureEngine(function(ok){ if(ok) build(); else go(2); });
+        return;
+      }
+      go(2); return;
+    }
+    if(step >= 3 && S.chart){
       try{ renderHook(); }catch(e){}
     }
-    renderPlans();
-    /* 연락처(이메일·휴대폰)는 기기에 저장하지 않으므로, 5단계 이후는 5단계부터 다시 받는다 */
-    var target = (step >= 5) ? 5 : step;
-    go(target);
+    proceed();
   }
 
   /* ── 시작 ── */
