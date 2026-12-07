@@ -686,6 +686,11 @@ details.consent ul{margin:8px 0 0 18px}
 (function(){
   'use strict';
 
+  /* 화면 오류 수집(검증용) — 사용자 화면에는 영향 없음 */
+  window.__hs2Errors = [];
+  window.addEventListener('error', function(e){ window.__hs2Errors.push(String((e && e.message) || e)); });
+  window.addEventListener('unhandledrejection', function(e){ window.__hs2Errors.push('promise: ' + String((e && e.reason && e.reason.message) || (e && e.reason))); });
+
   var $ = function(s,r){ return (r||document).querySelector(s); };
   var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
   var qs = new URLSearchParams(window.location.search);
