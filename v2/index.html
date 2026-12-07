@@ -1649,11 +1649,10 @@ details.consent ul{margin:8px 0 0 18px}
     if(GIFT){ go(1); }
 
     if(QA){
-      var badge = document.createElement('div');
-      badge.className = 'box-note';
-      badge.style.margin = '12px 0 0';
-      badge.textContent = 'QA 검증 모드입니다. 리드·이벤트·주문이 실제 서버로 전송되지 않습니다.';
-      $('#main').insertBefore(badge, $('#main').firstChild);
+      var qa = document.createElement('div');
+      qa.textContent = 'QA · 실제 전송 없음';
+      qa.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:70;background:rgba(36,31,27,.72);color:#F6F1E6;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;letter-spacing:.02em';
+      document.body.appendChild(qa);
     }
   }
 
