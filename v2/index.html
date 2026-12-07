@@ -1317,6 +1317,14 @@ details.consent ul{margin:8px 0 0 18px}
     }catch(e){}
   }
 
+  /* 서버가 돌려주는 오류 코드를 손님에게 보여 줄 한국어로 */
+  var SERVER_MSG = {
+    VALIDATION_FAILED:'입력하신 내용에 확인이 필요한 항목이 있습니다. 각 단계의 안내를 다시 봐 주세요.',
+    ENGINE_OUT_OF_RANGE:'1900년 이후 출생만 분석할 수 있습니다.',
+    INVALID_LUNAR_DATE:'음력 날짜를 다시 확인해 주세요.',
+    NOT_FOUND:'접수 내역을 찾지 못했습니다.'
+  };
+
   /* ── 주문 제출 ── */
   function submit(){
     if(S.submitting) return;
@@ -1360,8 +1368,9 @@ details.consent ul{margin:8px 0 0 18px}
       if(aborted){
         setErr('err6', '서버 응답이 늦어 접수 확인을 하지 못했습니다. 신청이 접수되었을 수 있으니, 바로 다시 누르지 마시고 메일함(스팸함 포함)을 먼저 확인해 주세요. 메일이 없으면 010-8710-9935로 전화 주세요.');
       }else{
-        var msg = e && e.message ? e.message : '';
-        setErr('err6', '접수되지 않았습니다. (' + msg + ') 잠시 후 다시 시도하시거나 010-8710-9935로 전화 주시면 바로 접수해 드립니다.');
+        var code = (e && e.code) || '';
+        var msg = SERVER_MSG[code] || (e && e.message ? e.message : '');
+        setErr('err6', '접수되지 않았습니다. ' + msg + ' 잠시 후 다시 시도하시거나 010-8710-9935로 전화 주시면 바로 접수해 드립니다.');
       }
       S.submitting = false;
       btn.disabled = false;
