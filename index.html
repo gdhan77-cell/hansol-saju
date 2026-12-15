@@ -1877,6 +1877,59 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
     }
   }
 
+  /* ── 방문자·유입·퍼널 측정 (2호기와 같은 규격 · 개인정보 없음 · 실패는 무시) ──
+     2026-12-15 신설 — 구글 시트 「퍼널_이벤트」에 방문ID·이벤트·유입경로·체류시간만 남깁니다.
+     이름·이메일 같은 개인정보는 이벤트에 넣지 않습니다(무료 체험 신청은 freeLead가 기록). */
+  var SID = (function(){
+    try{ var v = window.localStorage.getItem('hs_v1_sid'); if(v) return v; }catch(e){}
+    var s = 'v1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+    try{ window.localStorage.setItem('hs_v1_sid', s); }catch(e){}
+    return s;
+  })();
+  var HS_TEST = new URLSearchParams(window.location.search).get('hs_test') === '1';
+  function track(event, meta){
+    try{
+      if(navigator.webdriver && !HS_TEST) return;
+      if(!cfg.endpoint) return;
+      var body = {
+        action:'funnelEvent',
+        payload:{
+          ab:'v1', sid:SID, event:event, step:state.step,
+          ts:new Date().toISOString(),
+          utm:{ source:state.src.source || 'direct', medium:state.src.medium || '',
+                campaign:state.src.campaign || '', ref:state.src.ref || '' },
+          ms:(meta && meta.ms) || null,
+          path:location.pathname,
+          test:HS_TEST || undefined,
+          meta:(meta && meta.meta) || null
+        }
+      };
+      if(navigator.sendBeacon){
+        navigator.sendBeacon(cfg.endpoint, new Blob([JSON.stringify(body)], { type:'text/plain;charset=utf-8' }));
+      }else{
+        fetch(cfg.endpoint, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+          body:JSON.stringify(body), keepalive:true }).catch(function(){});
+      }
+    }catch(e){}
+  }
+  /* 화면(섹션)이 처음 보일 때 한 번만 기록 */
+  function watchSection(sel, event, meta){
+    try{
+      var el = $(sel);
+      if(!el) return;
+      if(!('IntersectionObserver' in window)) return;
+      var ob = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            ob.disconnect();
+            track(event, meta);
+          }
+        });
+      }, { threshold: 0.35 });
+      ob.observe(el);
+    }catch(e){}
+  }
+
   /* ── 다이얼 ── */
   function buildDial(){
     var NS='http://www.w3.org/2000/svg';
@@ -2194,6 +2247,7 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
     var rd=$('#tarotReading');
     rd.innerHTML=html;
     rd.hidden=false;
+    track('tarot_done', { meta:{ topic:tarot.topic, spread:n } });
     if(rd.scrollIntoView){
       var y=rd.getBoundingClientRect().top+window.pageYOffset-88;
       window.scrollTo({top:(y>0?y:0),behavior:'smooth'});
@@ -2220,7 +2274,7 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
         $('#tarotHint').textContent=tarot.topic ? '장수를 바꿨습니다. 다시 뽑아 주세요.' : '분야를 하나 고르면 카드를 뽑을 수 있습니다.';
       });
     });
-    $('#tarotDeal').addEventListener('click', tarotDeal);
+    $('#tarotDeal').addEventListener('click', function(){ track('tarot_deal', { meta:{ topic:tarot.topic, spread:tarot.spread } }); tarotDeal(); });
     $('#tarotReset').addEventListener('click', function(){
       tarot.topic=''; tarot.cards=[]; tarot.flipped=0;
       topics.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
@@ -2349,7 +2403,8 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
     post(cfg.endpoint,{action:'freeLead',payload:payload}).then(function(res){
       if(res && res.ok && res.email_sent){ toast('같은 내용을 '+em+'로 보내 드렸습니다'); }
       else if(res && res.ok){ toast('결과를 화면에 보여 드렸습니다 · 메일이 오지 않으면 이 화면을 저장해 주세요'); }
-    }).catch(function(){});
+      track('lead_capture', { meta:{ kind:'ilju', ok:!!(res && res.ok) } });
+    }).catch(function(){ track('lead_capture', { meta:{ kind:'ilju', ok:false } }); });
   }
 
   /* ── 무료 맛보기 메뉴 ────────────────────────────────────────────
@@ -2835,6 +2890,7 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
     tpState.meta = { cal:cal, leap:leap, unknown:unk, place:place };
     tpState.input = { cal:cal, date:b, leap:leap, unknown:unk, hour:hh, minute:mi, gender:g };
     tpRender();
+    track('taste_submit', { meta:{ menu:tpState.menu, calendar:cal, time_unknown:unk } });
     var box = $('#tasteResult');
     if(box && box.scrollIntoView){
       var y = box.getBoundingClientRect().top + window.pageYOffset - 76;
@@ -2868,6 +2924,7 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
     }
     syncTime();
     showStep(1);
+    track('taste_apply', { meta:{ menu:tpState.menu } });
     setTimeout(function(){ var f = $('#f_name'); if(f && f.focus) f.focus({ preventScroll:true }); }, 450);
   }
 
@@ -2947,6 +3004,7 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
     if(ev) ev.preventDefault();
     var m=$('#sampleModal'); if(!m) return;
     m.classList.add('open'); document.body.style.overflow='hidden';
+    track('sample_view');
   }
   function closeSample(){
     var m=$('#sampleModal'); if(!m) return;
@@ -3261,6 +3319,7 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
     if(val('f_hp')) return; /* 허니팟 */
     var data=collect();
     busy(true); hideSubmitError();
+    track('apply_submit', { meta:{ plan:data.product } });
 
     function doneLocal(){
       var code=nextCode();
@@ -3277,12 +3336,14 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
 
     post(cfg.endpoint, { action:'apply', payload:data }).then(function(res){
       if(res && res.ok===true && res.code){
+        track('apply_ok', { meta:{ plan:data.product } });
         showDone({ code:res.code, data:data, remote:true, emailSent: !!res.email_sent });
         busy(false);
         return;
       }
       /* 같은 이메일로 이미 접수된 신청 — 실패가 아니라 '기존 접수'를 안내한다 */
       if(res && res.error==='DUPLICATE_APPLICATION' && res.code){
+        track('apply_ok', { meta:{ plan:data.product, duplicate:true } });
         busy(false);
         showDone({ code:res.code, data:data, remote:true, emailSent:false, duplicate:true });
         return;
@@ -3293,6 +3354,7 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
       throw err;
     }).catch(function(e){
       busy(false);
+      track('apply_fail', { meta:{ plan:data.product, code:(e && e.code) || ((e && e.name === 'AbortError') ? 'TIMEOUT' : 'NETWORK') } });
       var aborted=(e && (e.name==='AbortError' || /abort/i.test(String(e.message||''))));
       if(aborted){
         showSubmitError('TIMEOUT', {
@@ -3310,6 +3372,7 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
 
   function showDone(info){
     state.last=info;
+    track('done_view', { meta:{ plan:(info.data && info.data.product) || state.product, duplicate:!!info.duplicate } });
     var dup=!!info.duplicate;
     $('#doneCode').textContent=info.code;
     var paidAmt=(info.data && info.data.amount) || planOf().price;
@@ -3430,6 +3493,8 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
         var n=Number(b.getAttribute('data-next'));
         if(n===2 && !validateStep1()){ focusFirstErr(1); return; }
         if(n===3 && !validateStep2()){ focusFirstErr(2); return; }
+        if(n===2) track('step1_done');
+        if(n===3) track('step2_done');
         showStep(n);
       });
     });
@@ -3479,12 +3544,14 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
     $$('.plan').forEach(function(b){
       b.addEventListener('click', function(){
         setPlan(b.getAttribute('data-plan'));
+        track('plan_select', { meta:{ plan:b.getAttribute('data-plan') } });
         toast(planOf().name+' · '+won(planOf().price)+'으로 신청합니다');
       });
     });
     $$('[data-pick]').forEach(function(el){
       el.addEventListener('click', function(){
         setPlan(el.getAttribute('data-pick'));
+        track('plan_select', { meta:{ plan:el.getAttribute('data-pick') } });
         var a=$('#apply'); if(a && a.scrollIntoView) a.scrollIntoView({behavior:'smooth',block:'start'});
       });
     });
@@ -3585,6 +3652,13 @@ details.faq .a{margin-top:12px;font-size:14.5px;color:var(--ink-2);line-height:1
     setPlan('premium');
     refreshLocalList();
     showStep(1, false);
+    /* 방문·관심 단계 기록 (한 화면에 한 번씩만) */
+    track('landing_view');
+    watchSection('#taste', 'taste_view');
+    watchSection('#iljuBox', 'ilju_view');
+    watchSection('#tarot', 'tarot_view');
+    watchSection('#product', 'price_view');
+    watchSection('#apply', 'apply_start');
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
   else init();

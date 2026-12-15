@@ -891,9 +891,14 @@ body.sp-lock{overflow:hidden}
   };
   var BANK = { bank:'카카오뱅크', account:'3333-06-1674908', holder:'한경동' };
   var K_SAVE = 'hs2_wizard';
+  /* 방문ID — 브라우저에 남겨 두어 새로고침해도 같은 방문자로 셉니다(집계는 방문ID 기준). */
   var SID = (function(){
-    try{ if(window.crypto && crypto.randomUUID) return crypto.randomUUID(); }catch(e){}
-    return 'sid-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+    try{ var v = window.localStorage.getItem('hs_v2_sid'); if(v) return v; }catch(e){}
+    var s;
+    try{ if(window.crypto && crypto.randomUUID) s = crypto.randomUUID(); }catch(e){}
+    if(!s) s = 'v2-' + Date.now().toString(36) + '-' + Math.random().toString(16).slice(2, 10);
+    try{ window.localStorage.setItem('hs_v2_sid', s); }catch(e){}
+    return s;
   })();
 
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
@@ -1028,6 +1033,7 @@ body.sp-lock{overflow:hidden}
   };
 
   /* ── 이벤트 전송 (개인정보 없음 · 실패는 무시) ── */
+  var HS_TEST = qs.get('hs_test') === '1';   /* 검증용 — 기록은 하되 시트에 '테스트'로 표시 */
   function track(event, meta){
     if(QA) return;
     var body = {
@@ -1035,13 +1041,15 @@ body.sp-lock{overflow:hidden}
       payload:{
         ab:'v2', sid:SID, event:event, step:S.step,
         ts:new Date().toISOString(),
-        utm:{ source:src.source, medium:src.medium, campaign:src.campaign },
+        utm:{ source:src.source, medium:src.medium, campaign:src.campaign, ref:src.ref },
         ms: (meta && meta.ms) || null,
+        path: (location.pathname || '') + (location.search ? '' : ''),
+        test: HS_TEST || undefined,
         meta: meta && meta.meta ? meta.meta : null
       }
     };
     try{
-      if(navigator.webdriver) return;
+      if(navigator.webdriver && !HS_TEST) return;
       if(navigator.sendBeacon){
         navigator.sendBeacon(ENDPOINT, new Blob([JSON.stringify(body)], { type:'text/plain;charset=utf-8' }));
       }else{
@@ -1458,12 +1466,13 @@ body.sp-lock{overflow:hidden}
   function buildLead(){
     var p = buildPayload();
     return {
+      ab:'v2', sid:SID, test: HS_TEST || undefined,
       email:p.email, phone:p.phone, name:p.name, gender:p.gender, target:S.target,
       birth_date:p.birth_date, birth_time:p.birth_time, time_unknown:p.time_unknown,
       calendar_type:p.calendar_type, is_leap_month:p.is_leap_month,
       birth_place:p.birth_place, concern:S.concern, question:p.question,
       consent:{ privacy:!!S.privacy, marketing:!!S.marketing },
-      ab:'v2', utm:p.utm, client_time:p.client_time
+      utm:p.utm, client_time:p.client_time
     };
   }
 
