@@ -9,12 +9,12 @@ const v1 = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const v2 = fs.readFileSync(path.join(root, 'v2/index.html'), 'utf8');
 const OG = 'https://gdhan77-cell.github.io/hansol-saju/assets/og-v2.png';
 
-/* '(5영업일 이내)' 가운데 같은 줄 바로 앞(태그 제외 60자)에 환불·돌려 드림이 있는 것만 센다 */
+/* '(3영업일 이내)' 가운데 같은 줄 바로 앞(태그 제외 60자)에 환불·돌려 드림이 있는 것만 센다 */
 function refundMentions(html) {
   let n = 0;
   for (const line of html.split('\n')) {
     const text = line.replace(/<[^>]+>/g, '');
-    for (const m of text.matchAll(/\(5영업일 이내\)/g)) {
+    for (const m of text.matchAll(/\(3영업일 이내\)/g)) {
       if (/환불|돌려 드/.test(text.slice(Math.max(0, m.index - 60), m.index))) n++;
     }
   }
@@ -36,9 +36,13 @@ function bodyOf(html, name) {
   throw new Error(name + ' 함수가 닫히지 않았습니다');
 }
 
-test('(1) 환불 문맥의 (5영업일 이내): 1호기 3곳 이상, 2호기 4곳 이상', () => {
+test('(1) 환불 문맥의 (3영업일 이내): 1호기 3곳 이상, 2호기 4곳 이상 · 5영업일 표기 없음', () => {
   assert.ok(refundMentions(v1) >= 3, '1호기 ' + refundMentions(v1) + '곳');
   assert.ok(refundMentions(v2) >= 4, '2호기 ' + refundMentions(v2) + '곳');
+  const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+  for (const [name, html] of [['1호기', v1], ['2호기', v2], ['README', readme]]) {
+    assert.doesNotMatch(html, /5영업일/, name + '에 5영업일 표기가 남아 있습니다');
+  }
 });
 
 test('(2) 2호기 OG·트위터 이미지는 og-v2.png', () => {
@@ -92,4 +96,16 @@ test('(8) 두 페이지가 온전히 열리고 닫히며 스크립트 문법이 
     assert.match(html, /<\/html>\s*$/i);
     for (const m of html.matchAll(/<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/g)) new Function(m[1]);
   }
+});
+
+test('(9) 2호기 POEM_LINES — 이육사 「절정」 등 원문 대조본', () => {
+  const src = v2.match(/var POEM_LINES = (\{[\s\S]*?\n  \});/)[1];
+  const PL = new Function('return ' + src)();
+  assert.deepStrictEqual(PL['이육사|절정'], ['매운 계절의 채찍에 갈겨', '마침내 북방으로 휩쓸려오다']);
+  assert.deepStrictEqual(PL['정지용|향수'], ['넓은 벌 동쪽 끝으로', '옛이야기 지줄대는 실개천이 회돌아 나가고']);
+  assert.deepStrictEqual(PL['한용운|알 수 없어요'], ['바람도 없는 공중에 수직의 파문을 내이며', '고요히 떨어지는 오동잎은 누구의 발자취입니까']);
+  assert.strictEqual(Object.keys(PL).length, 19);
+  const all = JSON.stringify(PL);
+  for (const wrong of ['열매같이', '찢기었던', '휘돌아', '파문을 내며']) assert.ok(!all.includes(wrong), wrong);
+  for (const k of Object.keys(PL)) assert.ok(Array.isArray(PL[k]) && PL[k].length >= 1 && PL[k].length <= 2, k);
 });
