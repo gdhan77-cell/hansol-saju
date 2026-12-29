@@ -609,7 +609,7 @@ body.sp-lock{overflow:hidden}
         <span class="pfor">한 권으로 소장</span>
         <span class="pline"><s>59,000원</s><span class="mid">출시 특가 49,000원</span></span>
         <span class="pline"><b class="now" id="premiumNow">24,500원</b></span>
-        <span class="cond" id="premiumCond">12월 31일까지 · 30명</span>
+        <span class="cond" id="premiumCond">2월 28일까지 · 30명</span>
         <span class="pdesc">11챕터 약 40쪽 · 2027 열두 달 세운 · 낭송시 · PDF·웹</span>
       </button>
       <button type="button" class="plan" data-plan="master" aria-pressed="false">
@@ -884,7 +884,7 @@ body.sp-lock{overflow:hidden}
 
   /* ── 서버·상품 상수 (1호기와 같은 값 · 서버가 금액을 최종 결정) ── */
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxvLc_luN76XqVd4fZ7vKv7tpaEqh9lh_DLH8eZXB7aPiCAYH87iX57DSI54e5MkBVv/exec';
-  var BETA = { until: new Date('2026-12-31T23:59:59+09:00').getTime(), price: 24500, base: 49000 };
+  var BETA = { until: new Date('2027-02-28T23:59:59+09:00').getTime(), price: 24500, base: 49000 };
   var BETA_ON = Date.now() <= BETA.until;
   var PLANS = {
     basic:   { key:'basic',   name:'기본 리포트',    price:19900 },
@@ -1414,7 +1414,7 @@ body.sp-lock{overflow:hidden}
       b.setAttribute('aria-pressed', String(key === S.product));
     });
     $('#premiumNow').textContent = BETA_ON ? won(PLANS.premium.price) : won(BETA.base);
-    $('#premiumCond').textContent = BETA_ON ? '12월 31일까지 · 30명' : '정가 59,000원 → 출시 특가 49,000원';
+    $('#premiumCond').textContent = BETA_ON ? '2월 28일까지 · 30명' : '정가 59,000원 → 출시 특가 49,000원';
     var btn = $('#submitBtn');
     if(btn && !S.submitting){
       var tc = TCOPY[S.target] || TCOPY.self;

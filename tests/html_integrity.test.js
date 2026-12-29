@@ -109,3 +109,14 @@ test('(9) 2호기 POEM_LINES — 이육사 「절정」 등 원문 대조본', (
   for (const wrong of ['열매같이', '찢기었던', '휘돌아', '파문을 내며']) assert.ok(!all.includes(wrong), wrong);
   for (const k of Object.keys(PL)) assert.ok(Array.isArray(PL[k]) && PL[k].length >= 1 && PL[k].length <= 2, k);
 });
+
+test('(10) 베타 할인 마감은 1·2호기 모두 2027-02-28 23:59(KST)이고 옛 12월 31일·2월 4일 마감 문구가 없다', () => {
+  for (const [name, html] of [['1호기', v1], ['2호기', v2]]) {
+    assert.match(html, /new Date\('2027-02-28T23:59:59\+09:00'\)/, name + ' 베타 마감 날짜');
+    assert.doesNotMatch(html, /2026-12-31T23:59:59/, name + '에 옛 베타 마감이 남아 있습니다');
+    assert.doesNotMatch(html, /12월 31일까지|12\/31까지|2월 4일까지|12월 한정|12월 베타/, name + '에 옛 마감 문구가 남아 있습니다');
+  }
+  const card = fs.readFileSync(path.join(root, 'card.html'), 'utf8');
+  assert.match(card, /<b>2\/28까지<\/b>/);
+  assert.doesNotMatch(card, /12\/31까지|12월 한정|12월 베타/);
+});
